@@ -48,7 +48,7 @@
   width: fit-content;
   padding-inline: 8px;
   line-height: 32px;
-  color: #5ff;
+  color: #fefe54;
   cursor: pointer;
 }
 
@@ -68,7 +68,7 @@
 @media (min-width: 768px) {
   #main-nav .nav-key-help {
     position: relative;
-    float: right;
+    float: left;
   }
 
   #main-nav .nav-key-help p {
@@ -79,7 +79,7 @@
   }
 }
 
-@media (min-width: 768px) and (max-width: 991px) {
+@media (min-width: 768px) and (max-width: 1199px) {
   #main-nav .navbar-brand {
     padding-right: 8px;
     font-size: 16px;
@@ -89,9 +89,26 @@
     padding-inline: 4px;
     font-size: 16px;
   }
+}
 
+@media (max-width: 359px), (min-width: 768px) and (max-width: 991px) {
+  #main-nav .brand-suffix {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
   #main-nav .navbar-nav i {
     display: none;
+  }
+
+  #main-nav .navbar-nav > li > a {
+    padding-inline: 2px;
+  }
+
+  #main-nav .nav-key-help summary {
+    padding-inline: 3px;
+    font-size: 16px;
   }
 }
 

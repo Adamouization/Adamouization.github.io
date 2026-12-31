@@ -1,7 +1,8 @@
 <link rel="stylesheet" href="<%= config.root %>css/navigation-keycaps.css">
 <nav id="main-nav" class="navbar navbar-inverse navbar-fixed-top" aria-label="Main navigation">
   <div class="container">
-    <a class="navbar-brand" href="<%= config.root %>"><%= config.title %></a>
+    <% const [brand, ...suffix] = config.title.split(' - '); %>
+    <a class="navbar-brand" href="<%= config.root %>" aria-label="<%= config.title %>"><%= brand %><% if (suffix.length) { %><span class="brand-suffix"> - <%= suffix.join(' - ') %></span><% } %></a>
     <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
             data-target="#main-nav-menu" aria-controls="main-nav-menu" aria-expanded="false">
       <span class="sr-only">Toggle navigation</span>
@@ -21,6 +22,10 @@
         </li>
         <% }); %>
       </ul>
+      <div class="retro-display-settings">
+        <button id="retro-crt-toggle" type="button" aria-label="CRT scanlines" title="CRT scanlines" aria-pressed="false" hidden>CRT</button>
+        <button id="retro-sound-toggle" type="button" aria-label="Click sounds" title="Click sounds" aria-pressed="true" hidden>Sound</button>
+      </div>
       <details class="nav-key-help" hidden>
         <summary>Keys</summary>
         <p>With focus in the menu, press the function key shown beside a link.

@@ -1,24 +1,42 @@
 .retro-display-settings {
-  text-align: center;
+  float: right;
+  display: flex;
 }
 
-#retro-crt-toggle[hidden] {
+.retro-display-settings button[hidden] {
   display: none;
 }
 
-#retro-crt-toggle {
-  margin: 1rem 0;
-  min-height: 32px;
-}
-
-#retro-crt-toggle[aria-pressed="true"] {
+.retro-display-settings button {
+  padding: 0 6px;
+  border: 0;
+  background: transparent;
   color: #fff;
-  background: #000080;
+  font: inherit;
+  line-height: 32px;
 }
 
-#retro-crt-toggle:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
+.retro-display-settings button::before {
+  content: "[ ]";
+  white-space: pre;
+  margin-right: 3px;
+  color: #bbb;
+}
+
+.retro-display-settings button[aria-pressed="true"]::before {
+  content: "[x]";
+  color: #5ff;
+}
+
+.retro-display-settings button:hover {
+  color: #fefe54;
+}
+
+@media (max-width: 1199px) {
+  .retro-display-settings button {
+    font-size: 16px;
+    padding-inline: 3px;
+  }
 }
 
 @media screen {
