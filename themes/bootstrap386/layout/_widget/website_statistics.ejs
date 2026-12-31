@@ -1,0 +1,17 @@
+<% const stats = website_statistics(); %>
+<section class="dos-sidebar-panel" aria-labelledby="sidebar-statistics-title">
+  <h2 id="sidebar-statistics-title">Website Statistics</h2>
+  <dl>
+    <div>
+      <dt>Since first post</dt>
+      <dd><%- stats.since ? time_tag(stats.since) : 'No posts yet' %></dd>
+    </div>
+    <div><dt>Posts</dt><dd><%= stats.posts.toLocaleString('en-GB') %></dd></div>
+    <div><dt>Post words</dt><dd><%= stats.words.toLocaleString('en-GB') %></dd></div>
+    <div><dt>Categories</dt><dd><%= stats.categories.toLocaleString('en-GB') %></dd></div>
+    <div>
+      <dt>Latest post update</dt>
+      <dd><%- stats.updated ? time_tag(stats.updated) : 'No posts yet' %></dd>
+    </div>
+  </dl>
+</section>

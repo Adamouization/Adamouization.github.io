@@ -1,0 +1,15 @@
+<section class="dos-sidebar-panel" id="sidebar-system-information" aria-labelledby="sidebar-system-title">
+  <h2 id="sidebar-system-title">System Information</h2>
+  <dl>
+    <div><dt>OS</dt><dd data-system-os>Unknown</dd></div>
+    <div><dt>Browser</dt><dd data-system-browser>Unknown</dd></div>
+    <div><dt>Resolution</dt><dd data-system-resolution>Unknown</dd></div>
+    <div><dt>Colour</dt><dd data-system-colour>Unknown</dd></div>
+    <div><dt>Local time</dt><dd><time data-system-clock>Unavailable</time></dd></div>
+    <div><dt>Network</dt><dd data-system-network>Unknown</dd></div>
+    <% if (theme.widgets.includes('misc')) { %>
+      <div><dt>Visitors</dt><dd><a href="#sidebar-visit-counter">View visit counter</a></dd></div>
+    <% } %>
+  </dl>
+</section>
+<script defer src="<%= url_for('js/system-information.js') %>"></script>

@@ -1,0 +1,28 @@
+<%
+const webmaster = theme.webmaster_status || {};
+const statusRows = [
+  ['Playing', webmaster.playing],
+  ['Reading', webmaster.reading],
+  ['Next race', webmaster.next_race],
+  ['Building', webmaster.building],
+  ['Watching', webmaster.watching],
+].filter(([, value]) => String(value ?? '').trim());
+%>
+<% if (statusRows.length || webmaster.message) { %>
+  <section class="dos-sidebar-panel" aria-labelledby="sidebar-webmaster-title">
+    <h2 id="sidebar-webmaster-title">Webmaster Status</h2>
+    <% if (statusRows.length) { %>
+      <dl>
+        <% statusRows.forEach(([label, value]) => { %>
+          <div><dt><%= label %>:</dt><dd><%= value %></dd></div>
+        <% }); %>
+      </dl>
+    <% } %>
+    <% if (webmaster.message) { %>
+      <p><%= webmaster.message %></p>
+      <% if (webmaster.updated) { %>
+        <p>Posted <time datetime="<%= webmaster.updated %>"><%= webmaster.updated %></time></p>
+      <% } %>
+    <% } %>
+  </section>
+<% } %>

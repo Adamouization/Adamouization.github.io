@@ -1,0 +1,45 @@
+.footer-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 auto;
+  padding: 0 6px;
+  list-style: none;
+}
+
+.footer-badge {
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  width: 88px;
+  height: 31px;
+  padding: 2px;
+  border: 1px solid #000;
+  box-shadow: inset 1px 1px #fff, inset -1px -1px #000;
+  background-color: var(--badge-background);
+  color: #fff;
+  font: bold 9px/10px "Courier New", monospace;
+}
+
+.footer-badge__glyph {
+  display: grid;
+  flex: 0 0 21px;
+  height: 19px;
+  place-items: center;
+  border-right: 1px solid var(--badge-accent);
+  color: var(--badge-accent);
+  font-size: 15px;
+  line-height: 1;
+}
+
+.footer-badge__label {
+  flex: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.footer-badge__label span {
+  color: var(--badge-accent);
+}

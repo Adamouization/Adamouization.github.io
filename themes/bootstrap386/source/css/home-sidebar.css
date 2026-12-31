@@ -1,0 +1,49 @@
+#home-sidebar-panels,
+#sidebar-visit-counter {
+  scroll-margin-top: 4rem;
+}
+
+.dos-sidebar-panel {
+  border: 2px solid #aaa;
+  background: #000;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+
+.dos-sidebar-panel ~ .dos-sidebar-panel {
+  margin-top: 14px;
+}
+
+.dos-sidebar-panel h2 {
+  margin: 0;
+  padding: 4px 7px;
+  background: #aaa;
+  color: #000;
+  font-size: 1em;
+  font-weight: bold;
+  line-height: inherit;
+}
+
+.dos-sidebar-panel dl,
+.dos-sidebar-panel p {
+  margin: 0;
+  padding: 7px;
+}
+
+.dos-sidebar-panel dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 7px;
+}
+
+.dos-sidebar-panel dl > div + div {
+  margin-top: 4px;
+}
+
+.dos-sidebar-panel dd {
+  margin: 0;
+}
+
+.dos-sidebar-panel a {
+  text-decoration: underline;
+}

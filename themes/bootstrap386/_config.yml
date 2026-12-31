@@ -52,6 +52,22 @@ links:
     intro: "My guestbook for visitors to sign."
     icon: "fa fa-book"
 
+# Shown after the search and discovery widgets on the first homepage only.
+home_widgets:
+- system_information
+- webmaster_status
+- website_statistics
+
+webmaster_status:
+  playing: "Blue Prince"
+  reading: "First Colony (Book 24)"
+  next_race: "London T100"
+  building: "Award Signal"
+  watching: "12 12 12"
+  # Optional legacy status message and its date.
+  message: ""
+  updated: ""
+
 widgets:
 - search
 - category

@@ -1,7 +1,26 @@
 <div class="col-md-3">
 	<div id="sidebar">
-	<% theme.widgets.forEach(function(widget){ %>
+	<% const homeWidgets = is_home_first_page() ? (theme.home_widgets || []) : []; %>
+	<% const leadingWidgets = homeWidgets.length ? ['search', 'category', 'tagcloud', 'recent_posts'] : []; %>
+	<% theme.widgets.filter(widget => leadingWidgets.includes(widget)).forEach(function(widget){ %>
+		<%- partial('../_widget/' + widget) %>
+	<% }); %>
+	<% if (homeWidgets.length) { %>
+		<link rel="stylesheet" href="<%= url_for('css/home-sidebar.css') %>">
+		<div id="home-sidebar-panels" class="widget" tabindex="-1">
+		<% homeWidgets.forEach(function(widget){ %>
 			<%- partial('../_widget/' + widget) %>
 		<% }); %>
+		</div>
+	<% } %>
+	<% theme.widgets.filter(widget => !leadingWidgets.includes(widget)).forEach(function(widget){ %>
+		<% if (widget === 'misc' && homeWidgets.includes('system_information')) { %>
+			<div id="sidebar-visit-counter" tabindex="-1">
+				<%- partial('../_widget/misc') %>
+			</div>
+		<% } else { %>
+			<%- partial('../_widget/' + widget) %>
+		<% } %>
+	<% }); %>
 	</div> <!-- sidebar -->
 </div> <!-- col-md-3 -->

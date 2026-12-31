@@ -1,0 +1,139 @@
+#main-nav .navbar-brand,
+#main-nav .navbar-nav > li > a {
+  line-height: 32px;
+}
+
+#main-nav .navbar-nav > li > a {
+  padding-inline: 8px;
+}
+
+#main-nav .navbar-nav i {
+  margin-inline: 3px;
+}
+
+#main-nav .nav-keycap {
+  display: inline-block;
+  min-width: 2em;
+  padding: 0 3px;
+  border: 2px solid;
+  border-color: #fff #555 #555 #fff;
+  line-height: 16px;
+  font-size: 14px;
+  text-align: center;
+  color: #000;
+  background-color: #bbb;
+}
+
+#main-nav .navbar-nav a:hover .nav-keycap,
+#main-nav .navbar-nav a:focus .nav-keycap {
+  background-color: #fefe54;
+}
+
+#main-nav:focus-within {
+  opacity: 1 !important;
+}
+
+#main-nav a:focus-visible,
+#main-nav button:focus-visible,
+#main-nav summary:focus-visible {
+  outline: 2px solid #fefe54;
+  outline-offset: -2px;
+}
+
+#main-nav .nav-key-help {
+  color: #fff;
+}
+
+#main-nav .nav-key-help summary {
+  width: fit-content;
+  padding-inline: 8px;
+  line-height: 32px;
+  color: #5ff;
+  cursor: pointer;
+}
+
+#main-nav .nav-key-help p {
+  margin: 0;
+  padding: 8px;
+  color: #fff;
+  background-color: #333;
+  font-size: 16px;
+}
+
+#main-nav .nav-key-help kbd {
+  font-size: inherit;
+  color: #fefe54;
+}
+
+@media (min-width: 768px) {
+  #main-nav .nav-key-help {
+    position: relative;
+    float: right;
+  }
+
+  #main-nav .nav-key-help p {
+    position: absolute;
+    right: 0;
+    width: 320px;
+    border: 1px solid #bbb;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  #main-nav .navbar-brand {
+    padding-right: 8px;
+    font-size: 16px;
+  }
+
+  #main-nav .navbar-nav > li > a {
+    padding-inline: 4px;
+    font-size: 16px;
+  }
+
+  #main-nav .navbar-nav i {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  #main-nav .navbar-brand {
+    max-width: calc(100% - 36px);
+    padding-inline: 0 8px;
+    font-size: 18px;
+  }
+
+  #main-nav .navbar-toggle {
+    min-height: 32px;
+  }
+
+  #main-nav .navbar-toggle .icon-bar + .icon-bar {
+    margin-top: 3px;
+  }
+
+  #main-nav .navbar-toggle:is(:hover, :focus) .icon-bar {
+    background-color: #000;
+  }
+
+  #main-nav-menu {
+    clear: both;
+  }
+
+  #main-nav .navbar-nav {
+    margin-inline: 0;
+  }
+
+  #main-nav .navbar-nav > li > a {
+    line-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #main-nav {
+    opacity: 1 !important;
+  }
+
+  #main-nav .navbar-brand,
+  #main-nav .collapsing {
+    transition: none;
+  }
+}

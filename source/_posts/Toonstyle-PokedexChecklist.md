@@ -6,7 +6,7 @@ tags:
   - code
   - tips
 wordCount: 483
-charCount: 3059
+charCount: 3058
 imgCount: 4
 vidCount: 0
 wsCount: 0

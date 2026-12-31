@@ -1,9 +1,11 @@
+<% var publishedAt = index && item.date ? item.date.valueOf() : NaN; %>
 <% if (item.link) { %>
-	<% if (item.title){ %>
-		<h1 class="title"><a href="<%- item.link %>" target="_blank"><%= item.title %></a></h1>
-	<% } else { %>
-		<h1 class="title"><a href="<%- item.link %>" target="_blank"><%= item.link %></a></h1>
-	<% } %>
+	<h1 class="title">
+		<a href="<%- item.link %>" target="_blank"><%= item.title || item.link %></a>
+		<% if (Number.isFinite(publishedAt)) { %>
+			<span class="retro-new-badge" data-published-at="<%= publishedAt %>" hidden>NEW!</span>
+		<% } %>
+	</h1>
 <% } else { %>
 	<% if (index) { %>
 	<!-- display as entry -->
@@ -11,6 +13,9 @@
 	<div class="col-md-8">
 		<h3 class="title">
 			<a href="<%- config.root %><%- item.path %>" <% if(item.description) { %>title="<%= item.description %>"<% } %>><%= item.title %></a>
+			<% if (Number.isFinite(publishedAt)) { %>
+				<span class="retro-new-badge" data-published-at="<%= publishedAt %>" hidden>NEW!</span>
+			<% } %>
 		</h3>
 		</div>
 	<div class="col-md-4">

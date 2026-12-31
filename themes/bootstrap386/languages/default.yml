@@ -1,7 +1,9 @@
 categories: Categories
+blog_post_categories: "Blog Post Categories"
 search: Search
 tags: Tags
 tagcloud: "Tag Cloud"
+blog_post_tag_cloud: "Blog Post Tag Cloud"
 tweets: Tweets
 prev: Prev
 next: Next

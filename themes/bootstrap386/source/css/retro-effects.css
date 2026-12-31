@@ -1,0 +1,97 @@
+.retro-display-settings {
+  text-align: center;
+}
+
+#retro-crt-toggle[hidden] {
+  display: none;
+}
+
+#retro-crt-toggle {
+  margin: 1rem 0;
+  min-height: 32px;
+}
+
+#retro-crt-toggle[aria-pressed="true"] {
+  color: #fff;
+  background: #000080;
+}
+
+#retro-crt-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media screen {
+  html.retro-crt-enabled::before,
+  html.retro-crt-enabled::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1020; /* Keep the fixed navigation above the glass. */
+    pointer-events: none;
+  }
+
+  html.retro-crt-enabled::before {
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0 2.5px,
+      rgba(0, 0, 0, 0.17) 3px 3.5px,
+      transparent 4px
+    );
+  }
+
+  html.retro-crt-enabled::after {
+    inset: 38px 6px 6px;
+    border-radius: 11px;
+    box-shadow: 0 0 0 6px rgba(11, 9, 25, 0.22), inset 0 0 8px rgba(11, 9, 25, 0.20);
+  }
+}
+
+@media screen and (hover: hover) and (pointer: fine) {
+  body {
+    cursor: url("../img/retro-arrow.svg") 0 0, auto;
+  }
+
+  :where(p, pre, blockquote, h1, h2, h3, h4, h5, h6, textarea, [contenteditable="true"]) {
+    cursor: text;
+  }
+}
+
+@media (forced-colors: active) {
+  html.retro-crt-enabled::before,
+  html.retro-crt-enabled::after {
+    content: none;
+  }
+
+  body {
+    cursor: auto;
+  }
+}
+
+.retro-otter-peek {
+  display: none;
+}
+
+/* At this width the centered Bootstrap container leaves room in the gutter. */
+@media screen and (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
+  .retro-otter-peek:not([hidden]) {
+    display: block;
+    position: fixed;
+    top: 40%;
+    right: 0;
+    width: 32px;
+    height: 48px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .retro-otter-peek img {
+    display: block;
+    animation: retro-otter-peek 2.8s steps(6, end) both;
+  }
+}
+
+@keyframes retro-otter-peek {
+  0%, 100% { transform: translateX(100%); }
+  24%, 76% { transform: translateX(0); }
+}

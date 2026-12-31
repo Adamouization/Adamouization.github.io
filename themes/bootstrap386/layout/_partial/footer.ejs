@@ -12,3 +12,26 @@
         <a href="https://www.toonstyleai.app/?ref=retroblog" target="_blank">Toon Style AI</a> |
         <a href="https://adam.jaamour.com/?ref=f1dnfstats?ref=retroblog" target="_blank">Portfolio</a>
 </p>
+<link rel="stylesheet" href="<%= url_for('/css/footer-badges.css') %>">
+<%
+    const footerBadges = [
+        ['H', 'POWERED BY', 'HEXO', '#005588', '#55ffff'],
+        ['Y', 'Y2K', 'READY!', '#141414', '#55ff55'],
+        ['▣', 'BEST AT', '800×600', '#730020', '#ffff80'],
+        ['N', 'NETSCAPE', 'NOW! 4.0', '#004747', '#80ffff'],
+        ['e', 'INTERNET', 'EXPLORER 5', '#003499', '#ffee22'],
+        ['F', 'GET', 'FIREFOX!', '#542480', '#ffa640'],
+        ['▤', 'MADE WITH', 'NOTEPAD', '#444444', '#ffffff'],
+        ['<>', 'HTML', '4.01', '#092e64', '#ffa630'],
+        ['☕︎', 'POWERED BY', 'CAFFEINE', '#562709', '#ffd899'],
+        ['◎', 'HANDMADE', 'ON EARTH', '#084f3a', '#96ffcf']
+    ];
+%>
+<ul class="footer-badges" role="list" aria-label="Retro web badges">
+    <% for (const [glyph, top, bottom, background, accent] of footerBadges) { %>
+        <li class="footer-badge" style="--badge-background: <%= background %>; --badge-accent: <%= accent %>;">
+            <span class="footer-badge__glyph" aria-hidden="true"><%= glyph %></span>
+            <span class="footer-badge__label"><%= top %><br><span><%= bottom %></span></span>
+        </li>
+    <% } %>
+</ul>

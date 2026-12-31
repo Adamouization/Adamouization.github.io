@@ -1,5 +1,6 @@
 <%- partial('_partial/head') %>
- <body>  
+ <body>
+  <link rel="stylesheet" href="<%= url_for('/css/retro-effects.css') %>">
   <%- partial('_partial/navigation') %>
   <div class="container">
   	<div class="content">
@@ -8,8 +9,17 @@
   </div>
   <div class="container-narrow">
   <footer> <%- partial('_partial/footer') %> </footer>
+  <div class="retro-display-settings">
+    <button id="retro-crt-toggle" class="btn btn-default" type="button" aria-pressed="false" hidden>CRT scanlines</button>
+  </div>
 </div> <!-- container-narrow -->
+  <% if (is_home_first_page()) { %>
+  <div class="retro-otter-peek" aria-hidden="true" hidden>
+    <img src="<%= url_for('/img/retro-otter-peek.svg') %>" width="32" height="48" alt="">
+  </div>
+  <% } %>
   <%- partial('_partial/search') %>
   <%- partial('_partial/after_footer') %>
+  <script src="<%= url_for('/js/retro-effects.js') %>" defer></script>
 </body>
    </html>

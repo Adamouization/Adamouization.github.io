@@ -25,6 +25,12 @@ body {
   -moz-border-radius: 6px 6px 6px 6px;
   border-radius: 6px 6px 6px 6px;
 }
+@media (max-width: 767px) {
+  .content {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}
 #sidebar {
   font-size: 0.9em;
 }
@@ -117,10 +123,18 @@ li i {
   border: 1px solid #4c964d;
   color: #fff;
 }
-.widget {
+.widget,
+#sidebar > #site_search {
   padding-top: 15px;
   padding-bottom: 15px;
   border-bottom: 1px solid #e0e0e0;
+}
+#sidebar > #site_search {
+  padding-top: 0;
+}
+#sidebar > #site_search,
+#sidebar > #site_search .form-group {
+  margin-bottom: 0;
 }
 #local-search-input {
   background-color: #000;

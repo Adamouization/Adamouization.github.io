@@ -1,20 +1,26 @@
-<div class="page-header logo" onclick="playAudio()">
-  <h1><% if (config.subtitle){ %><%= config.subtitle%><% } else { %><%= config.title%><% }%><span class="blink-fast">∎</span></h1>
+<link rel="stylesheet" href="<%= config.root %>css/retro-home.css">
+
+<div class="page-header logo retro-home-logo">
+  <h1>
+    <button class="retro-home-logo-button" type="button" title="Play the otter sound" disabled>
+      <%= config.subtitle || config.title %><span class="retro-home-cursor" aria-hidden="true">∎</span>
+    </button>
+  </h1>
+  <% if (!page.current || page.current === 1) { %>
+    <%- partial('_partial/home-holidays') %>
+  <% } %>
 </div>
+
+<% if (!page.current || page.current === 1) { %>
+  <div class="retro-welcome">
+    <div class="retro-welcome-window" id="retro-welcome-message">
+      <span>Welcome to my corner of the web!</span>
+    </div>
+    <button class="btn btn-default retro-welcome-toggle" type="button" aria-controls="retro-welcome-message" hidden>Pause scroll</button>
+  </div>
+<% } %>
 
 <%- partial('_partial/index', {index: true}) %>
 
-<audio id="audio" src="../otter_whistle_snarl.mp3"></audio>
-
-<script>
-/*
- Function that plays the audio file inside the audio element.
-*/ 
-function playAudio() {
-  var audio = document.getElementById("audio");
-  if(audio) {
-    audio.volume = 0.5;  // Lowering the volume to 50%
-    audio.play();
-  }
-}
-</script>
+<audio id="retro-home-otter-sound" src="<%= config.root %>otter_whistle_snarl.mp3" preload="none"></audio>
+<script src="<%= config.root %>js/retro-home.js" defer></script>

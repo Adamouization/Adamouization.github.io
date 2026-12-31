@@ -1,7 +1,7 @@
 ---
 title: Beating my time in the Olympic Triathlon
-wordCount: 635
-charCount: 3586
+wordCount: 639
+charCount: 3611
 imgCount: 6
 vidCount: 0
 wsCount: 0
