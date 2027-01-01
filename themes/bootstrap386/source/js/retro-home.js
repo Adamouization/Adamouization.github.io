@@ -100,7 +100,8 @@
     const toggle = welcome.querySelector('.retro-welcome-toggle');
     toggle.addEventListener('click', () => {
       const scrolling = welcome.classList.toggle('is-scrolling');
-      toggle.textContent = scrolling ? 'Pause scroll' : 'Resume scroll';
+      toggle.querySelector('span').textContent = scrolling ? 'Pause scroll' : 'Resume scroll';
+      toggle.querySelector('i').className = scrolling ? 'fa fa-pause' : 'fa fa-play';
     });
     toggle.hidden = false;
     welcome.classList.add('is-scrolling');

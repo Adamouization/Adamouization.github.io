@@ -47,10 +47,8 @@
     else closeMenu(true);
   });
 
-  menu.addEventListener('click', function (event) {
-    const option = event.target.closest('[role="menuitemradio"]');
-    if (!option || option.hidden) return;
-    const mode = option.dataset.mode;
+  function selectDisplay(mode) {
+    if (!options.some(option => option.dataset.mode === mode)) return false;
     root.dataset.display = mode;
     try {
       localStorage.setItem('retro-display', mode);
@@ -58,6 +56,19 @@
       // Keep the current page usable when storage is unavailable.
     }
     showSelection();
+    return true;
+  }
+
+  window.retroDisplay = {
+    select: selectDisplay,
+    modes: () => Array.from(menu.querySelectorAll('[data-mode]'), option => ({
+      id: option.dataset.mode, name: option.textContent.trim(), locked: option.hidden
+    }))
+  };
+
+  menu.addEventListener('click', function (event) {
+    const option = event.target.closest('[role="menuitemradio"]');
+    if (!option || !selectDisplay(option.dataset.mode)) return;
     closeMenu(true);
   });
 

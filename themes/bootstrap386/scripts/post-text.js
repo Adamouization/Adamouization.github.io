@@ -114,6 +114,9 @@ let exportDetails = new Map();
 
 hexo.extend.generator.register('post-text', async locals => {
   const details = new Map();
+  const catalog = [];
+  const search = {};
+  const urlFor = path => hexo.extend.helper.get('url_for').call({ config: hexo.config }, path, { relative: false });
   const downloads = await Promise.all(locals.posts.toArray().map(async post => {
     let html = post.postTextSource ?? post.content ?? '';
     if (post.postTextSource == null && html.includes('<mjx-container')) {
@@ -131,6 +134,19 @@ hexo.extend.generator.register('post-text', async locals => {
     const published = post.date.format('YYYY-MM-DD');
     const header = `${post.page_title || post.title}\nPublished: ${published}\n${post.permalink}`;
     const data = body ? `${header}\n\n${body}\n` : `${header}\n`;
+    if (post.published) {
+      const id = path.slice('downloads/posts/'.length, -'.txt'.length);
+      catalog.push({
+        id,
+        title: post.page_title || post.title,
+        date: published,
+        url: urlFor(post.path),
+        text: urlFor(path),
+        categories: post.categories.map(category => category.name),
+        tags: post.tags.map(tag => tag.name)
+      });
+      search[id] = body;
+    }
     details.set(path, {
       filename: path.slice(path.lastIndexOf('/') + 1),
       published,
@@ -139,7 +155,22 @@ hexo.extend.generator.register('post-text', async locals => {
     return { path, data };
   }));
   exportDetails = details;
-  return downloads;
+  catalog.sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+  const pages = locals.pages.toArray().filter(page => page.published !== false && !page.draft).map(page => ({
+    path: page.path.replace(/(?:\/?index\.html|\/)$/, ''),
+    title: page.title,
+    url: urlFor(page.path),
+    text: plainText(page.content || '', page.permalink)
+  }));
+  const stats = hexo.extend.helper.get('website_statistics').call({ site: {
+    posts: locals.posts.filter(post => post.published),
+    categories: locals.categories
+  } });
+  return [
+    ...downloads,
+    { path: 'terminal/catalog.json', data: JSON.stringify({ posts: catalog, pages, words: stats.words, updated: stats.updated }) },
+    { path: 'terminal/search.json', data: JSON.stringify(search) }
+  ];
 });
 
 hexo.extend.helper.register('post_text_download', function (post) {

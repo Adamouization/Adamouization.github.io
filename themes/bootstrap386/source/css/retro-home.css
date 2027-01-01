@@ -72,10 +72,48 @@
 
 .retro-welcome {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  align-items: stretch;
   gap: 0.5rem;
   margin-bottom: 1rem;
+}
+
+.retro-welcome .retro-terminal-home,
+.retro-welcome .retro-welcome-toggle {
+  display: flex;
+  align-items: center;
+  margin-block: 0;
+  justify-content: center;
+  padding-block: 0;
+}
+
+.retro-welcome .retro-terminal-home {
+  white-space: pre;
+}
+
+.retro-welcome-toggle .fa {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .retro-welcome .retro-terminal-home span {
+    display: none;
+  }
+
+  .retro-welcome .retro-welcome-toggle {
+    min-width: 44px;
+  }
+
+  .retro-welcome-toggle .fa {
+    display: inline-block;
+  }
+
+  .retro-welcome-toggle span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }
 
 .retro-welcome-window {

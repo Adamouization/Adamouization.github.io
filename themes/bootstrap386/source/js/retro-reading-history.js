@@ -6,7 +6,7 @@
   const widget = document.getElementById('sidebar-reading-history');
   const currentPost = document.currentScript.dataset.readingHistoryPath;
 
-  if (!widget && !currentPost) return;
+  let sessionPaths = [];
 
   function isLocalPath(path) {
     return typeof path === 'string' && /^\/(?!\/)[^\s\\?#]*$/.test(path)
@@ -16,15 +16,16 @@
   function readPaths() {
     try {
       const paths = JSON.parse(localStorage.getItem(key));
-      return Array.isArray(paths) ? [...new Set(paths.filter(isLocalPath))] : [];
+      return Array.isArray(paths) ? [...new Set(paths.filter(isLocalPath))] : sessionPaths;
     } catch {
-      return [];
+      return sessionPaths;
     }
   }
 
-  function recordVisit() {
-    if (!isLocalPath(currentPost)) return;
-    const paths = [currentPost, ...readPaths().filter(path => path !== currentPost)].slice(0, limit);
+  function recordVisit(path) {
+    if (!isLocalPath(path)) return;
+    const paths = [path, ...readPaths().filter(previous => previous !== path)].slice(0, limit);
+    sessionPaths = paths;
     try {
       localStorage.setItem(key, JSON.stringify(paths));
     } catch {
@@ -32,10 +33,27 @@
     }
   }
 
-  recordVisit();
+  window.retroReadingHistory = {
+    paths: readPaths,
+    clear() {
+      try {
+        localStorage.removeItem(key);
+      } catch {
+        return false;
+      }
+      sessionPaths = [];
+      if (widget) renderHistory();
+      return true;
+    },
+    visit(path) {
+      recordVisit(path);
+      if (widget) renderHistory();
+    }
+  };
+  recordVisit(currentPost);
   window.addEventListener('pageshow', event => {
     if (!event.persisted) return;
-    recordVisit();
+    recordVisit(currentPost);
     if (widget) renderHistory();
   });
 
@@ -75,20 +93,13 @@
   }
 
   widget.querySelector('button').addEventListener('click', () => {
-    try {
-      localStorage.removeItem(key);
-    } catch {
-      message.textContent = 'History could not be cleared.';
-      message.focus();
-      return;
-    }
-
-    renderHistory();
-    message.textContent = 'Reading history cleared.';
+    message.textContent = window.retroReadingHistory.clear()
+      ? 'Reading history cleared.' : 'History could not be cleared.';
     message.focus();
   });
 
   window.addEventListener('storage', event => {
+    if ((event.key === key || event.key === null) && event.newValue === null) sessionPaths = [];
     if (event.key === key || event.key === null) renderHistory();
   });
   renderHistory();

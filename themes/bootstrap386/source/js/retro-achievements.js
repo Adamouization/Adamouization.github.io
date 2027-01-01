@@ -140,19 +140,32 @@
   restore();
   checkDisplay(document.documentElement.dataset.display);
 
-  function renderTracker() {
-    ui.summary.textContent = `${earned.size} of ${badges.length} unlocked`;
-    ui.list.replaceChildren();
-    for (const [id, name] of badges) {
-      const unlocked = earned.has(id);
-      const item = document.createElement("li");
-      item.textContent = unlocked ? `${name} — unlocked` : "??? — locked";
+  function achievementSummary() {
+    return `${earned.size} of ${badges.length} unlocked`;
+  }
 
-      if (!unlocked && id === "read") item.textContent += ` (${posts.size}/${postTarget} posts read)`;
+  function achievementDetails() {
+    return badges.map(([id, name]) => {
+      const unlocked = earned.has(id);
+      let label = unlocked ? `${name} — unlocked` : "??? — locked";
+
+      if (!unlocked && id === "read") label += ` (${posts.size}/${postTarget} posts read)`;
       if (!unlocked && id === "display") {
-        item.textContent += ` (${displays.size}/${standardDisplays.length} displays tried)`;
+        label += ` (${displays.size}/${standardDisplays.length} displays tried)`;
       }
-      if (unlocked && id === "secret") item.textContent += `. ${secretReward}`;
+      if (unlocked && id === "secret") label += `. ${secretReward}`;
+      return label;
+    });
+  }
+
+  window.retroAchievements = () => [achievementSummary(), ...achievementDetails()];
+
+  function renderTracker() {
+    ui.summary.textContent = achievementSummary();
+    ui.list.replaceChildren();
+    for (const label of achievementDetails()) {
+      const item = document.createElement("li");
+      item.textContent = label;
       ui.list.append(item);
     }
   }

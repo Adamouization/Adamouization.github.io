@@ -1,5 +1,5 @@
 ---
-title: "International 90s Kids: How to Understand Us"
+title: 'International 90s Kids: How to Understand Us'
 categories:
   - books
 tags:
@@ -15,7 +15,7 @@ readTime: About 3 minutes
 date: 2026-11-14 12:00:00
 ---
 
-One of my closest friends recently embarked on a journey to write a book! This book, entitled *International 90s Kids: How to Understand Us*, explores how people born in the 90s see the world. And to my pleasant surprise, Angelo asked me to contribute by answering this question:
+One of my closest friends recently embarked on a journey to write a book! This book, entitled "International 90s Kids: How to Understand Us", explores how people born in the 90s see the world. And to my pleasant surprise, Angelo asked me to contribute by answering this question:
 
 *Aside from the main pillars of life - your home, family, friends, career, and personal time - what are the subjects you find yourself thinking about the most for your future?*
 

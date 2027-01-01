@@ -1,0 +1,50 @@
+<dialog id="retro-terminal" aria-labelledby="retro-terminal-title" data-home="<%= config.root %>"
+        data-archive="<%= url_for(config.archive_dir + '/', { relative: false }) %>"
+        data-catalog="<%= url_for('/terminal/catalog.json', { relative: false }) %>"
+        data-search="<%= url_for('/terminal/search.json', { relative: false }) %>">
+  <header class="terminal-titlebar">
+    <h2 id="retro-terminal-title">C:\BLOG\COMMAND.COM</h2>
+    <button type="button" data-terminal-maximise aria-label="Maximise terminal" aria-pressed="false">□</button>
+    <button type="button" data-terminal-close aria-label="Close terminal">×</button>
+  </header>
+  <section class="terminal-shell" aria-label="Command prompt">
+    <div class="terminal-console">
+      <div class="terminal-output" role="log" aria-label="Terminal output"></div>
+      <form class="terminal-prompt" autocomplete="off">
+        <label for="terminal-command" data-terminal-path>C:\&gt;</label>
+        <input id="terminal-command" type="text" aria-label="DOS command" maxlength="512" spellcheck="false" autocapitalize="off" enterkeyhint="go" autofocus>
+        <button type="submit">Run</button>
+      </form>
+    </div>
+    <div class="terminal-footer" aria-label="Terminal controls">
+      <button type="button" data-terminal-command="HELP">Help</button>
+      <button type="button" data-terminal-command="DIR">DIR</button>
+      <button type="button" data-terminal-command="CD ..">Up</button>
+      <button type="button" data-terminal-command="RANDOM">Random</button>
+      <button type="button" data-terminal-command="CLEAR">Clear</button>
+      <button type="button" data-terminal-command="RESTART">Restart</button>
+      <span class="terminal-key-hints">F1 Help · ↑↓ History · Tab Complete · Esc Close</span>
+    </div>
+  </section>
+  <div class="terminal-reader" hidden>
+    <header class="terminal-reader-header">
+      <h3 id="terminal-reader-title"></h3>
+      <a data-terminal-web>Open web page</a>
+      <a data-terminal-download download>Download</a>
+    </header>
+    <div class="terminal-reader-text" role="region" aria-labelledby="terminal-reader-title" tabindex="0"></div>
+    <div class="terminal-footer">
+      <button type="button" data-terminal-back>Back to prompt</button>
+      <button type="button" data-terminal-next>Next screen</button>
+      <output aria-label="Reading progress" data-terminal-progress></output>
+    </div>
+  </div>
+  <div class="sr-only" role="status" data-terminal-status></div>
+  <template id="terminal-site-info">
+    <ul data-terminal-links>
+      <% for (const link of theme.links || []) { %>
+      <li><a href="<%= link.url %>"><%= link.title %></a></li>
+      <% } %>
+    </ul>
+  </template>
+</dialog>

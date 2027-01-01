@@ -52,21 +52,55 @@
     return buffer;
   }
 
+  function getAudio() {
+    if (!audio) {
+      audio = new AudioContext();
+      pressBuffer = makeClick(audio, false);
+      releaseBuffer = makeClick(audio, true);
+    }
+    return audio;
+  }
+
+  async function playBootBeep(event) {
+    if (soundToggle.hidden || soundToggle.getAttribute("aria-pressed") !== "true" ||
+        document.hidden || navigator.userActivation?.hasBeenActive === false) return;
+    const dialog = event.target;
+    const started = performance.now();
+    try {
+      const context = getAudio();
+      if (context.state === "suspended") await context.resume();
+      // Don't replay a blocked startup sound on a later user gesture.
+      if (context.state !== "running" || !dialog.open || document.hidden ||
+          performance.now() - started > 650 || soundToggle.getAttribute("aria-pressed") !== "true") return;
+      const speaker = context.createOscillator();
+      const gain = context.createGain();
+      const now = context.currentTime;
+      speaker.type = "square";
+      speaker.frequency.value = 1000;
+      gain.gain.setValueAtTime(0, now);
+      gain.gain.linearRampToValueAtTime(0.045, now + 0.004);
+      gain.gain.setValueAtTime(0.045, now + 0.14);
+      gain.gain.linearRampToValueAtTime(0, now + 0.15);
+      speaker.connect(gain);
+      gain.connect(context.destination);
+      speaker.start(now);
+      speaker.stop(now + 0.15);
+    } catch {
+      // Boot silently when browser audio is unavailable.
+    }
+  }
+
   function playClick(event) {
     if (event.pointerType !== "mouse" || soundToggle.getAttribute("aria-pressed") !== "true") return;
     var releasing = event.type === "pointerup";
     if (releasing && pressedPointer !== event.pointerId) return;
     pressedPointer = releasing ? null : event.pointerId;
     try {
-      if (!audio) {
-        audio = new AudioContext();
-        pressBuffer = makeClick(audio, false);
-        releaseBuffer = makeClick(audio, true);
-      }
-      if (audio.state === "suspended") audio.resume().catch(function () {});
-      var source = audio.createBufferSource();
+      var context = getAudio();
+      if (context.state === "suspended") context.resume().catch(function () {});
+      var source = context.createBufferSource();
       source.buffer = releasing ? releaseBuffer : pressBuffer;
-      source.connect(audio.destination);
+      source.connect(context.destination);
       source.start();
     } catch {
       // Audio may be unavailable even when the browser exposes Web Audio.
@@ -85,6 +119,7 @@
       // Use the default when storage is unavailable.
     }
     soundToggle.hidden = false;
+    document.getElementById("retro-terminal")?.addEventListener("retro:terminal-boot", playBootBeep);
     soundToggle.addEventListener("click", function () {
       var enabled = soundToggle.getAttribute("aria-pressed") !== "true";
       soundToggle.setAttribute("aria-pressed", String(enabled));

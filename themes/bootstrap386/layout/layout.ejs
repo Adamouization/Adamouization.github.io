@@ -7,7 +7,8 @@
   <div id="retro-page-loading-status" class="retro-page-loading-status" role="status"></div>
   <script src="<%= url_for('/js/retro-page-loading.js') %>" async></script>
   <link rel="stylesheet" href="<%= url_for('/css/retro-status-bar.css') %>">
-   <link rel="stylesheet" href="<%= url_for('/css/retro-effects.css') %>">
+    <link rel="stylesheet" href="<%= url_for('/css/retro-effects.css') %>">
+    <link rel="stylesheet" href="<%= url_for('/css/retro-terminal.css', { relative: false }) %>">
    <%- partial('_partial/navigation') %>
    <% if (is_home_first_page()) { %>
    <button type="button" class="retro-otter-peek" aria-label="Peeking otter" hidden>
@@ -86,8 +87,11 @@
     <span class="retro-status-counts"><%= site.posts.length %> posts / <%= site.categories.length %> categories / <%= site.tags.length %> tags</span>
     <span id="retro-status-display">IBM DOS</span>
     <span id="retro-status-network" role="status"></span>
-    <time id="retro-status-clock"></time>
-  </section>
+     <time id="retro-status-clock"></time>
+     <a class="retro-terminal-status" href="<%= url_for('/terminal/', { relative: false }) %>" data-terminal-launch aria-label="Open DOS terminal">C:\&gt;</a>
+   </section>
+   <%- partial('_partial/terminal') %>
+   <script src="<%= url_for('/js/retro-terminal-launch.js', { relative: false }) %>" defer></script>
   <script src="<%= url_for('/js/retro-status-bar.js') %>" defer></script>
   <script src="<%= url_for('/js/retro-effects.js') %>" defer></script>
 </body>

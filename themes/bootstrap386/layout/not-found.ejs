@@ -12,6 +12,7 @@ const randomPosts = [...new Set(site.posts
       <nav class="retro-not-found-actions" aria-label="Find another page">
         <a id="retro-not-found-home" class="retro-not-found-action" href="<%= config.root %>">Home</a>
         <a class="retro-not-found-action" href="<%= url_for(config.archive_dir + '/', { relative: false }) %>">Archives</a>
+        <a class="retro-not-found-action" href="<%= url_for('/terminal/', { relative: false }) %>" data-terminal-launch>Recovery terminal</a>
         <% if (randomPosts.length) { %>
           <button type="button" class="retro-not-found-action"
                   data-random-posts="<%= JSON.stringify(randomPosts) %>" hidden>Random post</button>

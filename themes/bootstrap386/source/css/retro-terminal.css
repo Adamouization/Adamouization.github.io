@@ -1,0 +1,247 @@
+.retro-terminal-home,
+#main-nav .nav-terminal {
+  color: var(--display-fg);
+  background: var(--display-bg);
+}
+
+.retro-terminal-home {
+  display: inline-block;
+  padding: 4px 8px;
+  border: 1px solid currentColor;
+}
+
+#main-nav .nav-terminal {
+  display: inline-block;
+  padding-inline: 6px;
+  line-height: 44px;
+  white-space: nowrap;
+}
+
+.retro-terminal-home:is(:hover, :focus-visible),
+#main-nav .nav-terminal:is(:hover, :focus-visible) {
+  color: var(--display-bg);
+  background: var(--display-accent);
+}
+
+@media (min-width: 768px) {
+  #main-nav .nav-terminal {
+    float: left;
+    line-height: 32px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  #main-nav .nav-terminal {
+    padding-inline: 3px;
+    font-size: 14px;
+  }
+}
+
+.retro-status-bar .retro-terminal-status {
+  pointer-events: auto;
+  color: inherit;
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  min-width: 36px;
+  font-weight: bold;
+}
+
+.retro-status-bar .retro-terminal-status:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
+html:has(#retro-terminal[open]) {
+  overflow: hidden;
+}
+
+#retro-terminal {
+  box-sizing: border-box;
+  width: min(94vw, 1000px);
+  height: min(82vh, 760px);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 4px double var(--display-fg);
+  background: var(--display-bg);
+  color: var(--display-fg);
+  font: 16px/1.45 ui-monospace, Menlo, Consolas, monospace;
+}
+
+#retro-terminal[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+#retro-terminal::backdrop {
+  background: rgb(0 0 0 / 68%);
+}
+
+#retro-terminal[data-maximised] {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+#retro-terminal :is(button, a, input, [tabindex]):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+#retro-terminal button {
+  min-height: 34px;
+  padding: 2px 8px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+#retro-terminal button:hover {
+  text-decoration: underline;
+}
+
+#retro-terminal [hidden] {
+  display: none;
+}
+
+.terminal-titlebar,
+.terminal-footer,
+.terminal-reader-header {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 6px 8px;
+  color: var(--display-panel-text);
+  background: var(--display-panel);
+}
+
+#retro-terminal :is(h2, h3) {
+  flex: 1;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.terminal-shell,
+.terminal-reader {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.terminal-console,
+.terminal-reader-text {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 10px;
+  scrollbar-color: var(--display-panel) var(--display-recess);
+}
+
+.terminal-output,
+.terminal-reader-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.terminal-output > div {
+  margin-block-end: 7px;
+}
+
+.terminal-echo,
+#retro-terminal .terminal-output a,
+#retro-terminal .terminal-output button,
+#retro-terminal .terminal-prompt label {
+  color: var(--display-accent);
+}
+
+#retro-terminal .terminal-output button {
+  padding: 0 3px;
+  text-align: start;
+  border: 0;
+  text-decoration: underline;
+  white-space: normal;
+}
+
+.terminal-prompt {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.terminal-prompt label {
+  max-width: 48%;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+#terminal-command {
+  text-transform: uppercase;
+  flex: 1;
+  min-width: 0;
+  padding: 3px 5px;
+  border: 1px solid currentColor;
+  background: var(--display-bg);
+  color: var(--display-fg);
+  caret-color: var(--display-accent);
+  caret-shape: block;
+  font: inherit;
+}
+
+#retro-terminal .terminal-echo,
+#retro-terminal [data-terminal-path],
+#retro-terminal .terminal-prompt button,
+#retro-terminal .terminal-footer [data-terminal-command] {
+  text-transform: uppercase;
+}
+
+.terminal-key-hints,
+.terminal-footer output {
+  margin-inline-start: auto;
+  font: inherit;
+}
+
+#retro-terminal .terminal-reader-header a {
+  color: inherit;
+  padding: 5px;
+  text-decoration: underline;
+}
+
+@media (max-width: 767px), (max-height: 480px) {
+  #retro-terminal {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    margin: 0;
+  }
+
+  #retro-terminal button {
+    min-height: 44px;
+  }
+
+  #retro-terminal [data-terminal-maximise],
+  .terminal-key-hints {
+    display: none;
+  }
+
+  .terminal-footer {
+    padding-bottom: max(6px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (forced-colors: active) {
+  #retro-terminal,
+  .terminal-titlebar,
+  .terminal-reader-header,
+  .terminal-footer {
+    color: CanvasText;
+    background: Canvas;
+    border-color: CanvasText;
+  }
+}

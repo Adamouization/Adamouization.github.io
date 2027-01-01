@@ -34,12 +34,11 @@
           If your browser or keyboard reserves it, use <kbd>Ctrl</kbd> + <kbd>Shift</kbd>
           + the matching number on the top row instead (for example, <kbd>1</kbd> for <kbd>F1</kbd>).<% } %></p>
       </details>
-      <button type="button" id="retro-achievement-toggle" aria-label="Otter achievements"
-              aria-haspopup="dialog" aria-controls="retro-achievement-tracker" hidden>Achievements<svg
-          class="nav-achievement-icon" width="8" height="8" viewBox="0 0 8 8"
-          fill="currentColor" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
-          <path fill-rule="evenodd" d="M0 0h6v2H5V1H1v4h1v1H0zM2 2h6v6H2zm1 1v4h4V3z"/>
-        </svg></button>
+      <button type="button" id="retro-achievement-toggle" aria-label="Otter achievements" title="Otter achievements"
+              aria-haspopup="dialog" aria-controls="retro-achievement-tracker" hidden>
+        <i class="fa fa-trophy" aria-hidden="true"></i><span class="nav-tool-label"> Achievements</span>
+      </button>
+      <a class="nav-terminal" href="<%= url_for('/terminal/', { relative: false }) %>" data-terminal-launch aria-label="Open Otter DOS terminal" title="Open Otter DOS terminal (`)"><span aria-hidden="true">&gt;_</span><span class="nav-tool-label"> Terminal</span></a>
       <div class="nav-theme" hidden>
         <button id="nav-theme-toggle" type="button" aria-haspopup="menu"
                 aria-controls="nav-theme-menu" aria-expanded="false">
@@ -64,7 +63,7 @@
       </div>
       <div class="retro-display-settings">
         <button id="retro-crt-toggle" type="button" aria-label="CRT scanlines" title="CRT scanlines" aria-pressed="false" hidden>CRT</button>
-        <button id="retro-sound-toggle" type="button" aria-label="Click sounds" title="Click sounds" aria-pressed="true" hidden>Sound</button>
+        <button id="retro-sound-toggle" type="button" aria-label="Sound effects" title="Click sounds and terminal startup beep" aria-pressed="true" hidden>Sound</button>
       </div>
     </div>
   </div>

@@ -104,11 +104,6 @@
   border-bottom: 0;
 }
 
-#main-nav .nav-achievement-icon {
-  margin-inline-start: 3px;
-  vertical-align: middle;
-}
-
 #main-nav #nav-theme-menu {
   width: max-content;
   max-width: calc(100vw - 24px);
@@ -155,6 +150,15 @@
 }
 
 @media (min-width: 768px) {
+  #main-nav .nav-tool-label {
+    display: none;
+  }
+
+  #main-nav :is(#retro-achievement-toggle, .nav-terminal) {
+    min-width: 36px;
+    text-align: center;
+  }
+
   #main-nav .nav-home {
     margin-inline-start: -20px;
   }
