@@ -104,6 +104,11 @@
   border-bottom: 0;
 }
 
+#main-nav .nav-achievement-icon {
+  margin-inline-start: 3px;
+  vertical-align: middle;
+}
+
 #main-nav #nav-theme-menu {
   width: max-content;
   max-width: calc(100vw - 24px);
@@ -191,6 +196,10 @@
     font-size: 16px;
   }
 
+  #main-nav .navbar-nav:not(.nav-home) .nav-keycap {
+    min-width: 26px;
+  }
+
   #main-nav :is(#retro-achievement-toggle, #nav-theme-toggle) {
     padding-inline: 3px;
     font-size: 16px;
@@ -219,8 +228,8 @@
   }
 
   #main-nav .navbar-nav:not(.nav-home) .nav-keycap {
-    min-width: 24px;
-    padding-inline: 2px;
+    min-width: 22px;
+    padding-inline: 1px;
   }
 
   #main-nav :is(.navbar-nav > li > a, #retro-achievement-toggle, #nav-theme-toggle, .retro-display-settings button) {
