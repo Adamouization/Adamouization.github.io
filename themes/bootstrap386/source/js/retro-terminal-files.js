@@ -75,7 +75,7 @@ export function createFileSystem({ posts, pages }, installedGames) {
   add(root, 'LINKS.TXT', { command: 'LINKS', label: 'Other places on the web' });
   add(root, 'RANDOM.EXE', { command: 'RANDOM', label: 'Read a random post' });
   add(root, 'STATS.EXE', { command: 'STATS', label: 'Website statistics' });
-  add(root, 'OTTER.EXE', { command: 'ACHIEVEMENTS', label: 'Otter achievements' });
+  add(root, 'ACHIEVEMENTS.EXE', { command: 'ACHIEVEMENTS', label: 'Blog and terminal achievements' });
   add(system, 'DISPLAY.CFG', { command: 'COLOR', label: 'Display modes' });
   add(system, 'SETTINGS.CFG', { command: 'SETTINGS', label: 'Website preferences' });
   add(system, 'HISTORY.TXT', { command: 'RECENT', label: 'Reading history' });
@@ -108,8 +108,15 @@ export function createFileSystem({ posts, pages }, installedGames) {
   }
 
   function file(start, name) {
-    const local = find(start, name);
-    if (local && !local.children) return local;
+    const names = /\.txt$/i.test(name) ? [name] : [name, `${name}.TXT`];
+    for (const candidate of names) {
+      const local = find(start, candidate);
+      if (local && !local.children) return local;
+      if (!/[\\/]/.test(candidate) && /\.txt$/i.test(candidate)) {
+        const fallback = root.children.get(fold(candidate));
+        if (fallback) return fallback;
+      }
+    }
     const search = fold(name).replace(/\.txt$/, '');
     const exact = postFiles.get(search);
     if (exact) return exact;

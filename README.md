@@ -25,6 +25,36 @@ Open **Achievements** in the navigation to track all eleven badges. Locked badge
 
 Progress is saved in browser `localStorage` under `retro-otter-achievements`, with the Otter Edition unlock stored separately under `retro-otter-unlocked`. Progress stays with the current browser profile and site origin; if storage is blocked, unlocks still work on the current page but won't carry over.
 
+## DOS Arcade
+
+Open the [DOS Arcade](https://adamouization.github.io/game/) directly, or choose **GAMES** in the [DOS archive](https://adamouization.github.io/archives/?view=dos). In the [DOS Terminal](https://adamouization.github.io/terminal/) or the blog's **Terminal** dialog (also opened with the backtick key), type `GAMES` and press Enter. Select an executable row or run a command such as `RUN PONG`, `RUN C:\GAMES\MINES.EXE`, or `SNAKE.EXE`. Use `OTTER.EXE` to launch Otter Run, `OTTER` to check in on the resident otter, and `ACHIEVEMENTS.EXE` to see blog and terminal achievements. For a local preview, use the same paths under `http://localhost:4000/`.
+
+Use Tab or the up/down arrows to move through the arcade directory, then Enter or a tap to select a game. Choose **Start** to load it. Use **Pause**, **Resume**, and **Restart** in the game toolbar. **Exit** or Esc backs out to the directory; from there, Esc or **.. DOS Archive** returns to the archive. **Help** (F1) shows the game controls in the arcade.
+
+| Game | Controls |
+| --- | --- |
+| [Orchard Coil](https://adamouization.github.io/game/#snake) (`SNAKE.EXE`) | Steer with the arrows or WASD, tap the D-pad, or swipe the board. Collect fruit and avoid the walls and your own tail. |
+| [Seismic Survey](https://adamouization.github.io/game/#mines) (`MINES.EXE`) | Click or tap to reveal, right-click to flag or unflag, or turn on **Flag mode** to flag by tapping. On the board, arrows move between cells, Enter or Space activates the current mode, and F toggles a flag. Reveal all safe cells to win. |
+| [Relay Rally](https://adamouization.github.io/game/#pong) (`PONG.EXE`) | Use W/S or up/down with the court focused, or tap and drag on the court. Your first move serves each point. Score seven points before the computer does. |
+| [Otter Run](https://adamouization.github.io/game/#otter) (`OTTER.EXE`) | Use Space, Up, or tap to jump over obstacles. Collect fish along the way and ride as far as you can. |
+
+### Arcade achievements
+
+On the arcade page, open **Achievements** and select **Arcade**. These twelve badges are saved separately from the blog achievements.
+
+1. **Arcade Archaeologist** — Visit `/game/`, with or without a game selected.
+2. **First Bite** — Eat one fruit in Orchard Coil.
+3. **Hungry Snake** — Eat 25 fruit in one Orchard Coil run.
+4. **Bomb Disposal** — Win a Seismic Survey round.
+5. **Speed Deminer** — Win a beginner Seismic Survey round in under 60 seconds of active play.
+6. **First Blood** — Score a point in Relay Rally.
+7. **Perfect Game** — Win a Relay Rally match 7–0.
+8. **Training Wheels** — Reach 100 m in one Otter Run ride.
+9. **Tour de London** — Reach 1,000 m in one Otter Run ride.
+10. **Iron Otter** — Reach 5,000 m in one Otter Run ride.
+11. **Jack of All Trades** — Start all four games.
+12. **Arcade Legend** — Unlock the other eleven arcade achievements.
+
 ## Local Usage
 
 1. Clone this repo: `https://github.com/Adamouization/Adamouization.github.io.git`

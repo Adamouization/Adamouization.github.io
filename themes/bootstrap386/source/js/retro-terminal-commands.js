@@ -2,19 +2,6 @@ import { quote } from './retro-terminal-files.js';
 
 export const version = 'Otter DOS [Version 1.0]';
 
-export const terminalBadges = {
-  launch: 'Command & Conquer',
-  help: 'RTFM',
-  directory: 'Directory Diver',
-  reader: 'Old School Reader',
-  commands: 'Power User',
-  color: 'System Administrator',
-  random: 'Feeling Lucky',
-  pet: 'Otter Whisperer',
-  count: 'Keyboard Warrior',
-  format: 'What Have You Done?'
-};
-
 export function createCommands(ctx) {
   const { print, rows } = ctx;
   const commands = new Map();
@@ -24,11 +11,11 @@ export function createCommands(ctx) {
     if (!arg) throw new Error(`Usage: ${usage}`);
   };
 
-  function postRows(posts) {
+  function postRows(posts, showHint = true) {
     ctx.listPosts(posts);
     if (!posts.length) return;
     rows(posts.map((post, index) => action(`[${index + 1}]  ${post.date}  ${post.title}`, `READ ${post.id}`)));
-    print('Use READ, OPEN or DOWNLOAD with a number from this list.');
+    if (showHint) print('Use READ, OPEN or DOWNLOAD with a number from this list.');
   }
 
   async function move(path) {
@@ -53,11 +40,25 @@ export function createCommands(ctx) {
     if (files.length) rows(files.map(entry => {
       const ref = quote(`${node.path.replace(/\\$/, '')}\\${entry.name}`);
       if (entry.children) return action(`<DIR>  ${entry.name}${entry.label && entry.label !== entry.name ? ` — ${entry.label}` : ''}`, `CD ${ref}`);
-      const verb = entry.command || entry.game ? 'RUN' : 'TYPE';
+      const verb = entry.game || /\.exe$/i.test(entry.name) ? 'RUN' : 'TYPE';
       return action(`${entry.name}${entry.label ? ` — ${entry.label}` : ''}`, `${verb} ${ref}`);
     }));
-    postRows(entries.filter(entry => entry.post).map(entry => entry.post));
+    const posts = entries.filter(entry => entry.post).map(entry => entry.post);
+    postRows(posts, false);
     if (!node.children.size) print(node === fs.games ? 'No games installed yet.' : 'Directory is empty.');
+    const hints = [];
+    if (files.some(entry => entry.children)) hints.push('CD <folder>');
+    if (files.some(entry => !entry.children && !entry.game && !/\.exe$/i.test(entry.name))) hints.push('TYPE <file>');
+    if (files.some(entry => entry.game || /\.exe$/i.test(entry.name))) hints.push('RUN <program>');
+    if (posts.length) hints.push('READ <n>', 'OPEN <n>', 'DOWNLOAD <n>');
+    const tips = [];
+    if (node !== ctx.cwd) tips.push(`CD ${quote(node.path)} to enter this folder.`);
+    else if (node.parent) tips.push('CD .. to go back.');
+    if (entries.length) {
+      tips.push(node === ctx.cwd && files.some(entry => /\.(txt|exe)$/i.test(entry.name))
+        ? 'Type a filename directly or click any item.' : 'Click any item to open it.');
+    }
+    print([hints.join('   '), tips.join(' ')].filter(Boolean).join('\n'));
   }
 
   async function file(arg, usage) {
@@ -241,13 +242,7 @@ export function createCommands(ctx) {
     }
     print(`${name}: ${state}`);
   });
-  add('ACHIEVEMENTS', 'ACHIEVEMENTS', 'Show blog and terminal achievements', () => {
-    print(['OTTER ACHIEVEMENTS', ...window.retroAchievements()].join('\n'));
-    const earned = ctx.badges();
-    const terminal = Object.entries(terminalBadges);
-    print([`TERMINAL ACHIEVEMENTS — ${earned.size} of ${terminal.length} unlocked`,
-      ...terminal.map(([id, name]) => earned.has(id) ? `${name} — unlocked` : '??? — locked')].join('\n'));
-  });
+  add('ACHIEVEMENTS', 'ACHIEVEMENTS', 'Show blog and terminal achievements', ctx.showAchievements);
   add('OTTER', 'OTTER', 'Check in on the resident otter', () => print('An otter is at the keyboard. It looks like it wants a pet.'));
   add('SYSINFO', 'SYSINFO', 'Show browser, display and viewport details', () => {
     print(`${version}\nDisplay: ${document.documentElement.dataset.display}\nViewport: ${innerWidth} × ${innerHeight}\nBrowser language: ${navigator.language}\n${navigator.userAgent}`);
@@ -288,7 +283,7 @@ export function createCommands(ctx) {
 
   return {
     names: [...commands.keys()],
-    run(name, arg) {
+    async run(name, arg) {
       if (commands.has(name)) {
         ctx.count(name);
         return commands.get(name).run(arg);
@@ -300,6 +295,14 @@ export function createCommands(ctx) {
       if (name.endsWith('.EXE')) {
         ctx.count(name);
         return commands.get('RUN').run(name);
+      }
+      if (name && !arg) {
+        const fs = await ctx.fs();
+        const item = fs.file(ctx.cwd, name);
+        if (item && !item.children && !/^\d+$/.test(name)) {
+          ctx.count('TYPE');
+          return launchFile(item);
+        }
       }
       throw new Error(`Bad command or file name: ${name}. Type HELP for a list.`);
     }

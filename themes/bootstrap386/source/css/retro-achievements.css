@@ -37,8 +37,38 @@
 }
 
 .retro-achievement-tracker:not([data-complete="true"]) .retro-achievement-complete,
-.retro-achievement-tracker[data-complete="true"] .retro-achievement-default {
+.retro-achievement-tracker[data-complete="true"] .retro-achievement-default,
+.retro-achievement-tracker:not([data-arcade-complete]) .retro-arcade-achievement-complete,
+.retro-achievement-tracker[data-arcade-complete] .retro-arcade-achievement-default {
   display: none;
+}
+
+.retro-achievement-tabs:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid currentColor;
+}
+
+.retro-achievement-tabs button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.retro-achievement-tabs button[aria-selected="true"] {
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.retro-achievement-tracker [role="tabpanel"]:focus-visible {
+  outline: 2px dashed currentColor;
+  outline-offset: 2px;
 }
 
 .retro-achievement-victory {
@@ -83,7 +113,8 @@
   fill: var(--display-bg);
 }
 
-.retro-achievement-tracker[data-complete="true"] .retro-achievement-progress {
+.retro-achievement-tracker[data-complete="true"] .retro-achievement-blog-progress,
+.retro-achievement-tracker[data-arcade-complete] #retro-achievement-arcade-panel .retro-achievement-progress {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 4px 8px;
@@ -91,7 +122,8 @@
   font-weight: bold;
 }
 
-.retro-achievement-tracker[data-complete="true"] #retro-achievement-summary {
+.retro-achievement-tracker[data-complete="true"] #retro-achievement-summary,
+.retro-achievement-tracker[data-arcade-complete] #retro-achievement-arcade-summary {
   margin: 0;
 }
 

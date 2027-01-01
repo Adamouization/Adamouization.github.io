@@ -1,8 +1,7 @@
-import { createCommands, terminalBadges, version } from './retro-terminal-commands.js';
+import { createCommands, version } from './retro-terminal-commands.js';
 import { createFileSystem, parseCommand, quote } from './retro-terminal-files.js';
 
 const sessionKey = 'retro-terminal-session';
-const badgeKey = 'retro-terminal-badges';
 const shortcutKey = 'retro-terminal-shortcut';
 
 function stored(area, key) {
@@ -56,11 +55,8 @@ export function createTerminal(dialog, dedicated, installedGames = []) {
   const saved = storedObject('sessionStorage', sessionKey);
   const history = Array.isArray(saved.history) ? saved.history.filter(entry => typeof entry === 'string').slice(-100) : [];
   const transcript = Array.isArray(saved.transcript) ? saved.transcript.slice(-80) : [];
-  const badgeState = storedObject('localStorage', badgeKey);
-  const earned = new Set(Array.isArray(badgeState.earned) ? badgeState.earned.filter(id => Object.hasOwn(terminalBadges, id)) : []);
-  const used = new Set(Array.isArray(badgeState.used) ? badgeState.used : []);
+  const { award, count, progress: achievementProgress } = window.retroAchievements;
   const visited = new Set(Array.isArray(saved.visited) ? saved.visited : []);
-  let commandCount = Number.isSafeInteger(badgeState.count) ? badgeState.count : 0;
   let savedPath = typeof saved.path === 'string' ? saved.path : 'C:\\';
   let resultIds = Array.isArray(saved.resultIds) ? saved.resultIds : null;
   let booted = saved.booted === true;
@@ -81,26 +77,21 @@ export function createTerminal(dialog, dedicated, installedGames = []) {
     }));
   }
 
-  function saveBadges() {
-    store('localStorage', badgeKey, JSON.stringify({ earned: [...earned], used: [...used], count: commandCount }));
-  }
-
-  function award(id) {
-    if (earned.has(id)) return;
-    earned.add(id);
-    saveBadges();
-    const message = `Terminal achievement unlocked: ${terminalBadges[id]}`;
+  dialog.addEventListener('retro:unlock', ({ detail: { name, reward } }) => {
+    const message = `Achievement unlocked: ${name}${reward ? `. ${reward}` : ''}`;
     status.textContent = message;
     print(message);
+  });
+
+  function renderAchievements(block) {
+    const { total, otter, terminal } = achievementProgress();
+    block.textContent = [`BLOG & TERMINAL — ${total}`, `OTTER ACHIEVEMENTS — ${otter.summary}`,
+      ...otter.details, '', `TERMINAL ACHIEVEMENTS — ${terminal.summary}`, ...terminal.details].join('\n');
   }
 
-  function count(name) {
-    commandCount++;
-    used.add(name.endsWith('.EXE') ? 'RUN' : name);
-    if (used.size >= 15) award('commands');
-    if (commandCount >= 100) award('count');
-    saveBadges();
-  }
+  window.addEventListener('retro:progress-changed', () => {
+    output.querySelectorAll('[data-achievements]').forEach(renderAchievements);
+  });
 
   function scrollConsole() {
     consolePane.scrollTop = consolePane.scrollHeight;
@@ -118,7 +109,10 @@ export function createTerminal(dialog, dedicated, installedGames = []) {
   function render(entry) {
     if (!entry || typeof entry !== 'object') return;
     const block = document.createElement('div');
-    if (typeof entry.text === 'string') {
+    if (entry.achievements) {
+      block.dataset.achievements = '';
+      renderAchievements(block);
+    } else if (typeof entry.text === 'string') {
       block.textContent = entry.text;
       if (entry.echo) block.className = 'terminal-echo';
     } else if (Array.isArray(entry.items)) {
@@ -311,7 +305,7 @@ export function createTerminal(dialog, dedicated, installedGames = []) {
     },
     award,
     count,
-    badges: () => earned,
+    showAchievements: () => append({ achievements: true }),
     view
   });
 
@@ -344,7 +338,7 @@ export function createTerminal(dialog, dedicated, installedGames = []) {
   async function complete(event) {
     const current = input.value;
     const [verb = '', partial = ''] = current.trimStart().match(/^(\S*)(?:\s+(.*))?$/)?.slice(1) || [];
-    const hasArgs = /\s/.test(current.trimStart());
+    const hasArgs = !current.trimStart().startsWith('"') && /\s/.test(current.trimStart());
     const fileCommands = ['CD', 'DIR', 'TREE', 'TYPE', 'MORE', 'READ', 'OPEN', 'DOWNLOAD', 'RUN'];
     if (!current || event.shiftKey || (hasArgs && !fileCommands.includes(verb.toUpperCase()))) return;
     if (input.dataset.completedValue === current) return;
@@ -352,19 +346,25 @@ export function createTerminal(dialog, dedicated, installedGames = []) {
     const id = ++completionRequest;
     try {
       let choices;
-      if (hasArgs) {
+      const commandMatches = commands.names.filter(name => name.startsWith(verb.toUpperCase()));
+      if (hasArgs || !commandMatches.length) {
         const fs = await fileSystem();
-        const value = partial.replace(/^"|"$/g, '');
+        const value = (hasArgs ? partial : current.trimStart()).replace(/^"|"$/g, '');
         const split = value.search(/[\\/][^\\/]*$/);
         const base = split === -1 ? '' : value.slice(0, split + 1);
         const prefix = value.slice(base.length).toLowerCase();
         const directory = fs.find(cwd, base);
         const dirsOnly = ['CD', 'DIR', 'TREE'].includes(verb.toUpperCase());
-        choices = directory?.children ? fs.entries(directory)
-          .filter(entry => entry.name.toLowerCase().startsWith(prefix) && (!dirsOnly || entry.children))
-          .map(entry => `${verb.toUpperCase()} ${quote(base + entry.name)}`) : [];
+        const entries = directory?.children ? fs.entries(directory) : [];
+        if (!hasArgs && !base && directory !== fs.root) {
+          entries.push(...fs.entries(fs.root).filter(entry => /\.(txt|exe)$/i.test(entry.name)));
+        }
+        choices = entries
+          .filter(entry => entry.name.toLowerCase().startsWith(prefix) &&
+            (hasArgs ? !dirsOnly || entry.children : !entry.children))
+          .map(entry => `${hasArgs ? verb.toUpperCase() + ' ' : ''}${quote(base + entry.name)}`);
       } else {
-        choices = commands.names.filter(name => name.startsWith(verb.toUpperCase()));
+        choices = commandMatches;
       }
       if (id !== completionRequest || document.activeElement !== input || input.value !== current) return;
       if (choices.length === 1) input.value = choices[0];

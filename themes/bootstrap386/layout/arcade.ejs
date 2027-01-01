@@ -1,0 +1,95 @@
+<link rel="stylesheet" href="<%= url_for('/css/retro-arcade.css', { relative: false }) %>">
+<main class="retro-arcade" data-arcade>
+  <header class="retro-arcade-titlebar">
+    <span aria-hidden="true">[■]</span>
+    <h1>DOS Arcade</h1>
+    <span class="retro-arcade-drive" aria-hidden="true">DRIVE C:</span>
+  </header>
+
+  <section class="retro-arcade-directory" aria-labelledby="arcade-directory-heading">
+    <div class="retro-arcade-directory-heading">
+      <h2 id="arcade-directory-heading">C:\GAMES</h2>
+      <span>4 EXE FILES</span>
+    </div>
+    <p>Select an executable, then press Start.</p>
+    <div class="retro-arcade-columns" aria-hidden="true">
+      <span>Filename</span>
+      <span>Program</span>
+      <span>Local record</span>
+    </div>
+    <ul class="retro-arcade-files">
+      <% for (const game of page.games) { %>
+      <li>
+        <a class="retro-arcade-file" href="#<%= game.id %>" data-game="<%= game.id %>">
+          <span class="retro-arcade-filename">
+            <svg viewBox="0 0 17 17" width="18" height="18" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+              <path fill="currentColor" d="<%= game.icon %>"/>
+            </svg>
+            <span><%= game.id.toUpperCase() %>.EXE</span>
+          </span>
+          <span class="retro-arcade-program">
+            <strong><%= game.title %></strong>
+            <span><%= game.summary %></span>
+          </span>
+          <span class="retro-arcade-record">
+            <span data-best>Best: —</span>
+            <span data-wins>Wins: 0</span>
+          </span>
+        </a>
+      </li>
+      <% } %>
+    </ul>
+    <noscript><p>Enable JavaScript to start these games.</p></noscript>
+    <footer class="retro-arcade-toolbar">
+      <a class="retro-arcade-button" data-arcade-parent href="<%= url_for(config.archive_dir + '/?view=dos', { relative: false }) %>">
+        <kbd>Esc</kbd> .. DOS Archive
+      </a>
+      <button class="retro-arcade-button" type="button" data-arcade-help aria-keyshortcuts="F1" hidden>
+        <kbd>F1</kbd> README.TXT
+      </button>
+    </footer>
+  </section>
+
+  <section class="retro-arcade-game" aria-labelledby="arcade-game-title" hidden>
+    <div class="retro-arcade-game-head">
+      <p class="retro-arcade-path" data-arcade-path></p>
+      <h2 id="arcade-game-title"></h2>
+      <p data-arcade-summary></p>
+    </div>
+    <div class="retro-arcade-toolbar">
+      <button class="retro-arcade-button retro-arcade-primary" type="button" data-arcade-start>Start</button>
+      <button class="retro-arcade-button retro-arcade-primary" type="button" data-arcade-pause hidden>Pause</button>
+      <button class="retro-arcade-button" type="button" data-arcade-restart hidden>Restart</button>
+      <button class="retro-arcade-button" type="button" data-arcade-exit aria-keyshortcuts="Escape"><kbd>Esc</kbd> Exit</button>
+      <button class="retro-arcade-button" type="button" data-arcade-help aria-keyshortcuts="F1"><kbd>F1</kbd> Help</button>
+    </div>
+    <div class="retro-arcade-score">
+      <span data-arcade-score></span>
+      <span data-arcade-best></span>
+      <span data-arcade-wins></span>
+    </div>
+    <p class="retro-arcade-status" role="status"></p>
+    <div class="retro-arcade-play" data-arcade-play tabindex="-1" role="group" aria-labelledby="arcade-game-title" hidden></div>
+  </section>
+
+  <dialog class="retro-arcade-readme" aria-labelledby="arcade-readme-heading">
+    <div class="retro-arcade-titlebar">
+      <h2 id="arcade-readme-heading">README.TXT</h2>
+      <form method="dialog">
+        <button class="retro-arcade-button" type="submit" autofocus>Close</button>
+      </form>
+    </div>
+    <div class="retro-arcade-readme-body">
+      <p>Use <kbd>↑</kbd> <kbd>↓</kbd> to move through the files and <kbd>Enter</kbd> to open one. <kbd>F1</kbd> opens this file; <kbd>Esc</kbd> backs out to the directory, then to the DOS archive.</p>
+      <p>Leaving the game window, switching tabs or opening a dialog pauses play. Use Resume to continue. The site’s Sound switch also controls game effects.</p>
+      <dl>
+        <% for (const game of page.games) { %>
+        <dt><%= game.id.toUpperCase() %>.EXE — <%= game.title %></dt>
+        <dd><%= game.instructions %></dd>
+        <% } %>
+      </dl>
+      <p>Records and wins are saved in this browser. Higher scores are better except for Seismic Survey, which records your fastest successful clear.</p>
+    </div>
+  </dialog>
+</main>
+<script type="module" src="<%= url_for('/js/retro-arcade.js', { relative: false }) %>"></script>

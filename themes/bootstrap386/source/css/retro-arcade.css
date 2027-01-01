@@ -1,0 +1,319 @@
+.retro-arcade {
+  --arcade-bg: var(--display-bg, #0000a8);
+  --arcade-fg: var(--display-fg, #fff);
+  --arcade-accent: var(--display-accent, #fefe54);
+  --arcade-panel: var(--display-panel, #bbb);
+  --arcade-panel-text: var(--display-panel-text, #000);
+  --arcade-surface: var(--display-surface, #00007c);
+  --arcade-line: var(--display-border, #7f7fc7);
+  --arcade-muted: var(--display-muted, #c6c6f5);
+  --arcade-inset: clamp(8px, 3vw, 28px);
+  max-width: 960px;
+  margin: 18px auto 36px;
+  color: var(--arcade-fg);
+  background: var(--arcade-bg);
+  border: 2px solid var(--arcade-panel);
+  box-shadow: 5px 5px var(--display-recess, #000);
+  font-family: "Lucida Console", Monaco, monospace;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.retro-arcade .retro-arcade-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px var(--arcade-inset);
+  color: var(--arcade-panel-text);
+  background: var(--arcade-panel);
+  border-bottom: 2px solid var(--display-bevel-dark, #555);
+}
+
+.retro-arcade :is(h1, h2) {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font-family: inherit;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.retro-arcade .retro-arcade-titlebar :is(h1, h2) {
+  font-size: 17px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.retro-arcade-drive,
+.retro-arcade-readme form {
+  margin: 0 0 0 auto;
+}
+
+.retro-arcade-drive {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.retro-arcade :is(.retro-arcade-directory, .retro-arcade-game, .retro-arcade-readme-body) {
+  padding: var(--arcade-inset);
+}
+
+.retro-arcade-directory-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.retro-arcade .retro-arcade-directory-heading h2,
+.retro-arcade .retro-arcade-game h2 {
+  font-size: clamp(21px, 4vw, 32px);
+  color: var(--arcade-accent);
+}
+
+.retro-arcade-directory-heading span,
+.retro-arcade-path {
+  color: var(--arcade-muted);
+  font-size: 12px;
+  letter-spacing: .06em;
+}
+
+.retro-arcade-directory > p,
+.retro-arcade-game-head > p:last-child {
+  margin: 7px 0 16px;
+}
+
+.retro-arcade .retro-arcade-files {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--arcade-line);
+  border-top: 0;
+}
+
+.retro-arcade-files li + li {
+  border-top: 1px solid var(--arcade-line);
+}
+
+.retro-arcade .retro-arcade-columns,
+.retro-arcade a.retro-arcade-file {
+  display: grid;
+  grid-template-columns: minmax(11ch, 1fr) minmax(14ch, 2.4fr) minmax(13ch, 1fr);
+  align-items: center;
+  gap: 8px 14px;
+  padding: 11px clamp(7px, 2vw, 15px);
+}
+
+.retro-arcade .retro-arcade-columns {
+  background: var(--arcade-panel);
+  color: var(--arcade-panel-text);
+  padding-block: 5px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.retro-arcade a.retro-arcade-file {
+  color: var(--arcade-fg);
+  background: var(--arcade-surface);
+  text-decoration: none;
+}
+
+.retro-arcade a.retro-arcade-file:is(:hover, :focus, :active) {
+  color: var(--arcade-bg);
+  background: var(--arcade-accent);
+}
+
+.retro-arcade-filename {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.retro-arcade-filename svg {
+  flex: none;
+}
+
+.retro-arcade-program,
+.retro-arcade-record {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.retro-arcade-program span,
+.retro-arcade-record span:last-child {
+  font-size: 12px;
+}
+
+.retro-arcade-record,
+.retro-arcade-columns span:last-child {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.retro-arcade .retro-arcade-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 0;
+}
+
+.retro-arcade .retro-arcade-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 2px solid;
+  border-color: var(--display-bevel-light, #fff) var(--display-bevel-dark, #555)
+    var(--display-bevel-dark, #555) var(--display-bevel-light, #fff);
+  border-radius: 0;
+  background: var(--arcade-panel);
+  color: var(--arcade-panel-text);
+  font: inherit;
+  text-decoration: none;
+}
+
+.retro-arcade .retro-arcade-button:is(:hover, :focus-visible),
+.retro-arcade .retro-arcade-primary {
+  color: var(--arcade-bg);
+  background: var(--arcade-accent);
+}
+
+.retro-arcade .retro-arcade-button:active {
+  border-color: var(--display-bevel-dark, #555) var(--display-bevel-light, #fff)
+    var(--display-bevel-light, #fff) var(--display-bevel-dark, #555);
+}
+
+.retro-arcade :is(.retro-arcade-file, .retro-arcade-button, .retro-arcade-play):focus-visible {
+  outline: 2px dashed var(--arcade-accent);
+  outline-offset: 2px;
+}
+
+.retro-arcade .retro-arcade-file:focus-visible {
+  outline-color: var(--arcade-bg);
+  outline-offset: -4px;
+}
+
+.retro-arcade kbd {
+  padding: 1px 4px;
+  border: 1px solid currentColor;
+  border-radius: 0;
+  color: inherit;
+  background: transparent;
+  box-shadow: none;
+  font: inherit;
+  font-size: .9em;
+}
+
+.retro-arcade .retro-arcade-path {
+  margin: 0 0 5px;
+}
+
+.retro-arcade-score {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 15px;
+  padding: 6px 10px;
+  border: 1px solid var(--arcade-line);
+  background: var(--arcade-surface);
+}
+
+.retro-arcade-score span:first-child {
+  font-weight: bold;
+}
+
+.retro-arcade .retro-arcade-status {
+  margin: 8px 0;
+  color: var(--arcade-accent);
+}
+
+.retro-arcade-play {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.retro-arcade .retro-arcade-readme {
+  width: min(640px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  padding: 0;
+  border: 2px solid var(--arcade-panel);
+  background: var(--arcade-bg);
+  color: var(--arcade-fg);
+}
+
+.retro-arcade-readme::backdrop {
+  background: rgb(0 0 0 / .65);
+}
+
+.retro-arcade-readme dt {
+  color: var(--arcade-accent);
+}
+
+.retro-arcade-readme dd {
+  margin: 3px 0 12px;
+}
+
+.retro-arcade-readme p:last-child {
+  margin-bottom: 0;
+}
+
+.retro-arcade .retro-arcade-button[hidden] {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .retro-arcade .retro-arcade-columns,
+  .retro-arcade a.retro-arcade-file {
+    grid-template-columns: minmax(0, 1fr) minmax(9ch, auto);
+  }
+
+  .retro-arcade .retro-arcade-columns span:nth-child(2) {
+    display: none;
+  }
+
+  .retro-arcade a.retro-arcade-file {
+    padding-block: 8px;
+  }
+
+  .retro-arcade-program {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .retro-arcade-record {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .retro-arcade {
+    margin-top: 8px;
+  }
+
+  .retro-arcade-game .retro-arcade-toolbar {
+    gap: 5px;
+  }
+
+  .retro-arcade-game .retro-arcade-button {
+    padding-inline: 8px;
+  }
+
+  .retro-arcade-game .retro-arcade-button kbd {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .retro-arcade a.retro-arcade-file:is(:hover, :focus-visible),
+  .retro-arcade .retro-arcade-button:focus-visible {
+    outline-color: Highlight;
+  }
+}

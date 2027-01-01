@@ -24,8 +24,71 @@
   const posts = new Set();
   const displays = new Set();
   const notices = [];
+  const terminalKey = "retro-terminal-badges";
+  const challenges = [
+    ["launch", "Command & Conquer"], ["help", "RTFM"], ["directory", "Directory Diver"],
+    ["reader", "Old School Reader"], ["commands", "Power User"], ["color", "System Administrator"],
+    ["random", "Feeling Lucky"], ["pet", "Otter Whisperer"], ["count", "Keyboard Warrior"],
+    ["format", "What Have You Done?"]
+  ];
+  const terminalBadges = [...challenges, ["master", "Terminal Master"]];
+  const terminalEarned = new Set();
+  const used = new Set();
+  let count = 0;
   let ui;
   let noticeTimer;
+
+  function restoreTerminal() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(terminalKey));
+      if (Array.isArray(saved?.earned)) {
+        for (const [id] of challenges) if (saved.earned.includes(id)) terminalEarned.add(id);
+      }
+      if (Array.isArray(saved?.used)) {
+        for (const name of saved.used) if (typeof name === "string") used.add(name);
+      }
+      if (Number.isSafeInteger(saved?.count)) count = Math.max(count, saved.count);
+    } catch {
+      // Continue with in-memory progress.
+    }
+    deriveTerminal();
+  }
+
+  function deriveTerminal() {
+    if (used.size >= 15) terminalEarned.add("commands");
+    if (count >= 100) terminalEarned.add("count");
+    if (challenges.every(([id]) => terminalEarned.has(id))) terminalEarned.add("master");
+  }
+
+  function recordTerminal(id, command) {
+    restoreTerminal();
+    const before = new Set(terminalEarned);
+    if (command) {
+      used.add(command);
+      count++;
+    }
+    if (challenges.some(([key]) => key === id)) terminalEarned.add(id);
+    deriveTerminal();
+    if (!command && before.size === terminalEarned.size) return;
+    try {
+      localStorage.setItem(terminalKey, JSON.stringify({ earned: [...terminalEarned], used: [...used], count }));
+    } catch {
+      // Both views still share this page's progress.
+    }
+    for (const [key, name] of terminalBadges) {
+      if (terminalEarned.has(key) && !before.has(key)) announce(name);
+    }
+    updateUi();
+  }
+
+  function announce(name, reward = "") {
+    const terminal = document.getElementById("retro-terminal");
+    if (terminal?.open) {
+      terminal.dispatchEvent(new CustomEvent("retro:unlock", { detail: { name, reward } }));
+    } else {
+      notices.push({ name, reward });
+    }
+  }
 
   function postPath(value) {
     if (typeof value !== "string" || !value.startsWith("/")) return;
@@ -112,9 +175,19 @@
 
     if (changed || awards.length) save();
     if (awards.includes("secret")) unlockOtterEdition();
-    notices.push(...awards);
+    for (const id of awards) {
+      const [, name] = badges.find(([badgeId]) => badgeId === id);
+      announce(name, id === "secret" ? secretReward : "");
+    }
     updateUi();
   }
+
+  window.addEventListener("retro:achievement-notice", function (event) {
+    const { name } = event.detail || {};
+    if (typeof name !== "string" || !name) return;
+    notices.push({ name });
+    if (ui) showNextNotice();
+  });
 
   window.addEventListener("retro:otter", function (event) {
     const { type, path } = event.detail || {};
@@ -138,6 +211,7 @@
     attributeFilter: ["data-display"]
   });
   restore();
+  restoreTerminal();
   checkDisplay(document.documentElement.dataset.display);
 
   function achievementSummary() {
@@ -158,27 +232,51 @@
     });
   }
 
-  window.retroAchievements = () => [achievementSummary(), ...achievementDetails()];
+  function progress() {
+    return {
+      total: `${earned.size + terminalEarned.size} of ${badges.length + terminalBadges.length} unlocked`,
+      otter: { summary: achievementSummary(), details: achievementDetails() },
+      terminal: {
+        summary: `${terminalEarned.size} of ${terminalBadges.length} unlocked`,
+        details: terminalBadges.map(([id, name]) => {
+          if (terminalEarned.has(id)) return `${name} — unlocked`;
+          if (id === "master") return `Terminal Master — locked (${terminalEarned.size}/${challenges.length} challenges)`;
+          if (id === "commands") return `??? — locked (${used.size}/15 distinct commands)`;
+          if (id === "count") return `??? — locked (${count}/100 commands)`;
+          return "??? — locked";
+        })
+      }
+    };
+  }
+
+  window.retroAchievements = {
+    progress,
+    award: id => recordTerminal(id),
+    count: name => recordTerminal(null, name.endsWith(".EXE") ? "RUN" : name)
+  };
 
   function renderTracker() {
-    ui.summary.textContent = achievementSummary();
-    ui.list.replaceChildren();
-    for (const label of achievementDetails()) {
-      const item = document.createElement("li");
-      item.textContent = label;
-      ui.list.append(item);
+    const { total, otter, terminal } = progress();
+    ui.summary.textContent = total;
+    document.getElementById("retro-otter-summary").textContent = otter.summary;
+    document.getElementById("retro-terminal-summary").textContent = terminal.summary;
+    for (const [group, list] of [[otter, ui.list], [terminal, ui.terminalList]]) {
+      list.replaceChildren(...group.details.map(label => {
+        const item = document.createElement("li");
+        item.textContent = label;
+        return item;
+      }));
     }
   }
 
   function showNextNotice() {
     if (noticeTimer || !notices.length) return;
-    const id = notices.shift();
-    const [, name] = badges.find(([badgeId]) => badgeId === id);
-    const hasReward = id === "secret";
+    const { name, reward } = notices.shift();
     ui.noticeName.textContent = name;
-    ui.noticeReward.hidden = !hasReward;
+    ui.noticeReward.textContent = reward || "";
+    ui.noticeReward.hidden = !reward;
     ui.notice.hidden = false;
-    ui.announcement.textContent = `Achievement unlocked! ${name}${hasReward ? `. ${secretReward}` : ""}`;
+    ui.announcement.textContent = `Achievement unlocked! ${name}${reward ? `. ${reward}` : ""}`;
 
     noticeTimer = window.setTimeout(function () {
       ui.notice.classList.add("is-exiting");
@@ -189,7 +287,7 @@
         noticeTimer = undefined;
         showNextNotice();
       }, 200);
-    }, hasReward ? 5000 : 4800);
+    }, reward ? 5000 : 4800);
   }
 
   function updateTracker() {
@@ -201,6 +299,7 @@
   function updateUi() {
     if (!ui) return;
     updateTracker();
+    window.dispatchEvent(new Event("retro:progress-changed"));
     showNextNotice();
   }
 
@@ -219,12 +318,12 @@
       tracker: document.getElementById("retro-achievement-tracker"),
       summary: document.getElementById("retro-achievement-summary"),
       list: document.getElementById("retro-achievement-list"),
+      terminalList: document.getElementById("retro-terminal-achievement-list"),
       notice: document.getElementById("retro-achievement-notice"),
       noticeName: document.getElementById("retro-achievement-notice-name"),
       noticeReward: document.getElementById("retro-achievement-notice-reward"),
       announcement: document.getElementById("retro-achievement-announcement")
     };
-    ui.noticeReward.textContent = secretReward;
     ui.toggle.hidden = typeof ui.tracker.showModal !== "function";
     updateTracker();
     let pointerStartedOutside = false;
@@ -251,6 +350,10 @@
   });
 
   window.addEventListener("storage", function (event) {
+    if (event.key === terminalKey) {
+      restoreTerminal();
+      updateUi();
+    }
     if (event.key === storageKey || event.key === secretKey) {
       restore();
       updateUi();

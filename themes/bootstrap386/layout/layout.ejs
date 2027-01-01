@@ -25,37 +25,70 @@
     <%- partial('_partial/footer') %>
   </footer>
 </div> <!-- container-narrow -->
-  <dialog class="retro-achievement-tracker" id="retro-achievement-tracker"
-    aria-labelledby="retro-achievement-heading" aria-describedby="retro-achievement-summary">
-    <h2 id="retro-achievement-heading">
-      <span class="retro-achievement-default">Otter achievements</span>
-      <span class="retro-achievement-complete">Otter Legend!</span>
-    </h2>
-    <form method="dialog" class="retro-achievement-close">
-      <button type="submit" aria-label="Close Otter achievements" autofocus>&times;</button>
-    </form>
-    <div class="retro-achievement-victory retro-achievement-complete">
-      <svg class="retro-achievement-trophy" width="96" height="84" viewBox="0 0 32 28"
-           aria-hidden="true" focusable="false" shape-rendering="crispEdges">
-        <path fill="currentColor" d="M4 2h1v2h2v1H5v2H4V5H2V4h2zM27 1h1v2h2v1h-2v2h-1V4h-2V3h2zM2 15h2v2H2zM28 13h2v2h-2zM27 21h1v2h2v1h-2v2h-1v-2h-2v-1h2z"/>
-        <path class="retro-achievement-trophy-detail" d="M2 9h6v2H4v2h1v1h4v2H5v-1H3v-2H2zm28 0h-6v2h4v2h-1v1h-4v2h4v-1h2v-2h1zM14 18h4v5h3v2H11v-2h3zM9 25h14v3H9z"/>
-        <path class="retro-achievement-trophy-shade" d="M7 5h18v10h-1v2h-2v2h-3v1h-6v-1h-3v-2H8v-2H7z"/>
-        <path fill="currentColor" d="M7 5h18v2h-2v8h-1v2h-2v1h-8v-1h-2v-2H9V7H7zM12 26h8v1h-8z"/>
-        <path class="retro-achievement-trophy-face" d="M11 9h2v1h6V9h2v5h-1v2h-8v-2h-1z"/>
-        <path fill="currentColor" d="M13 11h1v1h-1zm5 0h1v1h-1zm-4 2h4v1h-1v1h-2v-1h-1z"/>
-      </svg>
+   <% const hasArcadeAchievements = page.arcade === true; %>
+   <dialog class="retro-achievement-tracker" id="retro-achievement-tracker"
+     aria-labelledby="retro-achievement-heading" aria-describedby="retro-achievement-summary">
+     <h2 id="retro-achievement-heading">
+       <% if (hasArcadeAchievements) { %>
+       <span id="retro-achievement-blog-heading">
+       <% } %>
+       Blog &amp; terminal achievements
+       <% if (hasArcadeAchievements) { %>
+       </span>
+       <span id="retro-achievement-arcade-heading" hidden>
+         <span class="retro-arcade-achievement-default">Arcade achievements</span>
+         <span class="retro-arcade-achievement-complete">Arcade Legend!</span>
+       </span>
+       <% } %>
+     </h2>
+     <form method="dialog" class="retro-achievement-close">
+       <button type="submit" aria-label="Close achievements" autofocus>&times;</button>
+     </form>
+     <% if (hasArcadeAchievements) { %>
+     <div class="retro-achievement-tabs" role="tablist" aria-label="Achievement collections" hidden>
+       <button type="button" id="retro-achievement-blog-tab" role="tab"
+         aria-selected="true" aria-controls="retro-achievement-blog-panel">Blog &amp; terminal</button>
+       <button type="button" id="retro-achievement-arcade-tab" role="tab"
+         aria-selected="false" aria-controls="retro-achievement-arcade-panel" tabindex="-1">Arcade</button>
+     </div>
+     <div id="retro-achievement-blog-panel" role="tabpanel" aria-labelledby="retro-achievement-blog-tab" tabindex="0">
+     <% } %>
+     <p id="retro-achievement-summary"></p>
+     <div class="retro-achievement-victory retro-achievement-complete">
+       <%- partial('_partial/achievement-trophy') %>
       <div>
-        <strong>All achievements unlocked</strong>
+        <strong>Otter Legend! All otter achievements unlocked</strong>
         <p>The otters salute you.</p>
       </div>
     </div>
-    <div class="retro-achievement-progress">
-      <p id="retro-achievement-summary"></p>
+     <div class="retro-achievement-progress retro-achievement-blog-progress">
+      <strong>Otter achievements — <span id="retro-otter-summary"></span></strong>
       <span class="retro-achievement-complete" aria-hidden="true">100%</span>
       <span class="retro-achievement-progress-bar retro-achievement-complete" aria-hidden="true"></span>
-    </div>
-    <ul id="retro-achievement-list"></ul>
-  </dialog>
+     </div>
+     <ul id="retro-achievement-list"></ul>
+     <strong>Terminal achievements — <span id="retro-terminal-summary"></span></strong>
+     <ul id="retro-terminal-achievement-list"></ul>
+     <% if (hasArcadeAchievements) { %>
+     </div>
+     <div id="retro-achievement-arcade-panel" role="tabpanel" aria-labelledby="retro-achievement-arcade-tab"
+       tabindex="0" hidden>
+       <div class="retro-achievement-victory retro-arcade-achievement-complete">
+         <%- partial('_partial/achievement-trophy') %>
+         <div>
+           <strong>All arcade achievements unlocked</strong>
+           <p>You are the Arcade Legend.</p>
+         </div>
+       </div>
+       <div class="retro-achievement-progress">
+         <p id="retro-achievement-arcade-summary"></p>
+         <span class="retro-arcade-achievement-complete" aria-hidden="true">100%</span>
+         <span class="retro-achievement-progress-bar retro-arcade-achievement-complete" aria-hidden="true"></span>
+       </div>
+       <ul id="retro-achievement-arcade-list"></ul>
+     </div>
+     <% } %>
+   </dialog>
    <div class="retro-achievement-notice" id="retro-achievement-notice" aria-hidden="true" hidden>
      <div class="retro-achievement-notice-icon">
        <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor"

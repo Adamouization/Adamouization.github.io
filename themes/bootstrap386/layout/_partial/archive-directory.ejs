@@ -8,6 +8,13 @@
       </tr>
     </thead>
     <tbody>
+      <tr>
+        <td>
+          <a href="<%= url_for('/game/') %>">GAMES</a> <span aria-hidden="true">&lt;DIR&gt;</span>
+          <div class="retro-archive-entry-meta">Arcade games</div>
+        </td>
+        <td>&mdash;</td>
+      </tr>
       <% page.posts.each(function(post) {
         var published = post.date.format('YYYY-MM-DD');
         var categories = post.categories.map(function(category) { return category.name; });
@@ -25,7 +32,7 @@
     </tbody>
   </table>
   <p class="retro-archive-directory-summary">
-    <%= page.posts.length %> <%= page.posts.length === 1 ? 'entry' : 'entries' %><% if (page.total > 1) { %> &middot; Page <%= page.current %> of <%= page.total %><% } %>
+    <%= page.posts.length %> <%= page.posts.length === 1 ? 'post' : 'posts' %> &middot; 1 folder<% if (page.total > 1) { %> &middot; Page <%= page.current %> of <%= page.total %><% } %>
   </p>
   <% if (page.prev || page.next) { %>
   <nav class="retro-archive-directory-pages" aria-label="Archive directory pages">
