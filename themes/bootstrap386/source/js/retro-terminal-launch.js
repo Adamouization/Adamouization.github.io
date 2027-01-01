@@ -5,26 +5,26 @@
   const route = document.querySelector('[data-terminal-route]');
   const start = route?.querySelector('[data-terminal-start]');
   const engineURL = new URL('retro-terminal.js', document.currentScript.src);
-  const games = [
-    ['snake', 'Orchard Coil'],
-    ['mines', 'Seismic Survey'],
-    ['pong', 'Relay Rally'],
-    ['otter', 'Otter Run']
-  ].map(([id, title]) => ({
-    filename: `${id.toUpperCase()}.EXE`,
-    title,
-    run(ctx) {
-      location.assign(new URL(`game/#${id}`, new URL(ctx.home, location.origin)));
-    }
-  }));
   let engine;
   let starting = false;
+
+  async function createTerminal() {
+    const module = await import(engineURL);
+    const games = JSON.parse(dialog.dataset.arcadePrograms).map(([id, title]) => ({
+      filename: `${id.toUpperCase()}.EXE`,
+      title,
+      run(ctx) {
+        location.assign(new URL(`game/#${id}`, new URL(ctx.home, location.origin)));
+      }
+    }));
+    return module.createTerminal(dialog, Boolean(route), games);
+  }
 
   async function launch(trigger) {
     if (starting || dialog.open) return;
     starting = true;
     try {
-      engine ??= import(engineURL).then(module => module.createTerminal(dialog, Boolean(route), games));
+      engine ??= createTerminal();
       const terminal = await engine;
       if (!document.querySelector('dialog[open], .fancybox-wrap, [aria-modal="true"]:not([hidden])')) {
         terminal.open(trigger);

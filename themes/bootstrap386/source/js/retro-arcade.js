@@ -1,11 +1,6 @@
 import './arcade/awards.js';
+import { readRecords, recordResult, storageKey } from './retro-arcade-records.js';
 
-const loaders = {
-  snake: () => import('./arcade/snake.js'),
-  mines: () => import('./arcade/mines.js'),
-  pong: () => import('./arcade/pong.js'),
-  otter: () => import('./arcade/otter.js')
-};
 const arcade = document.querySelector('[data-arcade]');
 const directory = arcade.querySelector('.retro-arcade-directory');
 const game = arcade.querySelector('.retro-arcade-game');
@@ -13,6 +8,7 @@ const play = game.querySelector('[data-arcade-play]');
 const status = game.querySelector('.retro-arcade-status');
 const readme = arcade.querySelector('.retro-arcade-readme');
 const files = Array.from(directory.querySelectorAll('[data-game]'));
+const programs = new Map(files.map(file => [file.dataset.game, file]));
 const parent = directory.querySelector('[data-arcade-parent]');
 const start = game.querySelector('[data-arcade-start]');
 const restart = game.querySelector('[data-arcade-restart]');
@@ -20,27 +16,15 @@ const pause = game.querySelector('[data-arcade-pause]');
 const helpButtons = arcade.querySelectorAll('[data-arcade-help]');
 const soundToggle = document.getElementById('retro-sound-toggle');
 const modalSelector = 'dialog[open], [role="dialog"][aria-modal="true"]:not([hidden]), .fancybox-wrap, #fancybox-loading';
-const storageKey = 'retro-arcade-records';
 
 let selected;
 let round;
+let helpReturnFocus;
 let records = {};
-let storageWritable = true;
-
-function readRecords() {
-  if (!storageWritable) return records;
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey));
-    return saved && typeof saved === 'object' ? saved : {};
-  } catch {
-    return records;
-  }
-}
 
 function formatScore(id, score) {
   if (!Number.isFinite(score)) return '—';
-  const unit = { snake: ' fruit', mines: ' s', pong: ' pts', otter: ' m' }[id];
-  return `${Math.floor(score).toLocaleString()}${unit}`;
+  return `${Math.floor(score).toLocaleString()} ${programs.get(id).dataset.unit}`;
 }
 
 function showRecords() {
@@ -55,43 +39,18 @@ function showRecords() {
   }
 }
 
-function recordResult(id, phase, { score, won, elapsedMs }) {
-  const finishedWin = phase === 'finish' && won === true;
-  if (id === 'mines' && !finishedWin) return;
-
-  records = readRecords();
-  const record = { ...records[id] };
-  const clearTime = Number.isFinite(elapsedMs) && elapsedMs > 0 ? elapsedMs : score * 1000;
-  const better = !Number.isFinite(record.best) ||
-    (id === 'mines' ? clearTime < (record.elapsedMs ?? record.best * 1000) : score > record.best);
-  if (better) {
-    record.best = score;
-    if (id === 'mines') record.elapsedMs = clearTime;
-  }
-  if (finishedWin) record.wins = (Number.isSafeInteger(record.wins) ? record.wins : 0) + 1;
-  if (better || finishedWin) {
-    records[id] = record;
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(records));
-    } catch {
-      // Records still work for this visit if storage is unavailable.
-      storageWritable = false;
-    }
-  }
-  showRecords();
-}
-
 function emit(phase, id, stats) {
   window.dispatchEvent(new CustomEvent('retro:arcade', { detail: { ...stats, id, phase } }));
 }
 
 function scoreText(id, stats) {
   if (id === 'pong') return `Score: ${stats?.score ?? 0}–${stats?.opponent ?? 0}`;
-  if (id === 'mines') {
+  const policy = programs.get(id).dataset.record;
+  if (policy === 'time') {
     const seconds = stats?.score || (Number.isFinite(stats?.elapsedMs) ? Math.ceil(stats.elapsedMs / 1000) : undefined);
     return `Time: ${formatScore(id, seconds)}`;
   }
-  return `Score: ${formatScore(id, stats?.score ?? 0)}`;
+  return `${policy === 'low' ? 'Moves' : 'Score'}: ${formatScore(id, stats?.score ?? 0)}`;
 }
 
 function showScore(id, stats) {
@@ -123,14 +82,14 @@ function syncLocation() {
   const id = file?.dataset.game;
   if (id === selected) return;
 
-  const previousFile = files.find(link => link.dataset.game === selected);
+  const previousFile = programs.get(selected);
   clearRound();
   selected = id;
   game.hidden = !id;
   directory.hidden = !!id;
   showRecords();
   if (!id) {
-    previousFile?.focus();
+    if (!document.querySelector(modalSelector)) previousFile?.focus();
     return;
   }
 
@@ -153,6 +112,7 @@ function focusPlay(current) {
   const target = current.focus?.isConnected
     ? current.focus : play.querySelector('[data-arcade-autofocus]') || play;
   target.focus({ preventScroll: true });
+  target.scrollIntoView({ block: 'nearest' });
 }
 
 function pauseRound(message) {
@@ -176,9 +136,13 @@ function handleStats(current, phase, stats) {
   if (phase === 'finish') {
     current.state = 'finished';
     showState(`${stats.won ? 'You win!' : 'Game over.'} ${score}`);
-    if (play.contains(document.activeElement)) restart.focus({ preventScroll: true });
+    if (play.contains(document.activeElement)) restart.focus();
   }
-  recordResult(current.id, phase, stats);
+  const updated = recordResult(current.id, phase, stats, records);
+  if (updated !== records) {
+    records = updated;
+    showRecords();
+  }
   emit(phase, current.id, stats);
 }
 
@@ -192,7 +156,7 @@ async function startRound() {
   prepareSound();
 
   try {
-    const { default: mount } = await loaders[current.id]();
+    const { default: mount } = await import(`./arcade/${current.id}.js`);
     if (round !== current) return;
 
     // Hold synchronous mount reports until listeners have received Start.
@@ -285,9 +249,21 @@ function playSound(effect) {
 
 function openHelp() {
   if (document.querySelector(modalSelector)) return;
+  const active = document.activeElement;
+  helpReturnFocus = round?.state === 'running' && play.contains(active) ? pause : active;
+  for (const entry of readme.querySelectorAll('[data-arcade-help-for]')) {
+    entry.hidden = Boolean(selected && selected !== entry.dataset.arcadeHelpFor);
+  }
+  readme.querySelector('[data-arcade-directory-help]').hidden = Boolean(selected);
   pauseRound('Paused for README.TXT. Choose Resume to continue.');
   readme.showModal();
+  readme.scrollTop = 0;
 }
+
+readme.addEventListener('close', () => {
+  if (helpReturnFocus?.isConnected && !helpReturnFocus.closest('[hidden]') &&
+      !document.querySelector(modalSelector)) helpReturnFocus.focus();
+});
 
 function siteTakesEscape() {
   const search = document.getElementById('local-search-result');
@@ -304,8 +280,10 @@ document.addEventListener('keydown', event => {
   const target = event.target;
   if (event.defaultPrevented || !event.cancelable || event.isComposing || event.keyCode === 229 ||
       event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || !(target instanceof Element) ||
-      target.isContentEditable || target.closest('input, textarea, select, [role="textbox"], [role="combobox"]') ||
       document.querySelector(modalSelector)) return;
+  const editable = target.isContentEditable ||
+    target.closest('input, textarea, select, [role="textbox"], [role="combobox"]');
+  if (editable && !play.contains(target)) return;
 
   if (event.key === 'Escape' && !siteTakesEscape()) {
     // Let document-level controls dismiss first, then take priority over Escape-to-home.
@@ -318,11 +296,17 @@ document.addEventListener('keydown', event => {
       (arcade.contains(target) || target === document.body)) {
     event.preventDefault();
     openHelp();
-  } else if (!selected && (event.key === 'ArrowUp' || event.key === 'ArrowDown')) {
-    const index = files.indexOf(target.closest('[data-game]'));
+  } else if (!selected && ['ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) {
+    const folderStart = target.matches('.retro-arcade-folder h3')
+      ? target.parentElement.querySelector('[data-game]') : null;
+    const index = files.indexOf(folderStart || target.closest('[data-game]'));
     if (index < 0 && target !== document.body) return;
     event.preventDefault();
-    const next = event.key === 'ArrowDown' ? index + 1 : (index < 0 ? files.length - 1 : index - 1);
+    let next;
+    if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = files.length - 1;
+    else if (event.key === 'ArrowDown') next = folderStart ? index : index + 1;
+    else next = index < 0 ? files.length - 1 : index - 1;
     files[(next + files.length) % files.length].focus();
   }
 });
@@ -334,11 +318,12 @@ pause.addEventListener('click', () => {
   if (round?.state === 'running') {
     pauseRound('Paused. Choose Resume to continue.');
   } else if (round?.state === 'paused' && canPlay()) {
-    round.state = 'running';
+    const current = round;
+    current.state = 'running';
     showState('In play.');
     prepareSound();
-    round.instance.resume();
-    focusPlay(round);
+    current.instance.resume();
+    if (current.state === 'running') focusPlay(current);
   }
 });
 for (const button of helpButtons) {
@@ -380,7 +365,7 @@ window.addEventListener('hashchange', syncLocation);
 window.addEventListener('popstate', syncLocation);
 window.addEventListener('storage', event => {
   if (event.key !== storageKey && event.key !== null) return;
-  records = readRecords();
+  records = readRecords(records);
   showRecords();
 });
 

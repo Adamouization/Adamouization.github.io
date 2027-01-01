@@ -36,6 +36,8 @@
   const used = new Set();
   let count = 0;
   let ui;
+  let arcadeGame;
+  let activeNotice;
   let noticeTimer;
 
   function restoreTerminal() {
@@ -214,64 +216,124 @@
   restoreTerminal();
   checkDisplay(document.documentElement.dataset.display);
 
-  function achievementSummary() {
-    return `${earned.size} of ${badges.length} unlocked`;
-  }
-
-  function achievementDetails() {
+  function otterDetails() {
     return badges.map(([id, name]) => {
       const unlocked = earned.has(id);
-      let label = unlocked ? `${name} — unlocked` : "??? — locked";
-
-      if (!unlocked && id === "read") label += ` (${posts.size}/${postTarget} posts read)`;
-      if (!unlocked && id === "display") {
-        label += ` (${displays.size}/${standardDisplays.length} displays tried)`;
-      }
-      if (unlocked && id === "secret") label += `. ${secretReward}`;
-      return label;
+      let hint;
+      if (id === "read") hint = `${posts.size}/${postTarget} posts read`;
+      if (id === "display") hint = `${displays.size}/${standardDisplays.length} displays tried`;
+      return { name: unlocked ? name : "???", unlocked, hint, reward: id === "secret" ? secretReward : "" };
     });
+  }
+
+  function terminalDetails() {
+    return terminalBadges.map(([id, name]) => {
+      const unlocked = terminalEarned.has(id);
+      let hint;
+      if (id === "master") hint = `${terminalEarned.size}/${challenges.length} challenges`;
+      if (id === "commands") hint = `${used.size}/15 distinct commands`;
+      if (id === "count") hint = `${count}/100 commands`;
+      return { name: unlocked || id === "master" ? name : "???", unlocked, hint };
+    });
+  }
+
+  function achievementLabel({ name, unlocked, hint, reward }) {
+    if (unlocked) return `${name} — unlocked${reward ? `. ${reward}` : ""}`;
+    return `${name} — locked${hint ? ` (${hint})` : ""}`;
   }
 
   function progress() {
     return {
       total: `${earned.size + terminalEarned.size} of ${badges.length + terminalBadges.length} unlocked`,
-      otter: { summary: achievementSummary(), details: achievementDetails() },
+      otter: {
+        summary: `${earned.size} of ${badges.length} unlocked`,
+        details: otterDetails().map(achievementLabel)
+      },
       terminal: {
         summary: `${terminalEarned.size} of ${terminalBadges.length} unlocked`,
-        details: terminalBadges.map(([id, name]) => {
-          if (terminalEarned.has(id)) return `${name} — unlocked`;
-          if (id === "master") return `Terminal Master — locked (${terminalEarned.size}/${challenges.length} challenges)`;
-          if (id === "commands") return `??? — locked (${used.size}/15 distinct commands)`;
-          if (id === "count") return `??? — locked (${count}/100 commands)`;
-          return "??? — locked";
-        })
+        details: terminalDetails().map(achievementLabel)
       }
     };
   }
 
   window.retroAchievements = {
     progress,
+    renderCollection,
     award: id => recordTerminal(id),
     count: name => recordTerminal(null, name.endsWith(".EXE") ? "RUN" : name)
   };
 
+  function renderCollection(id, unlocked, details) {
+    const element = field => document.getElementById(`retro-achievement-${id}-${field}`);
+    const total = details.length;
+    const meter = element("meter");
+    meter.max = total;
+    meter.value = unlocked;
+    element("summary").textContent = `${unlocked} of ${total} unlocked`;
+    element("percent").textContent = `${Math.round(unlocked / total * 100)}%`;
+    element("victory").hidden = unlocked !== total;
+    const lockedIcon = document.getElementById("retro-achievement-locked-icon").content;
+    const unlockedIcon = document.getElementById("retro-achievement-unlocked-icon").content;
+    element("list").replaceChildren(...details.map(detail => {
+      const item = document.createElement("li");
+      const label = document.createElement("span");
+      label.textContent = achievementLabel(detail);
+      const icon = detail.unlocked ? unlockedIcon : lockedIcon;
+      item.append(icon.cloneNode(true), label);
+      return item;
+    }));
+  }
+
   function renderTracker() {
-    const { total, otter, terminal } = progress();
-    ui.summary.textContent = total;
-    document.getElementById("retro-otter-summary").textContent = otter.summary;
-    document.getElementById("retro-terminal-summary").textContent = terminal.summary;
-    for (const [group, list] of [[otter, ui.list], [terminal, ui.terminalList]]) {
-      list.replaceChildren(...group.details.map(label => {
-        const item = document.createElement("li");
-        item.textContent = label;
-        return item;
-      }));
+    renderCollection("otter", earned.size, otterDetails());
+    renderCollection("terminal", terminalEarned.size, terminalDetails());
+  }
+
+  function initTabs(tracker) {
+    const tabs = [...tracker.querySelectorAll('[role="tab"]')];
+    const defaultTab = tabs.find(tab => tab.getAttribute("aria-selected") === "true");
+
+    function selectTab(selected) {
+      for (const tab of tabs) {
+        const active = tab === selected;
+        tab.setAttribute("aria-selected", String(active));
+        tab.tabIndex = active ? 0 : -1;
+        document.getElementById(tab.getAttribute("aria-controls")).hidden = !active;
+      }
+      tracker.setAttribute("aria-describedby", selected.id.replace(/-tab$/, "-summary"));
     }
+
+    for (const [index, tab] of tabs.entries()) {
+      tab.addEventListener("click", () => selectTab(tab));
+      tab.addEventListener("keydown", event => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        let next;
+        if (event.key === "ArrowLeft") next = (index + tabs.length - 1) % tabs.length;
+        else if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        selectTab(tabs[next]);
+        tabs[next].focus();
+      });
+    }
+
+    return () => selectTab(defaultTab);
+  }
+
+  function hideNotice() {
+    window.clearTimeout(noticeTimer);
+    ui.notice.hidden = true;
+    ui.notice.classList.remove("is-exiting");
+    ui.announcement.textContent = "";
+    activeNotice = undefined;
   }
 
   function showNextNotice() {
-    if (noticeTimer || !notices.length) return;
-    const { name, reward } = notices.shift();
+    if (arcadeGame?.hidden === false || activeNotice || !notices.length) return;
+    activeNotice = notices.shift();
+    const { name, reward } = activeNotice;
     ui.noticeName.textContent = name;
     ui.noticeReward.textContent = reward || "";
     ui.noticeReward.hidden = !reward;
@@ -281,24 +343,15 @@
     noticeTimer = window.setTimeout(function () {
       ui.notice.classList.add("is-exiting");
       noticeTimer = window.setTimeout(function () {
-        ui.notice.hidden = true;
-        ui.notice.classList.remove("is-exiting");
-        ui.announcement.textContent = "";
-        noticeTimer = undefined;
+        hideNotice();
         showNextNotice();
       }, 200);
     }, reward ? 5000 : 4800);
   }
 
-  function updateTracker() {
-    if (earned.size === badges.length) ui.tracker.setAttribute("data-complete", "true");
-    else ui.tracker.removeAttribute("data-complete");
-    if (ui.tracker.open) renderTracker();
-  }
-
   function updateUi() {
     if (!ui) return;
-    updateTracker();
+    if (ui.tracker.open) renderTracker();
     window.dispatchEvent(new Event("retro:progress-changed"));
     showNextNotice();
   }
@@ -316,21 +369,33 @@
     ui = {
       toggle: document.getElementById("retro-achievement-toggle"),
       tracker: document.getElementById("retro-achievement-tracker"),
-      summary: document.getElementById("retro-achievement-summary"),
-      list: document.getElementById("retro-achievement-list"),
-      terminalList: document.getElementById("retro-terminal-achievement-list"),
       notice: document.getElementById("retro-achievement-notice"),
       noticeName: document.getElementById("retro-achievement-notice-name"),
       noticeReward: document.getElementById("retro-achievement-notice-reward"),
       announcement: document.getElementById("retro-achievement-announcement")
     };
+    arcadeGame = document.querySelector("[data-arcade] .retro-arcade-game");
+    if (arcadeGame) {
+      new MutationObserver(function () {
+        if (arcadeGame.hidden) {
+          showNextNotice();
+        } else if (activeNotice) {
+          // Give an interrupted notice a full turn when the player returns.
+          notices.unshift(activeNotice);
+          hideNotice();
+        }
+      }).observe(arcadeGame, { attributeFilter: ["hidden"] });
+    }
     ui.toggle.hidden = typeof ui.tracker.showModal !== "function";
-    updateTracker();
+    const resetTabs = initTabs(ui.tracker);
     let pointerStartedOutside = false;
     ui.toggle.addEventListener("click", function () {
       pointerStartedOutside = false;
       renderTracker();
+      resetTabs();
       ui.tracker.showModal();
+      ui.tracker.scrollTop = 0;
+      ui.tracker.querySelector('[role="tabpanel"]:not([hidden])').scrollTop = 0;
     });
     ui.tracker.addEventListener("pointerdown", function (event) {
       pointerStartedOutside = isOutsideTracker(event);

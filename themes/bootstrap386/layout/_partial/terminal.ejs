@@ -1,4 +1,5 @@
 <dialog id="retro-terminal" aria-labelledby="retro-terminal-title" data-home="<%= config.root %>"
+        data-arcade-programs="<%= arcade_programs() %>"
         data-archive="<%= url_for(config.archive_dir + '/', { relative: false }) %>"
         data-catalog="<%= url_for('/terminal/catalog.json', { relative: false }) %>"
         data-search="<%= url_for('/terminal/search.json', { relative: false }) %>">

@@ -25,69 +25,67 @@
     <%- partial('_partial/footer') %>
   </footer>
 </div> <!-- container-narrow -->
-   <% const hasArcadeAchievements = page.arcade === true; %>
-   <dialog class="retro-achievement-tracker" id="retro-achievement-tracker"
-     aria-labelledby="retro-achievement-heading" aria-describedby="retro-achievement-summary">
-     <h2 id="retro-achievement-heading">
-       <% if (hasArcadeAchievements) { %>
-       <span id="retro-achievement-blog-heading">
-       <% } %>
-       Blog &amp; terminal achievements
-       <% if (hasArcadeAchievements) { %>
-       </span>
-       <span id="retro-achievement-arcade-heading" hidden>
-         <span class="retro-arcade-achievement-default">Arcade achievements</span>
-         <span class="retro-arcade-achievement-complete">Arcade Legend!</span>
-       </span>
-       <% } %>
-     </h2>
-     <form method="dialog" class="retro-achievement-close">
-       <button type="submit" aria-label="Close achievements" autofocus>&times;</button>
-     </form>
-     <% if (hasArcadeAchievements) { %>
-     <div class="retro-achievement-tabs" role="tablist" aria-label="Achievement collections" hidden>
-       <button type="button" id="retro-achievement-blog-tab" role="tab"
-         aria-selected="true" aria-controls="retro-achievement-blog-panel">Blog &amp; terminal</button>
-       <button type="button" id="retro-achievement-arcade-tab" role="tab"
-         aria-selected="false" aria-controls="retro-achievement-arcade-panel" tabindex="-1">Arcade</button>
-     </div>
-     <div id="retro-achievement-blog-panel" role="tabpanel" aria-labelledby="retro-achievement-blog-tab" tabindex="0">
-     <% } %>
-     <p id="retro-achievement-summary"></p>
-     <div class="retro-achievement-victory retro-achievement-complete">
-       <%- partial('_partial/achievement-trophy') %>
-      <div>
-        <strong>Otter Legend! All otter achievements unlocked</strong>
-        <p>The otters salute you.</p>
+    <%
+      const achievementCollections = [
+        { id: 'otter', name: 'Otter', count: 11, victory: 'Otter Legend! All otter achievements unlocked', message: 'The otters salute you.' },
+        { id: 'terminal', name: 'Terminal', count: 11, victory: 'Terminal Master! All terminal achievements unlocked', message: 'You completed every terminal challenge.' }
+      ];
+      if (page.arcade === true) {
+        achievementCollections.push({
+          id: 'arcade', name: 'Arcade', count: 26, victory: 'Full Circuit! All arcade achievements unlocked',
+          message: 'You completed every arcade challenge.'
+        });
+      }
+      const defaultAchievementTab = page.arcade === true ? 'arcade' : 'otter';
+    %>
+    <dialog class="retro-achievement-tracker" id="retro-achievement-tracker"
+      aria-labelledby="retro-achievement-heading" aria-describedby="retro-achievement-<%= defaultAchievementTab %>-summary">
+      <h2 id="retro-achievement-heading">Achievements</h2>
+      <form method="dialog" class="retro-achievement-close">
+        <button type="submit" aria-label="Close achievements" autofocus>&times;</button>
+      </form>
+      <div class="retro-achievement-tabs" role="tablist" aria-label="Achievement collections">
+        <% for (const { id, name } of achievementCollections) { %>
+        <button type="button" id="retro-achievement-<%= id %>-tab" role="tab"
+          aria-selected="<%= id === defaultAchievementTab %>"
+          aria-controls="retro-achievement-<%= id %>-panel"
+          tabindex="<%= id === defaultAchievementTab ? 0 : -1 %>"><%= name %></button>
+        <% } %>
       </div>
-    </div>
-     <div class="retro-achievement-progress retro-achievement-blog-progress">
-      <strong>Otter achievements — <span id="retro-otter-summary"></span></strong>
-      <span class="retro-achievement-complete" aria-hidden="true">100%</span>
-      <span class="retro-achievement-progress-bar retro-achievement-complete" aria-hidden="true"></span>
-     </div>
-     <ul id="retro-achievement-list"></ul>
-     <strong>Terminal achievements — <span id="retro-terminal-summary"></span></strong>
-     <ul id="retro-terminal-achievement-list"></ul>
-     <% if (hasArcadeAchievements) { %>
-     </div>
-     <div id="retro-achievement-arcade-panel" role="tabpanel" aria-labelledby="retro-achievement-arcade-tab"
-       tabindex="0" hidden>
-       <div class="retro-achievement-victory retro-arcade-achievement-complete">
-         <%- partial('_partial/achievement-trophy') %>
-         <div>
-           <strong>All arcade achievements unlocked</strong>
-           <p>You are the Arcade Legend.</p>
-         </div>
-       </div>
-       <div class="retro-achievement-progress">
-         <p id="retro-achievement-arcade-summary"></p>
-         <span class="retro-arcade-achievement-complete" aria-hidden="true">100%</span>
-         <span class="retro-achievement-progress-bar retro-arcade-achievement-complete" aria-hidden="true"></span>
-       </div>
-       <ul id="retro-achievement-arcade-list"></ul>
-     </div>
-     <% } %>
+      <% for (const { id, name, count, victory, message } of achievementCollections) { %>
+      <div id="retro-achievement-<%= id %>-panel" role="tabpanel" aria-labelledby="retro-achievement-<%= id %>-tab"
+        tabindex="0"<% if (id !== defaultAchievementTab) { %> hidden<% } %>>
+        <div class="retro-achievement-victory" id="retro-achievement-<%= id %>-victory" hidden>
+          <%- partial('_partial/achievement-trophy') %>
+          <div>
+            <strong><%= victory %></strong>
+            <p><%= message %></p>
+          </div>
+        </div>
+        <div class="retro-achievement-progress">
+          <p id="retro-achievement-<%= id %>-summary"></p>
+          <span id="retro-achievement-<%= id %>-percent" aria-hidden="true"></span>
+          <progress id="retro-achievement-<%= id %>-meter" aria-label="<%= name %> achievements progress"
+            max="<%= count %>" value="0"></progress>
+        </div>
+        <ul class="retro-achievement-list" id="retro-achievement-<%= id %>-list" role="list"></ul>
+      </div>
+      <% } %>
+      <div id="achievement-backup-controls" data-arcade-record-policies="<%= arcade_record_policies() %>"></div>
+      <template id="retro-achievement-locked-icon">
+        <svg class="retro-achievement-lock" width="16" height="16" viewBox="0 0 16 16"
+          fill="currentColor" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+          <path d="M5 7V4h1V3h1V2h3v1h1v1h1v3h-2V4H7v3z"/>
+          <path fill-rule="evenodd" d="M3 7h11v7H3z M8 9h2v2H9v2H8z"/>
+        </svg>
+      </template>
+      <template id="retro-achievement-unlocked-icon">
+        <svg class="retro-achievement-lock" width="16" height="16" viewBox="0 0 16 16"
+          fill="currentColor" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+          <path d="M5 7V4h1V3h1V2h4v1h1v1h1v2h-2V4H7v3z"/>
+          <path fill-rule="evenodd" d="M3 7h11v7H3z M5 10h2v1h1v-1h1V9h1V8h2v1h-1v1h-1v1H9v1H8v1H7v-1H6v-1H5z"/>
+        </svg>
+      </template>
    </dialog>
    <div class="retro-achievement-notice" id="retro-achievement-notice" aria-hidden="true" hidden>
      <div class="retro-achievement-notice-icon">

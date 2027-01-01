@@ -234,6 +234,19 @@ video {
   display: block;
   height: auto;
 }
+.travel-flags {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, 32px);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.travel-flags img {
+  margin: 0;
+  max-width: none;
+  image-rendering: pixelated;
+  outline: 1px solid currentColor;
+  box-shadow: 3px 3px #000;
+}
 .slogan .icon-heart {
   opacity: 0.5;
   margin-right: 5px;

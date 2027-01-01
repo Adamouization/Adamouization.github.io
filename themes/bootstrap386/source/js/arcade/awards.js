@@ -1,3 +1,5 @@
+import { initArcadeII } from "./awards-ii.js";
+
 const storageKey = "retro-arcade-achievements";
 const gameIds = ["snake", "mines", "pong", "otter"];
 const badges = [
@@ -11,8 +13,8 @@ const badges = [
   ["training-wheels", "Training Wheels", "Cover 100 m in one Otter ride"],
   ["tour-de-london", "Tour de London", "Cover 1,000 m in one Otter ride"],
   ["iron-otter", "Iron Otter", "Cover 5,000 m in one Otter ride"],
-  ["jack", "Jack of All Trades", "Start all four games"],
-  ["legend", "Arcade Legend", "Unlock every other Arcade achievement"]
+  ["jack", "Jack of All Trades", "Start Orchard Coil, Seismic Survey, Relay Rally and Otter Run"],
+  ["legend", "Arcade Legend", "Unlock the other 11 original Arcade achievements"]
 ];
 const gameplayBadges = badges.slice(0, -2);
 const earned = new Set();
@@ -95,56 +97,24 @@ function recordGame({ id, phase, score, won, opponent, difficulty, elapsedMs }) 
   }
 }
 
-function init(tabs, tracker) {
-  const entries = ["blog", "arcade"].map(name => ({
-    tab: document.getElementById(`retro-achievement-${name}-tab`),
-    panel: document.getElementById(`retro-achievement-${name}-panel`),
-    heading: document.getElementById(`retro-achievement-${name}-heading`),
-    summaryId: name === "arcade" ? "retro-achievement-arcade-summary" : "retro-achievement-summary"
-  }));
-  const summary = document.getElementById("retro-achievement-arcade-summary");
-  const list = document.getElementById("retro-achievement-arcade-list");
-  let renderedCount;
+function notify(name) {
+  window.dispatchEvent(new CustomEvent("retro:achievement-notice", { detail: { name } }));
+}
 
-  function selectTab(selected) {
-    for (const entry of entries) {
-      const active = entry === selected;
-      entry.tab.setAttribute("aria-selected", String(active));
-      entry.tab.tabIndex = active ? 0 : -1;
-      entry.panel.hidden = !active;
-      entry.heading.hidden = !active;
-    }
-    tracker.setAttribute("aria-describedby", selected.summaryId);
-  }
-
-  for (const [index, entry] of entries.entries()) {
-    entry.tab.addEventListener("click", () => selectTab(entry));
-    entry.tab.addEventListener("keydown", event => {
-      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      let next;
-      if (event.key === "ArrowLeft") next = (index + entries.length - 1) % entries.length;
-      else if (event.key === "ArrowRight") next = (index + 1) % entries.length;
-      else if (event.key === "Home") next = 0;
-      else if (event.key === "End") next = entries.length - 1;
-      else return;
-      event.preventDefault();
-      selectTab(entries[next]);
-      entries[next].tab.focus();
-    });
-  }
-  tabs.hidden = false;
+function init() {
+  let additionalBadges;
+  let legacyComplete;
+  let renderedLegacyCount;
 
   function render() {
-    if (renderedCount === earned.size) return;
-    renderedCount = earned.size;
-    tracker.toggleAttribute("data-arcade-complete", earned.has("legend"));
-    summary.textContent = `${earned.size} of ${badges.length} unlocked`;
-    list.replaceChildren(...badges.map(([id, name, hint]) => {
-      const item = document.createElement("li");
-      const status = earned.has(id) ? "unlocked" : `locked (${hint})`;
-      item.textContent = `${name} — ${status}`;
-      return item;
-    }));
+    renderedLegacyCount = earned.size;
+    const items = [
+      ...badges.map(([id, name, hint]) => ({ name, hint, earned: earned.has(id) })),
+      ...additionalBadges
+    ];
+    const count = items.filter(item => item.earned).length;
+    const details = items.map(({ name, hint, earned }) => ({ name, hint, unlocked: earned }));
+    window.retroAchievements.renderCollection("arcade", count, details);
   }
 
   function update(record) {
@@ -155,20 +125,38 @@ function init(tabs, tracker) {
     record();
     deriveBadges();
     if (earned.size !== previous.size || started.size !== previousStarted) save();
-    render();
     for (const [id, name] of badges) {
       if (earned.has(id) && !previous.has(id)) {
-        window.dispatchEvent(new CustomEvent("retro:achievement-notice", { detail: { name } }));
+        notify(name);
       }
     }
+    return !previous.has("legend") && earned.has("legend");
   }
 
   update(() => earned.add("visit"));
+  const updateLegacyComplete = initArcadeII({
+    render(items) {
+      additionalBadges = items;
+      render();
+    },
+    notify
+  });
+
+  function syncProgress(announce = false) {
+    const complete = earned.has("legend");
+    if (legacyComplete !== complete) {
+      legacyComplete = complete;
+      updateLegacyComplete(complete, { announce });
+    }
+    if (renderedLegacyCount !== earned.size) render();
+  }
+
+  syncProgress();
 
   window.addEventListener("retro:arcade", event => {
     const { id, phase } = event.detail || {};
     if (!gameIds.includes(id) || !["start", "score", "finish"].includes(phase)) return;
-    update(() => recordGame(event.detail));
+    syncProgress(update(() => recordGame(event.detail)));
   });
 
   window.addEventListener("storage", event => {
@@ -176,7 +164,7 @@ function init(tabs, tracker) {
     const saved = parseProgress(event.newValue);
     mergeProgress(saved);
     deriveBadges();
-    render();
+    syncProgress();
 
     // Keep both tabs' progress when they write to storage at the same time.
     if (gameplayBadges.some(([id]) => earned.has(id) && !saved.earned.includes(id)) ||
@@ -187,6 +175,4 @@ function init(tabs, tracker) {
   });
 }
 
-const tracker = document.getElementById("retro-achievement-tracker");
-const tabs = tracker?.querySelector(".retro-achievement-tabs");
-if (tabs) init(tabs, tracker);
+if (document.getElementById("retro-achievement-arcade-panel")) init();

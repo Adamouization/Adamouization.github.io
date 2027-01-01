@@ -34,3 +34,5 @@
 <script src="<%= url_for('/js/retro-tooltip.js') %>" defer></script>
 <script src="<%= url_for('/js/retro-reading-history.js') %>" defer
   <% if (is_post() && page.published) { %>data-reading-history-path="<%= url_for(page.path, { relative: false }) %>"<% } %>></script>
+<link rel="stylesheet" href="<%= url_for('/css/retro-achievement-backup.css') %>">
+<script src="<%= url_for('/js/retro-achievement-backup.js') %>" type="module"></script>

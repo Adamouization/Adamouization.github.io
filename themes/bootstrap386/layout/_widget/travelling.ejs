@@ -1,5 +1,21 @@
+<%
+  const countries = {
+    mc: 'Monaco', fr: 'France', it: 'Italy', do: 'Dominican Republic',
+    'gb-eng': 'England', ca: 'Canada', mv: 'Maldives', ae: 'United Arab Emirates',
+    ie: 'Ireland', ch: 'Switzerland', us: 'United States', es: 'Spain',
+    tn: 'Tunisia', tr: 'Turkey', gr: 'Greece', va: 'Vatican City',
+    mu: 'Mauritius', jp: 'Japan', se: 'Sweden', 'gb-sct': 'Scotland',
+    eg: 'Egypt', hu: 'Hungary', cz: 'Czechia', 'gb-wls': 'Wales',
+    nl: 'Netherlands', dk: 'Denmark', de: 'Germany', hr: 'Croatia',
+    pt: 'Portugal', me: 'Montenegro'
+  };
+%>
 <div class="widget">
   <h4>Travelling</h4>
-  <p>Number of countries visited: <b style="font-weight:bold;font-style:italic">30</b></p>
-  <p>🇲🇨 🇫🇷 🇮🇹 🇩🇴 🏴󠁧󠁢󠁥󠁮󠁧󠁿 🇨🇦 🇲🇻 🇦🇪 🇮🇪 🇨🇭 🇺🇸 🇪🇸 🇹🇳 🇹🇷 🇬🇷 🇻🇦 🇲🇺 🇯🇵 🇸🇪 🏴󠁧󠁢󠁳󠁣󠁴󠁿 🇪🇬 🇭🇺 🇨🇿 🏴󠁧󠁢󠁷󠁬󠁳󠁿 🇳🇱 🇩🇰 🇩🇪 🇭🇷 🇵🇹 🇲🇪</p>
+  <p>Number of countries visited: <b style="font-weight:bold;font-style:italic"><%= Object.keys(countries).length %></b></p>
+  <div class="travel-flags">
+    <% Object.entries(countries).forEach(([code, name]) => { %>
+      <img class="nofancybox" draggable="false" src="<%= url_for('images/flags/' + code + '.png') %>" alt="<%= name %>" title="<%= name %>" width="32" height="24" loading="lazy">
+    <% }); %>
+  </div>
 </div>

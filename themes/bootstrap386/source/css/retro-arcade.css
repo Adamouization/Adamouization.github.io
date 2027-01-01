@@ -17,6 +17,7 @@
   font-family: "Lucida Console", Monaco, monospace;
   font-size: 14px;
   line-height: 1.55;
+  -webkit-tap-highlight-color: rgba(127, 127, 127, .3);
 }
 
 .retro-arcade .retro-arcade-titlebar {
@@ -83,6 +84,58 @@
   margin: 7px 0 16px;
 }
 
+.retro-arcade-folders {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-bottom: 14px;
+}
+
+.retro-arcade .retro-arcade-folders a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 3px 8px;
+  border: 1px solid var(--arcade-line);
+  background: var(--arcade-surface);
+  color: var(--arcade-fg);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.retro-arcade-folders a span {
+  padding-inline: 3px;
+  background: var(--arcade-panel);
+  color: var(--arcade-panel-text);
+}
+
+.retro-arcade .retro-arcade-folders a:is(:hover, :focus-visible) {
+  background: var(--arcade-accent);
+  color: var(--arcade-bg);
+}
+
+.retro-arcade .retro-arcade-folder h3 {
+  margin: 0;
+  padding: 5px clamp(7px, 2vw, 15px);
+  border: 1px solid var(--arcade-line);
+  border-bottom: 0;
+  background: var(--arcade-bg);
+  color: var(--arcade-accent);
+  font: bold 12px/1.55 "Lucida Console", Monaco, monospace;
+  scroll-margin-top: 4rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.retro-arcade-folder + .retro-arcade-folder {
+  margin-top: 7px;
+}
+
+.retro-arcade-folder h3 span {
+  color: var(--arcade-muted);
+}
+
 .retro-arcade .retro-arcade-files {
   list-style: none;
   margin: 0;
@@ -101,7 +154,7 @@
   grid-template-columns: minmax(11ch, 1fr) minmax(14ch, 2.4fr) minmax(13ch, 1fr);
   align-items: center;
   gap: 8px 14px;
-  padding: 11px clamp(7px, 2vw, 15px);
+  padding: 5px clamp(7px, 2vw, 15px);
 }
 
 .retro-arcade .retro-arcade-columns {
@@ -113,6 +166,8 @@
 }
 
 .retro-arcade a.retro-arcade-file {
+  min-height: 44px;
+  scroll-margin-top: 4rem;
   color: var(--arcade-fg);
   background: var(--arcade-surface);
   text-decoration: none;
@@ -188,12 +243,12 @@
     var(--display-bevel-light, #fff) var(--display-bevel-dark, #555);
 }
 
-.retro-arcade :is(.retro-arcade-file, .retro-arcade-button, .retro-arcade-play):focus-visible {
+.retro-arcade :is(.retro-arcade-file, .retro-arcade-button, .retro-arcade-play, .retro-arcade-folders a, .retro-arcade-folder h3):focus-visible {
   outline: 2px dashed var(--arcade-accent);
   outline-offset: 2px;
 }
 
-.retro-arcade .retro-arcade-file:focus-visible {
+.retro-arcade :is(.retro-arcade-file, .retro-arcade-folders a):focus-visible {
   outline-color: var(--arcade-bg);
   outline-offset: -4px;
 }
@@ -238,6 +293,15 @@
   margin-inline: auto;
 }
 
+html:has(.retro-arcade-game:not([hidden])) {
+  scroll-padding-top: 40px;
+}
+
+/* The floating shortcut can cover game controls. jQuery sets its inline display. */
+body:has(.retro-arcade-game:not([hidden])) #gotop {
+  display: none !important;
+}
+
 .retro-arcade .retro-arcade-readme {
   width: min(640px, calc(100% - 24px));
   max-height: calc(100% - 24px);
@@ -249,6 +313,11 @@
 
 .retro-arcade-readme::backdrop {
   background: rgb(0 0 0 / .65);
+}
+
+.retro-arcade-readme .retro-arcade-titlebar {
+  position: sticky;
+  top: 0;
 }
 
 .retro-arcade-readme dt {
@@ -278,17 +347,21 @@
   }
 
   .retro-arcade a.retro-arcade-file {
-    padding-block: 8px;
+    gap: 2px 8px;
   }
 
   .retro-arcade-program {
-    grid-column: 1 / -1;
+    grid-column: 1;
     grid-row: 2;
+  }
+
+  .retro-arcade-program span {
+    display: none;
   }
 
   .retro-arcade-record {
     grid-column: 2;
-    grid-row: 1;
+    grid-row: 1 / 3;
     font-size: 12px;
   }
 }
@@ -313,6 +386,7 @@
 
 @media (forced-colors: active) {
   .retro-arcade a.retro-arcade-file:is(:hover, :focus-visible),
+  .retro-arcade-folders a:focus-visible,
   .retro-arcade .retro-arcade-button:focus-visible {
     outline-color: Highlight;
   }

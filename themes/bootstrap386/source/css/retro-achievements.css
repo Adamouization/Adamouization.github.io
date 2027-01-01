@@ -2,6 +2,11 @@
   display: none;
 }
 
+.retro-achievement-tracker[open] {
+  display: flex;
+  flex-direction: column;
+}
+
 .retro-achievement-tracker {
   border: 2px solid var(--display-bevel-dark);
   border-top-color: var(--display-bevel-light);
@@ -9,15 +14,13 @@
   background: var(--display-panel);
   color: var(--display-panel-text);
   box-shadow: 3px 3px 0 var(--display-recess);
-}
-
-.retro-achievement-tracker {
   box-sizing: border-box;
   width: 440px;
   max-width: calc(100% - 24px);
   max-height: calc(100% - 24px);
   padding: 12px;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 .retro-achievement-tracker::backdrop {
@@ -26,25 +29,24 @@
 
 .retro-achievement-tracker h2 {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   margin: 0 0 8px;
   min-height: 36px;
   padding-block-start: 0;
-  padding-inline-end: 44px;
+  padding-inline-end: 50px;
   color: inherit;
   font-size: 1.25em;
   white-space: normal;
 }
 
-.retro-achievement-tracker:not([data-complete="true"]) .retro-achievement-complete,
-.retro-achievement-tracker[data-complete="true"] .retro-achievement-default,
-.retro-achievement-tracker:not([data-arcade-complete]) .retro-arcade-achievement-complete,
-.retro-achievement-tracker[data-arcade-complete] .retro-arcade-achievement-default {
+.retro-achievement-tracker [hidden] {
   display: none;
 }
 
-.retro-achievement-tabs:not([hidden]) {
+.retro-achievement-tabs {
   display: flex;
+  flex-shrink: 0;
   flex-wrap: wrap;
   gap: 4px;
   margin-bottom: 12px;
@@ -52,8 +54,9 @@
 }
 
 .retro-achievement-tabs button {
+  min-width: 44px;
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 10px;
   border: 1px solid currentColor;
   background: transparent;
   color: inherit;
@@ -66,9 +69,25 @@
   text-underline-offset: 4px;
 }
 
+.retro-achievement-tracker [role="tabpanel"] {
+  min-block-size: 4.5em;
+  min-inline-size: 0;
+  /* Classic scrollbars get a gutter; overlay scrollbars still have a clear lane. */
+  scrollbar-gutter: stable;
+  padding-inline-end: 18px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+
+#achievement-backup-controls {
+  flex-shrink: 0;
+  min-width: 0;
+}
+
 .retro-achievement-tracker [role="tabpanel"]:focus-visible {
   outline: 2px dashed currentColor;
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 
 .retro-achievement-victory {
@@ -113,8 +132,7 @@
   fill: var(--display-bg);
 }
 
-.retro-achievement-tracker[data-complete="true"] .retro-achievement-blog-progress,
-.retro-achievement-tracker[data-arcade-complete] #retro-achievement-arcade-panel .retro-achievement-progress {
+.retro-achievement-progress {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 4px 8px;
@@ -122,20 +140,33 @@
   font-weight: bold;
 }
 
-.retro-achievement-tracker[data-complete="true"] #retro-achievement-summary,
-.retro-achievement-tracker[data-arcade-complete] #retro-achievement-arcade-summary {
+.retro-achievement-progress p {
   margin: 0;
 }
 
-.retro-achievement-progress-bar {
+.retro-achievement-progress progress {
+  appearance: none;
+  box-sizing: border-box;
   grid-column: 1 / -1;
+  inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
   height: 14px;
-  border: 2px solid var(--display-panel-text);
-  background: repeating-linear-gradient(
-    to right,
-    var(--display-panel-text) 0 8px,
-    var(--display-panel) 8px 10px
-  );
+  border: 2px solid currentColor;
+  background: var(--display-panel);
+  color: var(--display-panel-text);
+}
+
+.retro-achievement-progress progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+.retro-achievement-progress progress::-webkit-progress-value {
+  background: repeating-linear-gradient(to right, currentColor 0 8px, transparent 8px 10px);
+}
+
+.retro-achievement-progress progress::-moz-progress-bar {
+  background: repeating-linear-gradient(to right, currentColor 0 8px, transparent 8px 10px);
 }
 
 @media (max-width: 420px) {
@@ -166,22 +197,47 @@
     fill: Canvas;
   }
 
-  .retro-achievement-progress-bar {
+  .retro-achievement-progress progress {
     forced-color-adjust: none;
     border-color: CanvasText;
-    background: repeating-linear-gradient(to right, Highlight 0 8px, Canvas 8px 10px);
+    background: Canvas;
+    color: Highlight;
   }
 }
 
-.retro-achievement-tracker li {
-  margin-bottom: 5px;
+.retro-achievement-list {
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.retro-achievement-list li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  margin-block-end: 6px;
+}
+
+.retro-achievement-lock {
+  margin-block-start: 2px;
 }
 
 .retro-achievement-close {
   position: absolute;
   inset-block-start: 8px;
-  inset-inline-end: 8px;
+  inset-inline-end: 18px;
   margin: 0;
+}
+
+@media (max-height: 360px) {
+  .retro-achievement-tracker {
+    padding-inline-end: 18px;
+  }
+
+  .retro-achievement-tabs button {
+    padding-inline: 8px;
+  }
 }
 
 .retro-achievement-close button {
@@ -307,7 +363,7 @@
 
 @media print {
   #retro-achievement-toggle,
-  .retro-achievement-tracker,
+  .retro-achievement-tracker[open],
   .retro-achievement-notice {
     display: none;
   }
