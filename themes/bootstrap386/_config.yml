@@ -27,10 +27,18 @@ menu:
   #   # icon: "fa fa-user"
 
 links:
-  - title: Linktree
-    url: https://linktr.ee/adamouization
-    intro: "My Linktree page."
-    icon: "fa fa-tree"
+  - title: Strava
+    url: https://www.strava.com/athletes/55590728
+    intro: "My activities on Strava."
+    icon: "fa fa-strava"
+  - title: Letterboxd
+    url: https://letterboxd.com/adamouization/
+    intro: "My film diary on Letterboxd."
+    icon: "fa fa-letterboxd"
+  - title: Spotify
+    url: https://open.spotify.com/user/adamouization
+    intro: "My Spotify profile."
+    icon: "fa fa-spotify"
 #  - title: Instagram
 #    url: https://www.instagram.com/adamouization/
 #    intro: "My Instagram account."

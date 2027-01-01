@@ -8,6 +8,25 @@
   list-style: none;
 }
 
+.footer-badges[data-project-links] {
+  margin-bottom: 14px;
+}
+
+.footer-badges a {
+  display: block;
+  text-decoration: none;
+}
+
+.footer-badges a:is(:hover, :focus) {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+  text-decoration: none;
+}
+
+.footer-badges a .footer-badge__label {
+  letter-spacing: -0.5px;
+}
+
 .footer-badge {
   box-sizing: border-box;
   display: flex;
@@ -19,7 +38,7 @@
   border: 1px solid #000;
   box-shadow: inset 1px 1px #fff, inset -1px -1px #000;
   background-color: var(--badge-background);
-  color: #fff;
+  color: var(--badge-foreground, #fff);
   font: bold 9px/10px "Courier New", monospace;
 }
 

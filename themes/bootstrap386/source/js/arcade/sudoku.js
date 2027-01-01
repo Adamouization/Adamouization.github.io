@@ -26,7 +26,7 @@ const STYLES = `
     color: var(--display-fg, #fff);
     font: 14px/1.4 monospace;
   }
-  [data-display="mac"] .sudoku-terminal {
+  :is([data-display="mac"], [data-display="absurd-city"]) .sudoku-terminal {
     --sudoku-box-line: var(--display-border, #646464);
   }
   .sudoku-terminal .sudoku-readout {

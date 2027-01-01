@@ -3,7 +3,7 @@
 
   const storageKey = "retro-otter-achievements";
   const secretKey = "retro-otter-unlocked";
-  const standardDisplays = ["dos", "green", "amber", "c64", "mac"];
+  const requiredDisplays = ["dos", "green", "amber", "c64", "mac", "absurd-city", "otter"];
   const postTarget = 5;
   const secretReward = "Otter Edition is now available in the Theme menu.";
   const badges = [
@@ -121,10 +121,12 @@
         }
       }
       if (Array.isArray(saved.displays)) {
-        for (const display of standardDisplays) {
+        for (const display of requiredDisplays) {
           if (saved.displays.includes(display)) displays.add(display);
         }
       }
+      // Older saves could award Chameleon with fewer themes.
+      if (displays.size < requiredDisplays.length && earned.delete("display")) save();
     } catch {
       // Keep the in-memory progress if storage is blocked or its data is invalid.
     }
@@ -172,7 +174,7 @@
     }
     if (oneStepBadges.includes(type)) award(type);
     if (posts.size === postTarget) award("read");
-    if (displays.size === standardDisplays.length) award("display");
+    if (displays.size === requiredDisplays.length) award("display");
     if (badges.slice(0, -1).every(([id]) => earned.has(id))) award("legend");
 
     if (changed || awards.length) save();
@@ -200,28 +202,18 @@
     }
   });
 
-  function checkDisplay(display) {
-    if (standardDisplays.includes(display)) record("display", display);
-  }
-
-  new MutationObserver(function (changes) {
-    for (const change of changes) checkDisplay(change.oldValue);
-    checkDisplay(document.documentElement.dataset.display);
-  }).observe(document.documentElement, {
-    attributes: true,
-    attributeOldValue: true,
-    attributeFilter: ["data-display"]
+  window.addEventListener("retro:display-selected", function ({ detail }) {
+    if (requiredDisplays.includes(detail)) record("display", detail);
   });
-  restore();
+  record();
   restoreTerminal();
-  checkDisplay(document.documentElement.dataset.display);
 
   function otterDetails() {
     return badges.map(([id, name]) => {
       const unlocked = earned.has(id);
       let hint;
       if (id === "read") hint = `${posts.size}/${postTarget} posts read`;
-      if (id === "display") hint = `${displays.size}/${standardDisplays.length} displays tried`;
+      if (id === "display") hint = `${displays.size}/${requiredDisplays.length} displays selected`;
       return { name: unlocked ? name : "???", unlocked, hint, reward: id === "secret" ? secretReward : "" };
     });
   }

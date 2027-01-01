@@ -169,7 +169,7 @@ const STYLES = `
     overflow: hidden;
     clip-path: inset(50%);
   }
-  :root:is([data-display="green"], [data-display="amber"], [data-display="c64"], [data-display="mac"])
+  :root:is([data-display="green"], [data-display="amber"], [data-display="c64"], [data-display="mac"], [data-display="absurd-city"])
   .retro-bonk .bonk-hole:not([data-otter="gold"]) {
     --bonk-ink: var(--display-panel-text);
     --bonk-fur: var(--display-panel);
@@ -180,6 +180,7 @@ const STYLES = `
   :root[data-display="amber"] .retro-bonk { --bonk-gold: #fff1a4; }
   :root[data-display="c64"] .retro-bonk { --bonk-gold: #ffe3a2; }
   :root[data-display="mac"] .retro-bonk { --bonk-gold: #fff; }
+  :root[data-display="absurd-city"] .retro-bonk { --bonk-gold: var(--city-folder); }
   :root[data-display="mac"] .retro-bonk .bonk-hole[data-otter="gold"] {
     --bonk-shade: #898989;
     --bonk-cream: #ccc;

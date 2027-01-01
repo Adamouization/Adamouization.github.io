@@ -293,7 +293,7 @@ export function createTerminal(dialog, dedicated, installedGames = []) {
     home: dialog.dataset.home,
     archive: dialog.dataset.archive,
     links: [...siteInfo.querySelectorAll('[data-terminal-links] a'), ...document.querySelectorAll('[data-project-links] a')].map(link => ({
-      label: link.textContent, url: link.getAttribute('href')
+      label: link.getAttribute('aria-label') || link.textContent, url: link.getAttribute('href')
     })),
     shortcut(value) {
       const settings = document.documentElement.dataset;

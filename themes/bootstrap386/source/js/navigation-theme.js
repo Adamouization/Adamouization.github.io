@@ -56,6 +56,7 @@
       // Keep the current page usable when storage is unavailable.
     }
     showSelection();
+    window.dispatchEvent(new CustomEvent('retro:display-selected', { detail: mode }));
     return true;
   }
 

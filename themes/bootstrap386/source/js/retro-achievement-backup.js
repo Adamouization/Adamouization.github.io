@@ -27,7 +27,7 @@ import {
     "archive", "lost-found", "catch"];
   const terminalChallenges = ["launch", "help", "directory", "reader", "commands", "color",
     "random", "pet", "count", "format"];
-  const displays = ["dos", "green", "amber", "c64", "mac"];
+  const displays = ["dos", "green", "amber", "c64", "mac", "absurd-city", "otter"];
   // Only command names count; command arguments, history and filenames do not belong in a backup.
   const commands = ["HELP", "DIR", "CD", "TREE", "TYPE", "MORE", "READ", "OPEN", "DOWNLOAD", "CLEAR",
     "CLS", "RESTART", "ECHO", "DATE", "TIME", "VER", "HISTORY", "EXIT", "ABOUT", "ARCHIVE", "CATEGORIES",
@@ -163,6 +163,7 @@ import {
     if (merged.otterEdition) otterEarned.add("secret");
     if (otter.posts.length === maxPostPaths) otterEarned.add("read");
     if (otter.displays.length === displays.length) otterEarned.add("display");
+    else otterEarned.delete("display");
     if (otterChallenges.every(id => otterEarned.has(id))) otterEarned.add("legend");
     otter.earned = [...otterEarned];
 

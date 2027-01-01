@@ -82,6 +82,25 @@
   --display-code-name: #373737;
 }
 
+:root[data-display="absurd-city"] {
+  --display-bg: #e6e8eb;
+  --display-fg: #090b12;
+  --display-accent: #081998;
+  --display-panel: #cdd1d6;
+  --display-panel-text: #090b12;
+  --display-recess: #fafbff;
+  --display-surface: #fff;
+  --display-muted: #414754;
+  --display-border: #090b12;
+  --display-bevel-light: #fff;
+  --display-bevel-dark: #626774;
+  --display-code-literal: #863600;
+  --display-code-name: #006168;
+  --city-desktop: #65cacc;
+  --city-title: linear-gradient(100deg, #171397, #002cca);
+  --city-folder: #ffc224;
+}
+
 :root[data-display="otter"] {
   --display-bg: #2c1d17;
   --display-fg: #fff0d7;
@@ -486,5 +505,113 @@
   html[data-display="mac"] #main-nav {
     background-color: var(--display-surface);
     box-shadow: 0 1px var(--display-fg);
+  }
+
+  html[data-display="absurd-city"]:root {
+    &, & body {
+      background-color: var(--city-desktop);
+    }
+
+    #main-nav {
+      background: var(--display-panel);
+      box-shadow: 0 2px var(--display-bevel-dark), 0 4px var(--display-border);
+    }
+
+    #main-nav :is(#retro-achievement-toggle, .nav-terminal, #nav-theme-toggle):not(:hover, :focus-visible, [aria-expanded="true"]) {
+      background: transparent;
+    }
+
+    .mypage, .widget:not(#home-sidebar-panels), .dos-sidebar-panel, .retro-achievement-tracker {
+      background: var(--display-bg);
+      border: 2px solid var(--display-border);
+      border-radius: 0;
+      box-shadow: inset 2px 2px white, inset -2px -2px var(--display-bevel-dark),
+        3px 3px var(--display-border);
+    }
+
+    .mypage {
+      padding: clamp(10px, 2vw, 22px);
+    }
+
+    .widget:not(#home-sidebar-panels) {
+      margin-block: 16px;
+      padding: 10px;
+    }
+
+    .page-header:not(.retro-home-logo), .dos-sidebar-panel h2,
+    .widget > :is(h2, h3, h4), .retro-achievement-tracker h2,
+    .mypage > .row:has(h3.title) {
+      background: var(--city-title);
+      color: white;
+      border: 2px solid var(--display-border);
+      box-shadow: inset 1px 1px white;
+      padding: 5px 8px;
+      margin: 0 0 10px;
+      text-shadow: none;
+    }
+
+    .mypage > .row:has(h3.title) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+
+      &::before, &::after, h3.title::after {
+        content: none;
+      }
+
+      > div {
+        width: auto;
+        min-width: 0;
+        padding: 0;
+      }
+
+      .date, h3.title {
+        margin: 0;
+        padding: 0;
+        line-height: 1.25;
+        color: white;
+      }
+
+      > div:last-child {
+        margin-left: auto;
+      }
+
+      a {
+        color: white;
+        text-decoration: none;
+      }
+
+      a:is(:hover, :focus), .retro-new-badge:not([hidden]) {
+        background: var(--city-folder);
+        color: var(--display-fg);
+        outline-color: white;
+      }
+    }
+
+    .page-header:not(.retro-home-logo) h1 {
+      margin: 0;
+    }
+
+    .retro-welcome-window, #local-search-input {
+      border: 2px solid var(--display-border);
+      box-shadow: inset 2px 2px var(--display-bevel-dark);
+    }
+
+    .btn, .tag_box a, #main-nav .nav-keycap {
+      border-radius: 0;
+      border-style: solid;
+      box-shadow: 1px 1px var(--display-border);
+    }
+
+    h3.title::before {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 20px;
+      margin-right: 8px;
+      background: url("../img/absurd-city-folder.svg") center / contain no-repeat;
+      vertical-align: middle;
+    }
   }
 }

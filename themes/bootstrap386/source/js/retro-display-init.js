@@ -16,7 +16,7 @@
       unlockOtter();
     }
     var saved = localStorage.getItem('retro-display');
-    var displays = ['dos', 'green', 'amber', 'c64', 'mac'];
+    var displays = ['dos', 'green', 'amber', 'c64', 'mac', 'absurd-city'];
     if (displays.indexOf(saved) !== -1 || (saved === 'otter' && root.hasAttribute('data-otter-unlocked'))) {
       root.setAttribute('data-display', saved);
     }

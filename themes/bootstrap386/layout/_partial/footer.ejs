@@ -7,13 +7,22 @@
     Email newsletter <a href="https://substack.com/@adamouization" target="_blank">sign-up</a>.
     <a href="<%= url_for('/privacy/') %>">Privacy Policy</a>.
     <br><br>
-    <span data-project-links>My Other Websites: <a href="https://www.globeflix.app/?ref=retroblog" target="_blank">GlobeFlix</a> |
-        <a href="https://www.pokedexchecklist.com/?ref=retroblog" target="_blank">Pokédex Checklist</a> |
-        <a href="https://www.toonstyleai.app/?ref=retroblog" target="_blank">Toon Style AI</a> |
-        <a href="https://adam.jaamour.com/?ref=f1dnfstats?ref=retroblog" target="_blank">Portfolio</a></span>
+    <span id="project-heading">My Other Websites:</span>
 </p>
 <link rel="stylesheet" href="<%= url_for('/css/footer-badges.css') %>">
 <%
+    const projects = [
+        ['Second Order Software', 'www.secondorder.software', 'SECOND ORDER', 'SOFTWARE', '#4836f5', '#fcfbf8', '#fcfbf8',
+            'M6 2H10V4H8V14H6V13H5V14H2V13H1V12H0V8H1V7H2V6H5V7H6V4ZM2 9V11H3V12H5V11H6V9H5V8H3V9ZM11 0H15V1H16V4H15V5H13V6H16V8H11V4H12V3H14V2H11Z'],
+        ['GlobeFlix', 'www.globeflix.app', 'GLOBE', 'FLIX', '#9fe88d', '#1c212b', '#2a303c',
+            'M8 1A7 7 0 1 0 8 15A7 7 0 1 0 8 1ZM8 3A5 5 0 1 0 8 13A5 5 0 1 0 8 3ZM6 5L12 8L6 11Z'],
+        ['Pokédex Checklist', 'www.pokedexchecklist.com', 'POKÉDEX', 'CHECKLIST', '#422ad5', '#ffffff', '#e0e7ff',
+            'M1 7A7 7 0 0 1 15 7H11A3 3 0 0 0 5 7ZM1 9H5A3 3 0 0 0 11 9H15A7 7 0 0 1 1 9ZM7 7H9V9H7Z'],
+        ['Toon Style AI', 'www.toonstyleai.app', 'TOON STYLE', 'AI', '#93e7fb', '#021431', '#394e6a',
+            'M1 2H15V12H8L4 16V12H1ZM3 4V10H13V4ZM5 6H7V8H5ZM9 6H11V8H9Z'],
+        ['Portfolio', 'adam.jaamour.com', 'ADAM', 'PORTFOLIO', '#1a222c', '#ffffff', '#80edff',
+            'M1 3H15V14H1ZM2 5V13H14V5ZM3 7L5 9L3 11H5L7 9L5 7ZM8 10H12V12H8Z']
+    ];
     const footerBadges = [
         ['H', 'POWERED BY', 'HEXO', '#005588', '#55ffff'],
         ['Y', 'Y2K', 'READY!', '#141414', '#55ff55'],
@@ -27,6 +36,22 @@
         ['◎', 'HANDMADE', 'ON EARTH', '#084f3a', '#96ffcf']
     ];
 %>
+<ul class="footer-badges" role="list" aria-labelledby="project-heading" data-project-links>
+    <% for (const [name, host, top, bottom, background, foreground, accent, icon] of projects) { %>
+        <li>
+            <a href="https://<%= host %>/?ref=retroblog" target="_blank" rel="noopener" aria-label="<%= name %>">
+                <span class="footer-badge" style="--badge-background: <%= background %>; --badge-foreground: <%= foreground %>; --badge-accent: <%= accent %>;">
+                    <span class="footer-badge__glyph" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" fill-rule="evenodd" shape-rendering="crispEdges">
+                            <path d="<%= icon %>"/>
+                        </svg>
+                    </span>
+                    <span class="footer-badge__label"><%= top %><br><span><%= bottom %></span></span>
+                </span>
+            </a>
+        </li>
+    <% } %>
+</ul>
 <ul class="footer-badges" role="list" aria-label="Retro web badges">
     <% for (const [glyph, top, bottom, background, accent] of footerBadges) { %>
         <li class="footer-badge" style="--badge-background: <%= background %>; --badge-accent: <%= accent %>;">
