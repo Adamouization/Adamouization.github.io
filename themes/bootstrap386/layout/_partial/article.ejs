@@ -5,6 +5,7 @@
 	<% if (post) { %>
 	<div id="top_meta"></div>
 	<div class="col-md-9">
+		<div class="post-save-text-top"><%- partial('post/save-text', {item: item}) %></div>
 	<% } else { %>
 	<div class="col-md-12">
 	<% } %>
@@ -19,6 +20,10 @@
 
 	  <%- item.content %>	  
 	</div>
+
+	<% if (post) { %>
+		<%- partial('post/reading-companion', {item: item}) %>
+	<% } %>
 
 	<div>
   	<center>

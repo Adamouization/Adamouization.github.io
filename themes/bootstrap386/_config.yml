@@ -81,6 +81,7 @@ widgets:
 - stackexchange
 - travelling
 - misc
+- internet_connection
 # - signup
 
 rss: 

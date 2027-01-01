@@ -2,8 +2,8 @@
 <link rel="stylesheet" href="<%= config.root %>css/retro-cycling-logo.css">
 
 <div class="page-header logo retro-home-logo">
-  <h1>
-    <button class="retro-home-logo-button" type="button" title="Play the otter sound" disabled>
+  <div class="retro-home-brand">
+    <button class="retro-home-logo-button" type="button" aria-label="Play the otter sound" title="Play the otter sound" disabled>
       <span class="retro-cycling-logo" aria-hidden="true">
         <svg class="retro-cycling-hit" viewBox="0 0 1536 1024" focusable="false">
           <path fill="transparent" d="M758 235V145L838 77H990L1055 120L1096 212L1157 229V290L1094 353H979L918 436L1069 445L1093 469V518L1058 555H1018V585H1133L1208 630L1276 715V829L1233 898L1166 945H1006L928 892L894 818V722L849 771V821L817 851H720L693 837L651 899L583 945H429L354 900L315 818V761L352 681L392 648H320L254 626L193 538V493L314 553H446L502 512L543 416L615 340L718 286Z"/>
@@ -20,11 +20,12 @@
               <use class="retro-cycling-wheel" href="#retro-cycling-wheel"/>
             </g>
           </svg>
+          <%- partial('_partial/home-otter-art') %>
         </span>
       </span>
-      <%= config.subtitle || config.title %><span class="retro-home-cursor" aria-hidden="true">∎</span>
     </button>
-  </h1>
+    <h1><%= config.subtitle || config.title %><span class="retro-home-cursor" aria-hidden="true">∎</span></h1>
+  </div>
   <% if (!page.current || page.current === 1) { %>
     <%- partial('_partial/home-holidays') %>
   <% } %>

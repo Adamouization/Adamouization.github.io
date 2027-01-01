@@ -1,19 +1,43 @@
-.retro-home-logo-button {
+.retro-home-brand {
+  --otter-width: 156px;
+  --otter-height: calc(var(--otter-width) * 2 / 3);
   position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: var(--otter-height);
+  padding-inline-start: calc(var(--otter-width) + 0.5rem);
 }
 
-.retro-cycling-logo {
+@media (max-width: 480px) {
+  .retro-home-brand {
+    --otter-width: clamp(72px, calc(100vw - 204px), 156px);
+  }
+}
+
+.retro-home-logo-button {
   position: absolute;
-  inset: 0 auto 0 0;
+  inset-block: 0;
+  inset-inline-start: 0;
   width: var(--otter-width);
-  height: calc(var(--otter-width) * 2 / 3);
+  height: var(--otter-height);
   margin-block: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
   pointer-events: none;
 }
 
+.retro-home-logo-button:focus-visible {
+  outline: 2px solid var(--display-accent, #ff5);
+  outline-offset: 2px;
+}
+
+.retro-cycling-logo,
 .retro-cycling-hit,
 .retro-cycling-art,
-.retro-cycling-spokes {
+.retro-cycling-spokes,
+.retro-otter-overlay {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -21,12 +45,34 @@
 }
 
 /* Only the fixed silhouette catches the pointer while the artwork moves. */
-.retro-cycling-hit path {
+.retro-home-logo-button:enabled .retro-cycling-hit path {
   pointer-events: fill;
+  cursor: pointer;
 }
 
 .retro-cycling-art {
   background: url("../favicon.png") no-repeat center / 100% 100%;
+}
+
+.retro-otter-outfit:not(.is-worn),
+.retro-otter-sleep-eye,
+.retro-otter-zzz,
+.retro-otter-startled {
+  display: none;
+}
+
+.is-asleep .retro-otter-sleep-eye,
+.is-asleep .retro-otter-zzz,
+.is-startled .retro-otter-startled {
+  display: inline;
+}
+
+.retro-otter-zzz,
+.retro-otter-spark {
+  fill: var(--display-accent, #ff5);
+  stroke: var(--display-recess, #000);
+  stroke-width: 3px;
+  paint-order: stroke fill;
 }
 
 .retro-cycling-spokes {
@@ -37,7 +83,7 @@
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .retro-cycling-logo:hover .retro-cycling-art {
+  .retro-home-logo:not(.is-asleep, .is-startled) .retro-cycling-hit:hover + .retro-cycling-art {
     animation: retro-cycling-bob 2s ease-in-out infinite;
   }
 
@@ -49,13 +95,27 @@
       mask-composite: subtract;
     }
 
-    .retro-cycling-logo:hover .retro-cycling-spokes {
+    .retro-home-logo:not(.is-asleep) .retro-cycling-hit:hover + .retro-cycling-art .retro-cycling-spokes {
       visibility: visible;
     }
 
-    .retro-cycling-logo:hover .retro-cycling-wheel {
+    .retro-home-logo:not(.is-asleep) .retro-cycling-hit:hover + .retro-cycling-art .retro-cycling-wheel {
       animation: retro-cycling-turn 360ms steps(4, end) infinite;
     }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-asleep .retro-otter-zzz {
+    animation: retro-otter-drift 2s steps(5, end) infinite alternate;
+  }
+
+  .is-startled .retro-cycling-art {
+    animation: retro-otter-jump 480ms steps(4, end) both;
+  }
+
+  .retro-home-logo.is-suspended * {
+    animation-play-state: paused;
   }
 }
 
@@ -65,4 +125,13 @@
 
 @keyframes retro-cycling-turn {
   to { transform: rotate(90deg); }
+}
+
+@keyframes retro-otter-drift {
+  to { transform: translateY(-8px); }
+}
+
+@keyframes retro-otter-jump {
+  32% { transform: translateY(-6px); }
+  72% { transform: translateY(2px); }
 }

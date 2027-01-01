@@ -1,0 +1,31 @@
+<%
+const postPath = url_for(item.path);
+const otherPosts = [...new Set(site.posts
+  .map(post => url_for(post.path))
+  .filter(path => path !== postPath))];
+const messages = [
+  'You otter read another one.',
+  'Thanks for paddling all the way to the end!',
+  'I saved your spot with a tiny paw-print bookmark.'
+];
+%>
+<section class="post-reading-companion" aria-labelledby="post-reading-companion-title"
+  data-post-path="<%= postPath %>">
+  <div class="post-reading-companion-card">
+    <img class="nofancybox" src="<%= url_for('img/retro-otter-reader.svg') %>" width="72" height="72"
+      alt="Pixel otter holding an open book">
+    <div>
+      <p class="post-reading-companion-title" id="post-reading-companion-title">Reading companion</p>
+      <div class="post-reading-companion-messages">
+        <% messages.forEach((message, index) => { %>
+          <p<% if (index > 0) { %> aria-hidden="true"<% } %>><%= message %></p>
+        <% }); %>
+      </div>
+      <% if (otherPosts.length) { %>
+        <a class="btn btn-default" href="<%= otherPosts[0] %>" aria-label="Read another post"
+          data-other-posts="<%= JSON.stringify(otherPosts) %>">Read another post</a>
+      <% } %>
+    </div>
+  </div>
+</section>
+<script defer src="<%= url_for('js/retro-reading-companion.js') %>"></script>

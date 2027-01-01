@@ -1,8 +1,13 @@
 <link rel="stylesheet" href="<%= config.root %>css/navigation-keycaps.css">
 <nav id="main-nav" class="navbar navbar-inverse navbar-fixed-top" aria-label="Main navigation">
   <div class="container">
-    <% const [brand, ...suffix] = config.title.split(' - '); %>
-    <a class="navbar-brand" href="<%= config.root %>" aria-label="<%= config.title %>"><%= brand %><% if (suffix.length) { %><span class="brand-suffix"> - <%= suffix.join(' - ') %></span><% } %></a>
+    <ul class="nav navbar-nav nav-home">
+      <li>
+        <a href="<%= config.root %>">
+          <span class="nav-keycap" aria-hidden="true"><i class="fa fa-home"></i></span> Home
+        </a>
+      </li>
+    </ul>
     <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
             data-target="#main-nav-menu" aria-controls="main-nav-menu" aria-expanded="false">
       <span class="sr-only">Toggle navigation</span>
@@ -28,6 +33,8 @@
           If your browser or keyboard reserves it, use <kbd>Ctrl</kbd> + <kbd>Shift</kbd>
           + the matching number on the top row instead (for example, <kbd>1</kbd> for <kbd>F1</kbd>).</p>
       </details>
+      <button type="button" id="retro-achievement-toggle" aria-label="Otter achievements"
+              aria-haspopup="dialog" aria-controls="retro-achievement-tracker" hidden>Achievements</button>
       <div class="nav-theme" hidden>
         <button id="nav-theme-toggle" type="button" aria-haspopup="menu"
                 aria-controls="nav-theme-menu" aria-expanded="false">
@@ -39,11 +46,12 @@
             ['green', 'Green Phosphor'],
             ['amber', 'Amber Monitor'],
             ['c64', 'Commodore 64'],
-            ['mac', 'Macintosh Classic']
+            ['mac', 'Macintosh Classic'],
+            ['otter', 'Otter Edition']
           ]; %>
           <% displayModes.forEach(function ([mode, name]) { %>
           <button type="button" role="menuitemradio" tabindex="-1" data-mode="<%= mode %>"
-                  aria-checked="<%= mode === 'dos' %>">
+                  aria-checked="<%= mode === 'dos' %>"<% if (mode === 'otter') { %> hidden<% } %>>
             <span class="nav-theme-mark" aria-hidden="true"></span><%= name %>
           </button>
           <% }); %>

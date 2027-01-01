@@ -5,7 +5,14 @@
   const control = document.querySelector('#main-nav .nav-theme');
   const toggle = control.querySelector('#nav-theme-toggle');
   const menu = control.querySelector('#nav-theme-menu');
-  const options = Array.from(menu.querySelectorAll('[role="menuitemradio"]'));
+  const options = Array.from(menu.querySelectorAll('[role="menuitemradio"]:not([hidden])'));
+  const otterOption = menu.querySelector('[data-mode="otter"]');
+
+  function revealOtter() {
+    if (!otterOption.hidden) return;
+    otterOption.hidden = false;
+    options.push(otterOption);
+  }
 
   function showSelection() {
     const selected = options.find(option => option.dataset.mode === root.dataset.display) || options[0];
@@ -42,7 +49,7 @@
 
   menu.addEventListener('click', function (event) {
     const option = event.target.closest('[role="menuitemradio"]');
-    if (!option) return;
+    if (!option || option.hidden) return;
     const mode = option.dataset.mode;
     root.dataset.display = mode;
     try {
@@ -103,6 +110,8 @@
     closeMenu(false);
   });
 
+  window.addEventListener('retro:otter-unlocked', revealOtter);
+  if (root.hasAttribute('data-otter-unlocked')) revealOtter();
   showSelection();
   control.hidden = false;
 })();

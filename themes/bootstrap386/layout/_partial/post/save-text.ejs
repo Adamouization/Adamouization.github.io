@@ -1,0 +1,9 @@
+<% var downloadPath = post_text_download(item); %>
+<a class="btn btn-default post-save-text" href="<%= downloadPath %>" download
+   aria-label="Save .txt: <%= item.page_title || item.title %>">
+  <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"
+       shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+    <path fill-rule="evenodd" d="M1 1h11v1h1v1h1v1h1v11H1zM4 3v4h7V3h-2v3H8V3zm0 7v4h8v-4z"/>
+  </svg>
+  Save .txt
+</a>

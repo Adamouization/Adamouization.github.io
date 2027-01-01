@@ -1,0 +1,19 @@
+<div class="widget" id="sidebar-internet-connection">
+  <link rel="stylesheet" href="<%= url_for('css/internet-connection.css') %>">
+  <section class="internet-connection" aria-labelledby="internet-connection-title">
+    <h2 id="internet-connection-title">Internet Connection</h2>
+    <div class="internet-connection-body">
+      <dl>
+        <div><dt>Browser</dt><dd data-modem-status role="status">Unknown</dd></div>
+        <div><dt data-modem-session>Tab session</dt><dd data-modem-elapsed>--:--:--</dd></div>
+      </dl>
+      <p>Simulated 56K dial-up<br>Protocol: TCP/IP</p>
+      <div class="internet-connection-lights">
+        <span>Demo lights:</span>
+        <span><i aria-hidden="true"></i> Sent</span>
+        <span><i aria-hidden="true"></i> Received</span>
+      </div>
+    </div>
+  </section>
+  <script defer src="<%= url_for('js/internet-connection.js') %>"></script>
+</div>

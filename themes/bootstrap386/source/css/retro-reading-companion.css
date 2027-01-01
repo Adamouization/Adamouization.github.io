@@ -1,0 +1,62 @@
+.post-reading-companion {
+  margin-bottom: 16px;
+  padding-top: 16px;
+}
+
+/* Keep the card in the layout and available to keyboard and screen reader users. */
+@media (scripting: enabled) {
+  .post-reading-companion:not([data-reached]):not(:focus-within) .post-reading-companion-card {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.post-reading-companion-card {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  max-width: 56ch;
+  margin-inline: auto;
+  padding: 12px;
+  border: 2px solid;
+  border-color: var(--display-bevel-light) var(--display-bevel-dark)
+    var(--display-bevel-dark) var(--display-bevel-light);
+  background: var(--display-recess);
+  color: var(--display-fg);
+}
+
+.post-reading-companion-title {
+  font-weight: bold;
+  color: var(--display-accent);
+}
+
+.post-reading-companion-messages {
+  display: grid;
+}
+
+/* Reserve enough room for the longest caption, even when it wraps. */
+.post-reading-companion-messages p {
+  grid-area: 1 / 1;
+}
+
+.post-reading-companion-messages p[aria-hidden="true"] {
+  visibility: hidden;
+}
+
+.post-reading-companion .btn {
+  max-width: 100%;
+  cursor: pointer;
+  white-space: normal;
+}
+
+.post-reading-companion .btn:focus-visible {
+  outline: 2px solid var(--display-accent);
+  outline-offset: 3px;
+}
+
+@media print {
+  .post-reading-companion {
+    display: none;
+  }
+}

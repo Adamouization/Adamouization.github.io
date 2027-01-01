@@ -90,21 +90,37 @@
   display: none;
 }
 
-/* At this width the centered Bootstrap container leaves room in the gutter. */
-@media screen and (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
+@media screen {
   .retro-otter-peek:not([hidden]) {
     display: block;
     position: fixed;
     top: 40%;
     right: 0;
-    width: 32px;
-    height: 48px;
+    width: 16px;
+    height: 24px;
     overflow: hidden;
     pointer-events: none;
   }
 
   .retro-otter-peek img {
     display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    margin: 0;
+  }
+}
+
+/* At this width the centered Bootstrap container leaves room in the gutter. */
+@media screen and (min-width: 1280px) {
+  .retro-otter-peek:not([hidden]) {
+    width: 32px;
+    height: 48px;
+  }
+}
+
+@media screen and (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
+  .retro-otter-peek img {
     animation: retro-otter-peek 2.8s steps(6, end) both;
   }
 }

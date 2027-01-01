@@ -9,6 +9,12 @@
   --display-bevel-dark: #555;
 }
 
+:root[data-display="dos"] {
+  /* Bootstrap386 paints the DOS page with these colors. */
+  --display-page-bg: #000084;
+  --display-page-fg: #bbb;
+}
+
 /* Phosphor and amber use a wide range of one hue; the C64 pairs its dark
    blue field with a light blue frame. Macintosh uses neutral grays only. */
 :root[data-display="green"] {
@@ -76,6 +82,22 @@
   --display-code-name: #373737;
 }
 
+:root[data-display="otter"] {
+  --display-bg: #2c1d17;
+  --display-fg: #fff0d7;
+  --display-accent: #89d7ef;
+  --display-panel: #e4c29a;
+  --display-panel-text: #302015;
+  --display-recess: #211610;
+  --display-surface: #432b22;
+  --display-muted: #d6bda4;
+  --display-border: #a58067;
+  --display-bevel-light: #fff4df;
+  --display-bevel-dark: #8a6047;
+  --display-code-literal: #ffcf95;
+  --display-code-name: #a7e6f5;
+}
+
 @media (max-width: 767px) {
   .content .page-header:not(.retro-home-logo) {
     margin-inline: 0;
@@ -91,9 +113,10 @@
   }
 
   .mypage table:not(.highlight table) {
-    max-width: 100%;
+    width: 100%;
+    table-layout: fixed;
     font-size: 14px;
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
   }
 
   .mypage table:not(.highlight table) :is(th, td) {
@@ -108,9 +131,23 @@
 
 @media not all and (forced-colors: active) {
   ::selection {
-    background-color: var(--display-fg);
-    color: var(--display-bg);
+    background-color: var(--display-page-fg, var(--display-fg));
+    color: var(--display-page-bg, var(--display-bg));
     text-shadow: none;
+  }
+
+  :where(a[href]:not(.navbar a, .label-anchor, [data-display="dos"] .inline-ref))::selection {
+    background-color: var(--display-accent);
+  }
+
+  /* The alternate palettes already reverse ordinary links on interaction. */
+  :where([data-display]:not([data-display="dos"]) a[href]:not(.navbar a, .label-anchor)):where(:hover, :focus, :active)::selection {
+    background-color: var(--display-bg);
+    color: var(--display-accent);
+  }
+
+  :where([data-display="dos"] a[href]:not(.navbar a, .label-anchor, .inline-ref)):where(:hover, :focus, :active)::selection {
+    color: #a50; /* Bootstrap386's DOS link interaction background. */
   }
 
   :is(.btn, .tag_box a, .dos-sidebar-panel h2, .nav-keycap)::selection {

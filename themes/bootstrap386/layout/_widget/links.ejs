@@ -1,10 +1,28 @@
 <% if (theme.links.length){ %>
+<%
+	const pixelIcons = new Map([
+		['fa fa-tree', 'M7 1h2v2h1v2h1v2h2v2h-2v1h2v1h2v2H9v2H7v-2H1v-2h2v-1h2V9H3V7h2V5h1V3h1z'],
+		['fa fa-twitter', 'M2 2h2v1h1v1h1v1h1v1h2V5h1V4h1V3h1V2h2v1h-1v1h-1v1h-1v1h-1v1H9v2h1v1h1v1h1v1h1v1h1v1h-2v-1h-1v-1h-1v-1H9v-1H7v1H6v1H5v1H4v1H2v-1h1v-1h1v-1h1v-1h1V9h1V7H6V6H5V5H4V4H3V3H2z'],
+		['fa fa-envelope', 'M1 3h14v10H1z M3 5v1h2v1h2v1h2V7h2V6h2V5z M3 7v4h10V7h-2v1H9v2H7V8H5V7z'],
+		['fa fa-book', 'M1 2h5v1h2V2h7v11H9v1H7v-1H1z M3 4v7h3v1h1V5H6V4z M9 4v7h4V4z M10 5h2v1h-2z M10 7h2v1h-2z']
+	]);
+%>
 <div class="widget">
 	<h4><%= __('links') %></h4>
 	<ul class="blogroll list-unstyled">
-	<% for (var i in theme.links){ %>
-		<li><i class="<%- theme.links[i].icon %>"></i><a href="<%- theme.links[i].url %>" title="<%- theme.links[i].intro %>" target="_blank"><%= theme.links[i].title %></a></li>
-	<% } %>
+	<% theme.links.forEach(function(link){ %>
+		<% const iconPath = pixelIcons.get(link.icon); %>
+		<li>
+			<% if (iconPath) { %>
+				<svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false" style="vertical-align: -3px; margin-inline: 5px">
+					<path fill="currentColor" fill-rule="evenodd" d="<%= iconPath %>"/>
+				</svg>
+			<% } else if (link.icon) { %>
+				<i class="<%= link.icon %>" aria-hidden="true"></i>
+			<% } %>
+			<a href="<%= link.url %>" title="<%= link.intro %>" target="_blank"><%= link.title %></a>
+		</li>
+	<% }); %>
 	</ul>
 </div>
 <% } %>

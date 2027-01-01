@@ -1,0 +1,68 @@
+.internet-connection {
+  border: 2px solid var(--display-border, var(--display-panel));
+  background: var(--display-recess);
+  color: var(--display-fg);
+  overflow-wrap: anywhere;
+}
+
+#sidebar-internet-connection h2 {
+  margin: 0;
+  padding: 4px 7px;
+  background: var(--display-panel);
+  color: var(--display-panel-text);
+  font-size: 1em;
+  font-weight: bold;
+  line-height: inherit;
+}
+
+.internet-connection-body {
+  display: grid;
+  gap: 7px;
+  padding: 7px;
+}
+
+.internet-connection-body dl,
+.internet-connection-body dd,
+.internet-connection-body p {
+  margin: 0;
+}
+
+.internet-connection-body dl > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.internet-connection-lights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+}
+
+.internet-connection-lights i {
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  border: 1px solid currentColor;
+}
+
+.internet-connection[data-online] .internet-connection-lights i {
+  color: var(--display-accent);
+  background-color: currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .internet-connection[data-online] .internet-connection-lights i {
+    animation: internet-connection-pulse 3s steps(1, end) infinite;
+  }
+
+  .internet-connection[data-online] .internet-connection-lights span:last-child i {
+    animation-delay: -1.5s;
+  }
+}
+
+@keyframes internet-connection-pulse {
+  50% {
+    background-color: transparent;
+  }
+}

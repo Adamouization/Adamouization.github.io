@@ -1,0 +1,97 @@
+.retro-achievement-tracker:not([open]) {
+  display: none;
+}
+
+.retro-achievement-tracker,
+.retro-achievement-notice:not(:empty) {
+  border: 2px solid var(--display-bevel-dark);
+  border-top-color: var(--display-bevel-light);
+  border-left-color: var(--display-bevel-light);
+  background: var(--display-panel);
+  color: var(--display-panel-text);
+  box-shadow: 3px 3px 0 var(--display-recess);
+}
+
+.retro-achievement-tracker {
+  box-sizing: border-box;
+  width: 440px;
+  max-width: calc(100% - 24px);
+  max-height: calc(100% - 24px);
+  padding: 12px;
+  overflow: auto;
+}
+
+.retro-achievement-tracker::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+.retro-achievement-tracker h2 {
+  display: flex;
+  align-items: center;
+  margin: 0 0 8px;
+  min-height: 36px;
+  padding-block-start: 0;
+  padding-inline-end: 44px;
+  color: inherit;
+  font-size: 1.25em;
+  white-space: normal;
+}
+
+.retro-achievement-tracker li {
+  margin-bottom: 5px;
+}
+
+.retro-achievement-close {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
+  margin: 0;
+}
+
+.retro-achievement-close button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1.5em;
+  line-height: 1;
+}
+
+.retro-achievement-tracker button:hover,
+.retro-achievement-tracker button:focus-visible {
+  background: var(--display-panel-text);
+  color: var(--display-panel);
+}
+
+.retro-achievement-tracker button:focus-visible {
+  outline: 2px dashed currentColor;
+  outline-offset: 2px;
+  outline-color: var(--display-panel-text);
+}
+
+.retro-achievement-notice {
+  position: fixed;
+  z-index: 1031;
+  right: 12px;
+  bottom: 12px;
+  box-sizing: border-box;
+  max-width: min(320px, calc(100% - 24px));
+  pointer-events: none;
+}
+
+.retro-achievement-notice:not(:empty) {
+  padding: 8px;
+}
+
+@media print {
+  #retro-achievement-toggle,
+  .retro-achievement-tracker,
+  .retro-achievement-notice {
+    display: none;
+  }
+}

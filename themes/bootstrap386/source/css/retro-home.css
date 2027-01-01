@@ -10,9 +10,9 @@
   cursor: inherit;
 }
 
-.retro-home-logo > h1 {
-  min-width: 0;
-  padding-left: 0;
+.retro-home-brand h1 {
+  font-size: 1.5em;
+  line-height: 2em;
   overflow-wrap: anywhere;
 }
 
@@ -63,32 +63,10 @@
   overflow-wrap: anywhere;
 }
 
-.retro-home-logo-button {
-  --otter-width: 156px;
-  max-width: 100%;
-  min-height: max(2.4em, calc(var(--otter-width) * 2 / 3));
-  padding: 0 0 0 calc(var(--otter-width) + 0.3em);
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  overflow-wrap: inherit;
-  text-align: start;
-}
-
-.retro-home-logo-button:enabled {
-  cursor: pointer;
-}
-
 @media (max-width: 480px) {
-  .retro-home-logo > h1 {
+  .retro-home-brand h1 {
     font-size: 24px;
     line-height: 1.4;
-  }
-
-  .retro-home-logo-button {
-    /* Leave room for the name, cursor and page gutters on narrow phones. */
-    --otter-width: clamp(3em, calc(100vw - 8.5em), 156px);
   }
 }
 
@@ -118,8 +96,7 @@
   display: none;
 }
 
-.retro-welcome-toggle:focus-visible,
-.retro-home-logo-button:focus-visible {
+.retro-welcome-toggle:focus-visible {
   outline: 2px solid #ff5;
   outline-offset: 2px;
 }

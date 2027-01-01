@@ -107,16 +107,17 @@
   var otter = document.querySelector(".retro-otter-peek");
   if (!otter) return;
 
-  var peekAllowed = window.matchMedia("screen and (min-width: 1280px) and (prefers-reduced-motion: no-preference)");
-  if (!peekAllowed.matches) return;
-
-  // One short peek per eligible visit, with a little variation in when it starts.
-  window.setTimeout(function () {
-    if (!document.hidden && peekAllowed.matches) {
-      otter.hidden = false;
-      window.setTimeout(function () {
-        otter.hidden = true;
-      }, 2800);
+  // One short peek per visit. If the timer expires in a hidden tab, save the peek for its return.
+  function showPeek() {
+    if (document.hidden) {
+      document.addEventListener("visibilitychange", showPeek, { once: true });
+      return;
     }
-  }, 18000 + Math.random() * 20000);
+    otter.hidden = false;
+    window.dispatchEvent(new CustomEvent("retro:otter", { detail: { type: "peek" } }));
+    window.setTimeout(function () {
+      otter.hidden = true;
+    }, 2800);
+  }
+  window.setTimeout(showPeek, 18000 + Math.random() * 20000);
 })();
