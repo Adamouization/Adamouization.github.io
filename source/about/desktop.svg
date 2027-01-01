@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 524" fill="#d6ceba">
+  <defs>
+    <pattern id="vents" width="6" height="26" patternUnits="userSpaceOnUse">
+      <path fill="#746d60" d="M0 0h3v26H0z"/>
+      <path fill="#fff6da" d="M3 0h1v26H3z"/>
+    </pattern>
+    <pattern id="keys" width="17" height="12" patternUnits="userSpaceOnUse">
+      <path fill="#6a6359" d="M0 0h17v12H0z"/>
+      <path fill="#b6ac98" d="M0 0h15v11H0z"/>
+      <path fill="#eee6d3" d="M1 0h13v8H1z"/>
+      <path fill="#686458" d="M3 2h3v1H3z"/>
+    </pattern>
+    <radialGradient id="glass">
+      <stop stop-color="#29333a"/>
+      <stop offset="1" stop-color="#0b1118"/>
+    </radialGradient>
+  </defs>
+  <!-- Monitor housing and recessed glass -->
+  <rect x="32" y="4" width="456" height="372" rx="12" fill="#867f72"/>
+  <rect x="32" width="456" height="369" rx="12" fill="#fff6dc"/>
+  <rect x="37" y="5" width="446" height="364" rx="8"/>
+  <rect x="50" y="17" width="420" height="326" rx="20" fill="#fff5dc"/>
+  <rect x="50" y="16" width="420" height="323" rx="20" fill="#827b6d"/>
+  <rect x="58" y="24" width="404" height="312" rx="22" fill="#323333"/>
+  <rect x="64" y="30" width="392" height="300" rx="27" fill="url(#glass)"/>
+  <path d="M74 90V59Q74 40 95 40H135" fill="none" stroke="#fff" opacity=".12" stroke-width="5"/>
+  <rect x="56" y="348" width="84" height="16" fill="#393b39"/>
+  <text x="98" y="360" text-anchor="middle" font-family="monospace" font-size="11" fill="#fff6db">MODEL 386</text>
+  <path fill="url(#vents)" d="M351 350h55v12h-55z"/>
+  <path fill="#514e47" d="M420 349h13v12h-13zM442 347h23v16h-23z"/>
+  <path fill="#91ff6a" d="M423 352h7v6h-7z"/>
+  <path fill="#aaa391" d="M444 348h19v10h-19z"/>
+  <!-- Stand and horizontal system unit -->
+  <path fill="#958e7f" d="M106 376h308v12H106z"/>
+  <rect y="388" width="520" height="68" rx="5" fill="#847e70"/>
+  <rect y="386" width="520" height="63" rx="4" fill="#fff6de"/>
+  <path d="M5 391h510v58H5z"/>
+  <path fill="url(#vents)" d="M18 399h226v40H18z"/>
+  <circle cx="270" cy="419" r="10" fill="#736e63"/>
+  <path stroke="#222" stroke-width="3" d="M270 413v12"/>
+  <path fill="#403f3c" d="M296 398h202v42H296z"/>
+  <path fill="#121215" d="M310 410h174v7H310z"/>
+  <path fill="#b4ac9c" d="M389 416h16v19h-16z"/>
+  <path fill="#ffa339" d="M310 427h10v4h-10z"/>
+  <!-- Keyboard -->
+  <path fill="#918879" d="M50 466h420l18 46v12H32v-12z"/>
+  <path d="M50 464h420l18 50H32z"/>
+  <path fill="url(#keys)" d="M54 468h287v36H54zM357 468h34v36h-34zM408 468h59v36h-59z"/>
+  <path fill="#aaa18e" d="M136 492h118v11H136z"/>
+  <path fill="#f5edd9" d="M137 492h116v8H137z"/>
+  <path fill="#667997" d="M306 480h33v9h-33z"/>
+</svg>
