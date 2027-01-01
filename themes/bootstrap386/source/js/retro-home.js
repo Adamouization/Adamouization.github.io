@@ -169,7 +169,12 @@
       if (activeHoliday && !activeHoliday.contains(event.target)) hideGreeting();
     });
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') hideGreeting();
+      if (event.key !== 'Escape' || !activeHoliday || event.defaultPrevented || !event.cancelable ||
+          event.repeat || event.isComposing || event.keyCode === 229 || event.altKey ||
+          event.ctrlKey || event.metaKey || event.shiftKey || document.querySelector('dialog[open]')) return;
+
+      event.preventDefault();
+      hideGreeting();
     });
   }
 

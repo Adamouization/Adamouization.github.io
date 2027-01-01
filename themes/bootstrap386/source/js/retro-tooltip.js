@@ -149,8 +149,13 @@
   }, true);
   document.addEventListener('keydown', (event) => {
     touchInput = false;
-    if (event.key === 'Escape') dismiss();
-  }, true);
+    if (event.key !== 'Escape' || !active || event.defaultPrevented || !event.cancelable ||
+        event.repeat || event.isComposing || event.keyCode === 229 || event.altKey ||
+        event.ctrlKey || event.metaKey || event.shiftKey || document.querySelector('dialog[open]')) return;
+
+    if (!active.tooltip.hidden) event.preventDefault();
+    dismiss();
+  });
   window.addEventListener('resize', placeTooltip);
   window.addEventListener('scroll', (event) => {
     if (event.target !== active?.tooltip) placeTooltip();

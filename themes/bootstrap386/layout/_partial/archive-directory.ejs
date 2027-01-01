@@ -1,0 +1,40 @@
+<div id="retro-archive-dos" class="retro-archive-directory" hidden>
+  <table>
+    <caption><span aria-hidden="true">C:\&gt; DIR &nbsp;</span>Archive directory</caption>
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col">Published</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% page.posts.each(function(post) {
+        var published = post.date.format('YYYY-MM-DD');
+        var categories = post.categories.map(function(category) { return category.name; });
+      %>
+      <tr>
+        <td>
+          <a href="<%= post.link || url_for(post.path) %>"<% if (post.link) { %> target="_blank" rel="noopener"<% } %>><%= post.title || post.link %></a>
+          <% if (post.link || categories.length) { %>
+          <div class="retro-archive-entry-meta"><%= (post.link ? ['External link'].concat(categories) : categories).join(' / ') %></div>
+          <% } %>
+        </td>
+        <td><time datetime="<%= published %>"><%= published %></time></td>
+      </tr>
+      <% }); %>
+    </tbody>
+  </table>
+  <p class="retro-archive-directory-summary">
+    <%= page.posts.length %> <%= page.posts.length === 1 ? 'entry' : 'entries' %><% if (page.total > 1) { %> &middot; Page <%= page.current %> of <%= page.total %><% } %>
+  </p>
+  <% if (page.prev || page.next) { %>
+  <nav class="retro-archive-directory-pages" aria-label="Archive directory pages">
+    <% if (page.prev) { %>
+    <a href="<%= url_for(page.prev_link) %>?view=dos" rel="prev">Previous page</a>
+    <% } %>
+    <% if (page.next) { %>
+    <a href="<%= url_for(page.next_link) %>?view=dos" rel="next">Next page</a>
+    <% } %>
+  </nav>
+  <% } %>
+</div>

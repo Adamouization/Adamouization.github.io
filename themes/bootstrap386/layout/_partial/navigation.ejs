@@ -29,9 +29,10 @@
       </ul>
       <details class="nav-key-help" hidden>
         <summary>Keys?</summary>
-        <p>With focus in the menu, press the function key shown beside a link.
+        <p>Press <kbd>Esc</kbd> to dismiss an open control first, or return Home if nothing is open.
+          <% if (theme.menu.length) { %>With focus in the menu, press the function key shown beside a link.
           If your browser or keyboard reserves it, use <kbd>Ctrl</kbd> + <kbd>Shift</kbd>
-          + the matching number on the top row instead (for example, <kbd>1</kbd> for <kbd>F1</kbd>).</p>
+          + the matching number on the top row instead (for example, <kbd>1</kbd> for <kbd>F1</kbd>).<% } %></p>
       </details>
       <button type="button" id="retro-achievement-toggle" aria-label="Otter achievements"
               aria-haspopup="dialog" aria-controls="retro-achievement-tracker" hidden>Achievements<svg

@@ -1,0 +1,29 @@
+<%
+const randomPosts = [...new Set(site.posts
+  .filter(post => post.published === true)
+  .map(post => url_for(post.path, { relative: false })))];
+%>
+<main class="retro-not-found" aria-labelledby="retro-not-found-title" data-retro-not-found>
+  <p class="retro-not-found-caption"><span>C:\BLOG&gt;</span><span>ERROR 404</span></p>
+  <div class="retro-not-found-body">
+    <div class="retro-not-found-message">
+      <h1 id="retro-not-found-title">File not found</h1>
+      <p>The otter tried the floppy twice. All it got was a suspicious rattle.</p>
+      <nav class="retro-not-found-actions" aria-label="Find another page">
+        <a id="retro-not-found-home" class="retro-not-found-action" href="<%= config.root %>">Home</a>
+        <a class="retro-not-found-action" href="<%= url_for(config.archive_dir + '/', { relative: false }) %>">Archives</a>
+        <% if (randomPosts.length) { %>
+          <button type="button" class="retro-not-found-action"
+                  data-random-posts="<%= JSON.stringify(randomPosts) %>" hidden>Random post</button>
+        <% } %>
+      </nav>
+    </div>
+    <img class="retro-not-found-otter nofancybox" width="216" height="168"
+         src="<%= config.root %>img/retro-not-found-otter.svg"
+         alt="A puzzled pixel otter holding a cracked floppy disk">
+  </div>
+  <p id="retro-not-found-key" class="retro-not-found-key" hidden><kbd>Esc</kbd> Back to Home</p>
+</main>
+<% if (randomPosts.length) { %>
+  <script defer src="<%= config.root %>js/retro-random-post.js"></script>
+<% } %>

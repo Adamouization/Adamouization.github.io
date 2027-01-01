@@ -1,0 +1,62 @@
+.post-file-details {
+  margin-bottom: 10px;
+  border: 2px solid var(--display-border, var(--display-panel));
+  background: var(--display-recess);
+  color: var(--display-fg);
+  overflow-wrap: anywhere;
+}
+
+#post-file-details-title {
+  margin: 0;
+  padding: 4px 7px;
+  background: var(--display-panel);
+  color: var(--display-panel-text);
+  font-size: inherit;
+  font-weight: bold;
+  line-height: inherit;
+  white-space: normal;
+}
+
+.post-file-details dl {
+  margin: 0;
+  padding: 7px;
+}
+
+.post-file-details dl > div + div {
+  margin-top: 4px;
+}
+
+/* The legacy script moves #post_meta between these two holders. Give it the
+   same grid area in either holder so placement follows the CSS breakpoint. */
+.post.row:has(> #side_meta) {
+  display: grid;
+  grid-template-areas: "details" "body";
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+.post.row:has(> #side_meta)::before,
+.post.row:has(> #side_meta)::after {
+  display: none;
+}
+
+.post.row:has(> #side_meta) > :is(#top_meta, #side_meta) {
+  display: contents;
+}
+
+.post.row:has(> #side_meta) > .col-md-9 {
+  grid-area: body;
+  width: auto;
+}
+
+.post.row:has(> #side_meta) #post_meta {
+  grid-area: details;
+  width: auto;
+}
+
+@media (min-width: 992px) {
+  .post.row:has(> #side_meta) {
+    grid-template-areas: "body details";
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  }
+}

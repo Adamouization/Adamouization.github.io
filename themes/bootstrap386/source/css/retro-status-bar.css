@@ -1,0 +1,116 @@
+:root {
+  --retro-status-height: calc(26px + env(safe-area-inset-bottom, 0px));
+  --retro-gotop-bottom: max(40px, calc(var(--retro-status-height) + 8px));
+  scroll-padding-bottom: calc(var(--retro-status-height) + 4px);
+}
+
+body.retro-has-status-bar {
+  padding-bottom: calc(70px + var(--retro-status-height));
+}
+
+.retro-has-status-bar #gotop {
+  bottom: var(--retro-gotop-bottom);
+}
+
+.retro-has-status-bar .retro-achievement-notice {
+  bottom: calc(var(--retro-gotop-bottom) + 44px);
+}
+
+.retro-status-bar {
+  position: fixed;
+  z-index: 1019;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--retro-status-height);
+  padding: 0 max(8px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px, env(safe-area-inset-left));
+  border-top: 1px solid var(--display-bevel-light);
+  box-shadow: 0 -1px var(--display-bevel-dark);
+  background: var(--display-panel, #bbb);
+  color: var(--display-panel-text, #000);
+  font-size: 14px;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.retro-status-bar > :not(.retro-status-activity, [hidden], :empty) {
+  border-inline-start: 1px solid var(--display-bevel-dark);
+  padding-inline-start: 8px;
+}
+
+.retro-status-activity,
+.retro-status-reading {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.retro-status-bar--reading .retro-status-activity {
+  flex: 0 1 auto;
+  max-width: 36%;
+}
+
+.retro-status-activity:has(#retro-status-loading:not(:empty)) :is(.retro-status-idle, #retro-status-destination),
+.retro-status-activity:has(#retro-status-destination:not(:empty)) .retro-status-idle {
+  display: none;
+}
+
+.retro-status-bar #retro-reading-progress:not([hidden]) {
+  flex: 0 1 180px;
+  min-width: 90px;
+}
+
+#retro-status-clock {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 991px) {
+  #retro-status-display {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .retro-status-bar {
+    gap: 5px;
+    font-size: 13px;
+  }
+
+  .retro-status-bar > :not(.retro-status-activity, [hidden], :empty) {
+    padding-inline-start: 5px;
+  }
+
+  .retro-status-counts,
+  .retro-status-reading-label {
+    display: none;
+  }
+
+  .retro-status-bar #retro-reading-progress:not([hidden]) {
+    flex-basis: clamp(90px, 28vw, 180px);
+  }
+}
+
+@media (forced-colors: active) {
+  .retro-status-bar {
+    color: CanvasText;
+    background: Canvas;
+    border-color: CanvasText;
+  }
+
+  .retro-status-bar > :not(.retro-status-activity, [hidden], :empty) {
+    border-color: CanvasText;
+  }
+}
+
+@media print {
+  body.retro-has-status-bar {
+    padding-bottom: 70px;
+  }
+
+  .retro-status-bar {
+    display: none;
+  }
+}

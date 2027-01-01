@@ -110,8 +110,11 @@ hexo.extend.filter.register('after_post_render', data => {
   if (data.mathjax || hexo.config.mathjax?.every_page) data.postTextSource = data.content;
 }, 4);
 
+let exportDetails = new Map();
+
 hexo.extend.generator.register('post-text', async locals => {
-  return Promise.all(locals.posts.toArray().map(async post => {
+  const details = new Map();
+  const downloads = await Promise.all(locals.posts.toArray().map(async post => {
     let html = post.postTextSource ?? post.content ?? '';
     if (post.postTextSource == null && html.includes('<mjx-container')) {
       // A post cached before this script was installed has no pre-MathJax copy.
@@ -124,11 +127,25 @@ hexo.extend.generator.register('post-text', async locals => {
       html = rendered.postTextSource ?? html;
     }
     const body = plainText(html, post.permalink);
-    const header = `${post.page_title || post.title}\nPublished: ${post.date.format('YYYY-MM-DD')}\n${post.permalink}`;
-    return { path: textPath(post), data: body ? `${header}\n\n${body}\n` : `${header}\n` };
+    const path = textPath(post);
+    const published = post.date.format('YYYY-MM-DD');
+    const header = `${post.page_title || post.title}\nPublished: ${published}\n${post.permalink}`;
+    const data = body ? `${header}\n\n${body}\n` : `${header}\n`;
+    details.set(path, {
+      filename: path.slice(path.lastIndexOf('/') + 1),
+      published,
+      bytes: Buffer.byteLength(data, 'utf8')
+    });
+    return { path, data };
   }));
+  exportDetails = details;
+  return downloads;
 });
 
 hexo.extend.helper.register('post_text_download', function (post) {
   return this.url_for(textPath(post), { relative: false });
+});
+
+hexo.extend.helper.register('post_text_details', function (post) {
+  return exportDetails.get(textPath(post));
 });

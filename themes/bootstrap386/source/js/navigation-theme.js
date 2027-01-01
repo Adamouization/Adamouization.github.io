@@ -68,13 +68,6 @@
       return;
     }
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.isComposing) return;
-    if (event.key === 'Escape' && !menu.hidden) {
-      event.preventDefault();
-      event.stopPropagation();
-      closeMenu(true);
-      return;
-    }
-
     if (event.target === toggle) {
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
         event.preventDefault();
@@ -95,6 +88,20 @@
     event.preventDefault();
     next.focus();
   });
+
+  function dismissOnEscape(event) {
+    if (event.key !== 'Escape' || menu.hidden || !menu.getClientRects().length || event.defaultPrevented || !event.cancelable ||
+        event.repeat || event.isComposing || event.keyCode === 229 || event.altKey ||
+        event.ctrlKey || event.metaKey || event.shiftKey || document.querySelector('dialog[open]')) return;
+
+    event.preventDefault();
+    // Bootstrap also delegates Escape on [role="menu"] at document level.
+    event.stopPropagation();
+    closeMenu(control.contains(event.target));
+  }
+
+  control.addEventListener('keydown', dismissOnEscape);
+  document.addEventListener('keydown', dismissOnEscape);
 
   control.addEventListener('focusout', function (event) {
     if (event.relatedTarget && !menu.contains(event.relatedTarget) && event.relatedTarget !== toggle) {

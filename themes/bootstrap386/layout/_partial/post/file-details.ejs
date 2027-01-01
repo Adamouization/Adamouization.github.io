@@ -1,0 +1,23 @@
+<% const file = post_text_details(item); %>
+<% if (file) { %>
+<section class="post-file-details" aria-labelledby="post-file-details-title">
+  <h2 id="post-file-details-title">File Details</h2>
+  <dl>
+    <div>
+      <dt>Filename</dt>
+      <dd><%= file.filename %></dd>
+    </div>
+    <div>
+      <dt>Published</dt>
+      <dd><time datetime="<%= file.published %>"><%= file.published %></time></dd>
+    </div>
+    <div>
+      <dt>Size (UTF-8)</dt>
+      <dd><%= file.bytes %> bytes</dd>
+    </div>
+  </dl>
+  <div class="post-file-details-actions">
+    <%- partial('save-text', {item: item}) %>
+  </div>
+</section>
+<% } %>

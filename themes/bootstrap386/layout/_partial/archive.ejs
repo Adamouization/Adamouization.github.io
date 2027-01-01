@@ -19,7 +19,13 @@
    var year, month;
    var last_year = 1970;
    var is_first_year = 1;
+   var hasArchiveViews = page.archive && !page.category && !page.tag;
    %>
+
+<% if (hasArchiveViews) { %>
+<link rel="stylesheet" href="<%= url_for('/css/retro-archive.css') %>">
+<script src="<%= url_for('/js/retro-archive.js') %>" defer></script>
+<% } %>
 
 <!-- title -->
 <div class="page-header">
@@ -36,7 +42,14 @@
 
 	  <div id="top_search"></div>
 
-	  <div class="archive">
+	  <% if (hasArchiveViews) { %>
+	  <div class="retro-archive-views" role="group" aria-label="Archive view" hidden>
+		<button type="button" aria-pressed="true" aria-controls="retro-archive-year">Year list</button>
+		<button type="button" aria-pressed="false" aria-controls="retro-archive-dos">DOS view</button>
+	  </div>
+	  <% } %>
+
+	  <div class="archive"<% if (hasArchiveViews) { %> id="retro-archive-year"<% } %>>
 		<% posts.sort('date', -1).each(function(item){ %>
 		<%
 		   year = item.date.toDate().getFullYear();
@@ -66,6 +79,10 @@
 		<% }); %>
 		</ul>
 		</div>
+
+	  <% if (hasArchiveViews) { %>
+	  <%- partial('archive-directory') %>
+	  <% } %>
 
 </div> <!-- col-md-9/col-md-12 -->
 

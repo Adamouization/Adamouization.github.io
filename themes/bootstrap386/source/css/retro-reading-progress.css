@@ -1,0 +1,41 @@
+#retro-reading-progress:not([hidden]) {
+  display: inline-grid;
+  grid-template-columns: minmax(0, 1fr) 4ch;
+  align-items: center;
+  gap: 4px;
+  inline-size: 90px;
+  max-inline-size: 100%;
+  white-space: nowrap;
+}
+
+.retro-reading-progress-track {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 1px;
+  block-size: 8px;
+}
+
+.retro-reading-progress-segment {
+  border: 1px solid currentColor;
+}
+
+.retro-reading-progress-segment[data-filled] {
+  background-color: currentColor;
+}
+
+.retro-reading-progress-percent {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (forced-colors: active) {
+  .retro-reading-progress-segment {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+    background-color: Canvas;
+  }
+
+  .retro-reading-progress-segment[data-filled] {
+    background-color: CanvasText;
+  }
+}

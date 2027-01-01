@@ -1,0 +1,28 @@
+#sidebar-reading-history {
+  overflow-wrap: anywhere;
+}
+
+#sidebar-reading-history h2 {
+  font-size: 1em;
+  margin: 0 0 8px;
+}
+
+#sidebar-reading-history ol {
+  padding-inline-start: 2ch;
+}
+
+#sidebar-reading-history li + li {
+  margin-top: 4px;
+}
+
+#sidebar-reading-history button {
+  max-width: 100%;
+  min-height: 24px;
+  white-space: normal;
+}
+
+#sidebar-reading-history :is(a, button):focus-visible,
+#reading-history-message:focus {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

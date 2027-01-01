@@ -14,9 +14,12 @@
     ["read", "Bookworm"],
     ["display", "Chameleon"],
     ["festive", "Festive Friend"],
+    ["archive", "Disk Diver"],
+    ["lost-found", "Lost & Found"],
+    ["catch", "Catch the Otter"],
     ["legend", "Otter Legend"]
   ];
-  const oneStepBadges = ["peek", "sleep", "cycle", "secret", "festive"];
+  const oneStepBadges = ["peek", "sleep", "cycle", "secret", "festive", "archive", "lost-found", "catch"];
   const earned = new Set();
   const posts = new Set();
   const displays = new Set();
@@ -158,17 +161,33 @@
     if (noticeTimer || !notices.length) return;
     const id = notices.shift();
     const [, name] = badges.find(([badgeId]) => badgeId === id);
-    ui.notice.textContent = `Achievement unlocked: ${name}${id === "secret" ? `. ${secretReward}` : ""}`;
+    const hasReward = id === "secret";
+    ui.noticeName.textContent = name;
+    ui.noticeReward.hidden = !hasReward;
+    ui.notice.hidden = false;
+    ui.announcement.textContent = `Achievement unlocked! ${name}${hasReward ? `. ${secretReward}` : ""}`;
+
     noticeTimer = window.setTimeout(function () {
-      ui.notice.textContent = "";
-      noticeTimer = undefined;
-      showNextNotice();
-    }, id === "secret" ? 10000 : 5000);
+      ui.notice.classList.add("is-exiting");
+      noticeTimer = window.setTimeout(function () {
+        ui.notice.hidden = true;
+        ui.notice.classList.remove("is-exiting");
+        ui.announcement.textContent = "";
+        noticeTimer = undefined;
+        showNextNotice();
+      }, 200);
+    }, hasReward ? 5000 : 4800);
+  }
+
+  function updateTracker() {
+    if (earned.size === badges.length) ui.tracker.setAttribute("data-complete", "true");
+    else ui.tracker.removeAttribute("data-complete");
+    if (ui.tracker.open) renderTracker();
   }
 
   function updateUi() {
     if (!ui) return;
-    if (ui.tracker.open) renderTracker();
+    updateTracker();
     showNextNotice();
   }
 
@@ -180,14 +199,21 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    if (document.querySelector("[data-retro-not-found]")) record("lost-found");
+
     ui = {
       toggle: document.getElementById("retro-achievement-toggle"),
       tracker: document.getElementById("retro-achievement-tracker"),
       summary: document.getElementById("retro-achievement-summary"),
       list: document.getElementById("retro-achievement-list"),
-      notice: document.getElementById("retro-achievement-notice")
+      notice: document.getElementById("retro-achievement-notice"),
+      noticeName: document.getElementById("retro-achievement-notice-name"),
+      noticeReward: document.getElementById("retro-achievement-notice-reward"),
+      announcement: document.getElementById("retro-achievement-announcement")
     };
+    ui.noticeReward.textContent = secretReward;
     ui.toggle.hidden = typeof ui.tracker.showModal !== "function";
+    updateTracker();
     let pointerStartedOutside = false;
     ui.toggle.addEventListener("click", function () {
       pointerStartedOutside = false;
@@ -207,7 +233,7 @@
 
     // Give assistive technology time to discover the live region before announcing early awards.
     window.requestAnimationFrame(function () {
-      window.requestAnimationFrame(updateUi);
+      window.requestAnimationFrame(showNextNotice);
     });
   });
 

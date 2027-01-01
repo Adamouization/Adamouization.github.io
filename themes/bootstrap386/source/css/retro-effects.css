@@ -92,40 +92,67 @@
 
 @media screen {
   .retro-otter-peek:not([hidden]) {
-    display: block;
+    display: grid;
+    place-items: center end;
     position: fixed;
+    z-index: 1021;
     top: 40%;
-    right: 0;
-    width: 16px;
-    height: 24px;
+    right: env(safe-area-inset-right, 0px);
+    width: 44px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    background: transparent;
     overflow: hidden;
-    pointer-events: none;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .retro-otter-peek:focus-visible {
+    outline: 2px solid var(--display-fg);
+    outline-offset: -2px;
+    background: var(--display-bg);
   }
 
   .retro-otter-peek img {
     display: block;
-    width: 100%;
+    width: 32px;
     max-width: none;
     height: auto;
     margin: 0;
+    pointer-events: none;
   }
 }
 
-/* At this width the centered Bootstrap container leaves room in the gutter. */
-@media screen and (min-width: 1280px) {
+/* When the page gutter is too narrow, reserve a slot at the status bar's right edge. */
+@media screen and (width < 1280px) {
+  :root:has(.retro-otter-peek) {
+    --retro-status-height: calc(48px + env(safe-area-inset-bottom, 0px));
+  }
+
+  body:has(.retro-otter-peek) .retro-status-bar {
+    padding-right: calc(48px + env(safe-area-inset-right, 0px));
+  }
+
   .retro-otter-peek:not([hidden]) {
-    width: 32px;
-    height: 48px;
+    top: auto;
+    bottom: env(safe-area-inset-bottom, 0px);
   }
 }
 
-@media screen and (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   .retro-otter-peek img {
-    animation: retro-otter-peek 2.8s steps(6, end) both;
+    animation: retro-otter-peek 320ms steps(4, end) both;
   }
 }
 
 @keyframes retro-otter-peek {
-  0%, 100% { transform: translateX(100%); }
-  24%, 76% { transform: translateX(0); }
+  from { transform: translateX(12px); }
+  to { transform: translateX(0); }
+}
+
+@media (forced-colors: active) {
+  .retro-otter-peek:focus-visible {
+    outline-color: Highlight;
+  }
 }

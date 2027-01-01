@@ -1,0 +1,120 @@
+.retro-not-found {
+  max-width: 760px;
+  margin: clamp(24px, 6vw, 64px) auto;
+  border: 2px solid var(--display-panel);
+  background-color: var(--display-recess);
+  color: var(--display-fg);
+}
+
+.retro-not-found-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 8px 16px;
+  background-color: var(--display-panel);
+  color: var(--display-panel-text);
+  font-weight: bold;
+}
+
+.retro-not-found-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(16px, 4vw, 36px);
+}
+
+.retro-not-found-message {
+  min-width: 0;
+}
+
+.retro-not-found #retro-not-found-title {
+  margin: 0 0 12px;
+  color: var(--display-accent);
+  font-size: clamp(24px, 4vw, 36px);
+  line-height: 1.15;
+  white-space: normal;
+}
+
+.retro-not-found-message p {
+  max-width: 38ch;
+  line-height: 1.5;
+}
+
+.retro-not-found-otter {
+  flex: 0 0 auto;
+  width: min(38%, 216px);
+  height: auto;
+}
+
+.retro-not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+:root[data-display] .retro-not-found .retro-not-found-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 2px solid var(--display-panel);
+  background: var(--display-panel);
+  color: var(--display-panel-text);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+:root[data-display] .retro-not-found .retro-not-found-action[hidden] {
+  display: none;
+}
+
+:root[data-display] .retro-not-found .retro-not-found-action:is(:hover, :focus-visible, :active) {
+  background: var(--display-recess);
+  color: var(--display-fg);
+  text-decoration: underline;
+}
+
+.retro-not-found .retro-not-found-action:focus-visible {
+  outline: 2px solid var(--display-accent);
+  outline-offset: 2px;
+}
+
+.retro-not-found-key {
+  margin: 0;
+  padding: 10px 16px;
+  border-top: 1px solid var(--display-panel);
+  color: var(--display-fg);
+}
+
+.retro-not-found-key kbd {
+  color: var(--display-panel-text);
+  background-color: var(--display-panel);
+}
+
+@media (max-width: 600px) {
+  .retro-not-found-body {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .retro-not-found-otter {
+    align-self: center;
+    width: min(100%, 180px);
+  }
+}
+
+@media (forced-colors: active) {
+  :root[data-display] .retro-not-found .retro-not-found-action {
+    border-color: ButtonText;
+  }
+
+  .retro-not-found .retro-not-found-action:focus-visible {
+    outline-color: Highlight;
+  }
+}

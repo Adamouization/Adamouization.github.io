@@ -1,0 +1,95 @@
+.retro-archive-views:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+
+.retro-archive-views button {
+  font: inherit;
+  min-height: 32px;
+  padding: 3px 8px;
+  color: var(--display-panel-text);
+  background-color: var(--display-panel);
+  border: 2px solid;
+  border-color: var(--display-bevel-light) var(--display-bevel-dark)
+    var(--display-bevel-dark) var(--display-bevel-light);
+}
+
+.retro-archive-views button:hover,
+.retro-archive-views button[aria-pressed="true"] {
+  color: var(--display-bg);
+  background-color: var(--display-accent);
+}
+
+.retro-archive-views button[aria-pressed="true"] {
+  border-color: var(--display-bevel-dark) var(--display-bevel-light)
+    var(--display-bevel-light) var(--display-bevel-dark);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.retro-archive-views button:focus-visible,
+.retro-archive-directory a:focus-visible {
+  outline: 2px solid var(--display-accent);
+  outline-offset: 2px;
+}
+
+.retro-archive-directory {
+  background: var(--display-recess);
+  border: 1px solid var(--display-border, var(--display-panel));
+  color: var(--display-fg);
+  margin-bottom: 12px;
+}
+
+.retro-archive-directory table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+}
+
+.retro-archive-directory caption {
+  background: var(--display-panel);
+  color: var(--display-panel-text);
+}
+
+.retro-archive-directory :is(caption, th, td, .retro-archive-directory-summary, .retro-archive-directory-pages) {
+  padding: 6px 8px;
+  text-align: left;
+}
+
+.retro-archive-directory :is(th, td, .retro-archive-directory-summary) {
+  border-top: 1px solid var(--display-border, var(--display-bevel-dark));
+}
+
+.retro-archive-directory th:last-child {
+  width: 12ch;
+}
+
+.retro-archive-directory td {
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+
+.retro-archive-directory a {
+  text-decoration: underline;
+}
+
+.retro-archive-directory time {
+  white-space: nowrap;
+}
+
+.retro-archive-entry-meta,
+.retro-archive-directory .retro-archive-directory-summary {
+  color: var(--display-muted, var(--display-panel));
+}
+
+.retro-archive-directory .retro-archive-directory-summary {
+  margin: 0;
+}
+
+.retro-archive-directory-pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}

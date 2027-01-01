@@ -104,8 +104,21 @@
     });
   }
 
-  var otter = document.querySelector(".retro-otter-peek");
+  const otter = document.querySelector(".retro-otter-peek");
   if (!otter) return;
+
+  let peekExpired = false;
+  let caught = false;
+
+  otter.addEventListener("blur", function () {
+    if (peekExpired) otter.hidden = true;
+  });
+
+  otter.addEventListener("click", function (event) {
+    if (!event.isTrusted || document.hidden || otter.hidden || caught || !otter.getClientRects().length) return;
+    caught = true;
+    window.dispatchEvent(new CustomEvent("retro:otter", { detail: { type: "catch" } }));
+  });
 
   // One short peek per visit. If the timer expires in a hidden tab, save the peek for its return.
   function showPeek() {
@@ -116,8 +129,10 @@
     otter.hidden = false;
     window.dispatchEvent(new CustomEvent("retro:otter", { detail: { type: "peek" } }));
     window.setTimeout(function () {
-      otter.hidden = true;
-    }, 2800);
+      peekExpired = true;
+      // Keep a focused button available until its visitor moves on.
+      if (document.activeElement !== otter) otter.hidden = true;
+    }, 5000);
   }
   window.setTimeout(showPeek, 18000 + Math.random() * 20000);
 })();

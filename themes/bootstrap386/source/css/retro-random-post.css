@@ -1,0 +1,27 @@
+.retro-random-post {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  max-width: 100%;
+  margin-top: 8px;
+  white-space: normal;
+  text-align: left;
+}
+
+.retro-random-post[hidden] {
+  display: none;
+}
+
+.retro-random-post svg {
+  flex: none;
+}
+
+#top_search .retro-random-post {
+  margin-bottom: 12px;
+}
+
+.retro-random-post:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

@@ -57,8 +57,13 @@
   window.addEventListener('pageshow', function (event) {
     if (event.persisted) stopLoading();
   });
-  window.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape') stopLoading();
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape' || event.defaultPrevented || !event.cancelable ||
+        event.repeat || event.isComposing || event.keyCode === 229 || event.altKey ||
+        event.ctrlKey || event.metaKey || event.shiftKey || document.querySelector('dialog[open]')) return;
+
+    if (!indicator.hidden) event.preventDefault();
+    stopLoading();
   });
 
   if (window.navigation) {

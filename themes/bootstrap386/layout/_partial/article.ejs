@@ -1,3 +1,8 @@
+<% if (post) { %>
+	<link rel="stylesheet" href="<%= url_for('/css/retro-reading-progress.css') %>">
+	<script src="<%= url_for('/js/retro-reading-progress.js') %>" defer></script>
+<% } %>
+
 <%- partial('post/title', {item: item, index: false}) %>
 
 <div class="row <% if (post) { %>post<% } else { %>page<% } %>">
@@ -5,7 +10,6 @@
 	<% if (post) { %>
 	<div id="top_meta"></div>
 	<div class="col-md-9">
-		<div class="post-save-text-top"><%- partial('post/save-text', {item: item}) %></div>
 	<% } else { %>
 	<div class="col-md-12">
 	<% } %>

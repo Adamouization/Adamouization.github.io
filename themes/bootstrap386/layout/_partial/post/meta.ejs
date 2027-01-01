@@ -1,18 +1,10 @@
-<div class="col-md-3" id="post_meta"> 
-
+<link rel="stylesheet" href="<%= url_for('css/post-file-details.css', { relative: false }) %>">
+<div class="col-md-3" id="post_meta">
 	<!-- read time -->
 	<div class="meta-widget">
 	<i class="fa fa-book"></i>
 	Read time: <%= item.readTime %> (<%= item.wordCount %> words)
 	</div>
-	
-	<!-- date -->
-	<% if (item.date) { %>
-	<div class="meta-widget">
-	<i class="fa fa-clock-o"></i>
-	<%= item.date.format(config.date_format) %> 
-	</div>
-	<% } %>
 
 	<!-- categories -->
     <% if (item.categories  && item.categories.length ) { %>
@@ -33,6 +25,8 @@
     </ul>
 	</div>
 	<% } %>	
+
+	<%- partial('file-details', {item: item}) %>
 
 	<!-- toc -->
 	<div class="meta-widget">

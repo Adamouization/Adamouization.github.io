@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="168" viewBox="0 0 54 42"
+     shape-rendering="crispEdges">
+  <!-- A little question mark hangs over the otter and its cracked disk. -->
+  <path fill="#aa773b" d="M40 2h5v1h2v1h1v4h-1v2h-2v1h-1v2h-4v-4h1V8h2V6h-3v2h-4V4h2V3h2zm0 12h4v4h-4z"/>
+  <path fill="#ffe180" d="M40 3h5v1h2v4h-1v1h-2v1h-1v2h-2V9h1V8h2V5h-4v2h-3V5h1V4h2zm1 12h2v2h-2z"/>
+  <!-- Otter silhouette, including the tail tucked under its feet. -->
+  <path fill="#281a20" d="M12 7h5v2h4V8h7V6h5v1h2v4h-1v4h2v3h1v6h2v3h1v5h-1v3h-2v3h-3v2H14v-1H7v-1H4v-2H2v-4h2v-2h4v1h3v1h1v-4h1v-3h2v-2h-2v-1h-2v-2h-1v-8h1V8h1z"/>
+  <path fill="#784630" d="M4 32h3v1h6v2h3v3H8v-1H5v-2H4zm10 1v-5h1v-3h3v-2h14v2h3v2h3v6h-2v3h-4v2H16v-1h-2z"/>
+  <path fill="#ba8051" d="M17 25h3v-2h9v2h3v2h2v8h-3v2H18v-1h-2v-7h1z"/>
+  <path fill="#dbad77" d="M20 26h7v2h2v6h-2v2h-8v-2h-1v-5h2z"/>
+  <!-- The floppy's metal shutter, split label and jagged crack. -->
+  <path fill="#281a20" d="M30 20h16v2h2v14h-1v2H30z"/>
+  <path fill="#8584a8" d="M32 21h13v2h2v13H31V21z"/>
+  <path fill="#bfc4d9" d="M34 21h8v5h-8z"/>
+  <path fill="#454765" d="M38 21h2v4h-2zm-4 8h11v6H34z"/>
+  <path fill="#eee0c2" d="M35 29h9v5h-9z"/>
+  <path fill="#bb6e66" d="M36 31h7v1h-7z"/>
+  <path fill="#281a20" d="M47 24h-3v2h-2v2h-3v2h2v2h-2v2h-2v2h2v-1h2v-2h2v-2h-2v-2h3v-2h2v-2h1z"/>
+  <!-- Face: one raised eyebrow, a tiny open mouth, and wide whisker pads. -->
+  <path fill="#ae7047" d="M12 9h4v2h5V9h8V8h4v3h-1v4h2v3h1v4h-2v2H16v-2h-3v-2h-2v-7h1z"/>
+  <path fill="#d59d68" d="M13 10h2v3h-2zm17-1h2v3h-2zM14 13h4v-2h11v2h3v4h2v4h-3v2H17v-1h-3v-2h-2v-4h2z"/>
+  <path fill="#f2ce9b" d="M16 17h4v-1h7v1h4v2h2v2h-3v2H18v-1h-3v-2h-1v-2h2z"/>
+  <path fill="#281a20" d="M16 14h4v1h-4zm11-2h3v1h-3zm-9 4h2v2h-2zm10-2h2v3h-2zm-6 4h5v1h-1v1h-3v-1h-1zm2 3h2v2h-2z"/>
+  <path fill="#a46246" d="M16 19h2v1h-2zm2 2h2v1h-2zm11-2h2v1h-2zm-1 2h2v1h-2z"/>
+  <!-- Paws overlap the lower corners of the floppy. -->
+  <path fill="#76442f" d="M25 30h3v-2h4v1h2v4h-1v2h-7v-1h-1zm20 1h3v1h1v4h-2v1h-3v-1h-1v-3h2z"/>
+  <path fill="#d59d68" d="M26 31h3v-2h3v1h1v3h-2v1h-4v-1h-1zm19 2h2v-1h1v3h-1v1h-3v-2h1z"/>
+  <path fill="#ece3c5" d="M50 21h2v2h-2zm2 7h2v1h-2zm-2 10h2v2h-2z"/>
+</svg>

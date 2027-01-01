@@ -1,0 +1,8 @@
+<link rel="stylesheet" href="<%= url_for('/css/retro-reading-history.css') %>">
+<p id="reading-history-message" class="sr-only sr-only-focusable" role="status" tabindex="-1"></p>
+<section id="sidebar-reading-history" class="widget" aria-labelledby="reading-history-title"
+  data-post-index="<%= url_for('/reading-history-posts.json', { relative: false }) %>" hidden>
+  <h2 id="reading-history-title">Recently visited posts</h2>
+  <ol class="entry"></ol>
+  <button type="button" class="btn btn-default">Clear history</button>
+</section>
