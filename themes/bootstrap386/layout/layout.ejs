@@ -1,5 +1,9 @@
 <%- partial('_partial/head') %>
  <body>
+  <link rel="stylesheet" href="<%= url_for('/css/retro-page-loading.css') %>">
+  <div id="retro-page-loading" class="retro-page-loading" aria-hidden="true" hidden></div>
+  <div id="retro-page-loading-status" class="retro-page-loading-status" role="status"></div>
+  <script src="<%= url_for('/js/retro-page-loading.js') %>" async></script>
   <link rel="stylesheet" href="<%= url_for('/css/retro-effects.css') %>">
   <%- partial('_partial/navigation') %>
   <div class="container">

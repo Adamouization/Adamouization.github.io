@@ -1,0 +1,453 @@
+:root {
+  --display-bg: #0000a8;
+  --display-fg: #fff;
+  --display-accent: #fefe54;
+  --display-panel: #bbb;
+  --display-panel-text: #000;
+  --display-recess: #000;
+  --display-bevel-light: #fff;
+  --display-bevel-dark: #555;
+}
+
+/* Phosphor and amber use a wide range of one hue; the C64 pairs its dark
+   blue field with a light blue frame. Macintosh uses neutral grays only. */
+:root[data-display="green"] {
+  --display-bg: #08170e;
+  --display-fg: #bcf5bd;
+  --display-accent: #72ff92;
+  --display-panel: #92cda0;
+  --display-panel-text: #0a2112;
+  --display-recess: #030d07;
+  --display-surface: #10291a;
+  --display-muted: #8cb798;
+  --display-border: #56886a;
+  --display-bevel-light: #e0ffe7;
+  --display-bevel-dark: #376446;
+  --display-code-literal: #ddffb7;
+  --display-code-name: #91e8b9;
+}
+
+:root[data-display="amber"] {
+  --display-bg: #211404;
+  --display-fg: #ffdf9f;
+  --display-accent: #ffbc57;
+  --display-panel: #e0ad62;
+  --display-panel-text: #2c1903;
+  --display-recess: #140b02;
+  --display-surface: #38240a;
+  --display-muted: #caa671;
+  --display-border: #a27940;
+  --display-bevel-light: #fff0cf;
+  --display-bevel-dark: #805721;
+  --display-code-literal: #fff0b8;
+  --display-code-name: #f6b975;
+}
+
+:root[data-display="c64"] {
+  --display-bg: #30277c;
+  --display-fg: #eeeaff;
+  --display-accent: #bdb9ff;
+  --display-panel: #a7a2fa;
+  --display-panel-text: #191251;
+  --display-recess: #1b164d;
+  --display-surface: #413790;
+  --display-muted: #cbc6f0;
+  --display-border: #938be5;
+  --display-bevel-light: #e8e4ff;
+  --display-bevel-dark: #554bc0;
+  --display-code-literal: #b8efe0;
+  --display-code-name: #ffd3ec;
+}
+
+:root[data-display="mac"] {
+  --display-bg: #f6f6f6;
+  --display-fg: #171717;
+  --display-accent: #000;
+  --display-panel: #dedede;
+  --display-panel-text: #171717;
+  --display-recess: #e7e7e7;
+  --display-surface: #fff;
+  --display-muted: #505050;
+  --display-border: #646464;
+  --display-bevel-light: #fff;
+  --display-bevel-dark: #737373;
+  --display-scroll-track: #757575;
+  --display-code-literal: #282828;
+  --display-code-name: #373737;
+}
+
+@media (max-width: 767px) {
+  .content .page-header:not(.retro-home-logo) {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  .mypage {
+    overflow-wrap: anywhere;
+  }
+
+  .mypage :is(h1, h2, h3, h4, h5, h6) {
+    white-space: normal;
+  }
+
+  .mypage table:not(.highlight table) {
+    max-width: 100%;
+    font-size: 14px;
+    overflow-wrap: break-word;
+  }
+
+  .mypage table:not(.highlight table) :is(th, td) {
+    padding-inline: 3px;
+  }
+
+  .mypage mjx-container[display="true"] {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media not all and (forced-colors: active) {
+  ::selection {
+    background-color: var(--display-fg);
+    color: var(--display-bg);
+    text-shadow: none;
+  }
+
+  :is(.btn, .tag_box a, .dos-sidebar-panel h2, .nav-keycap)::selection {
+    background-color: var(--display-panel-text);
+    color: var(--display-panel);
+  }
+
+  /* On engines with WebKit scrollbar parts, leave scrollbar-color at auto
+     so the bevel still renders. Other engines get matching native colors. */
+  @supports selector(::-webkit-scrollbar) {
+    ::-webkit-scrollbar {
+      width: 16px;
+      height: 16px;
+    }
+
+    ::-webkit-scrollbar-track,
+    ::-webkit-scrollbar-corner {
+      background-color: var(--display-scroll-track, var(--display-recess));
+    }
+
+    ::-webkit-scrollbar-track {
+      box-shadow: inset 1px 1px var(--display-bevel-dark);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      min-width: 24px;
+      min-height: 24px;
+      border-style: solid;
+      border-width: 2px;
+      border-color: var(--display-bevel-light) var(--display-bevel-dark)
+        var(--display-bevel-dark) var(--display-bevel-light);
+      background-color: var(--display-panel);
+    }
+
+    ::-webkit-scrollbar-thumb:active {
+      border-color: var(--display-bevel-dark) var(--display-bevel-light)
+        var(--display-bevel-light) var(--display-bevel-dark);
+    }
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    :root {
+      scrollbar-color: var(--display-panel) var(--display-scroll-track, var(--display-recess));
+    }
+  }
+
+  /* Alternate palettes retheme the Bootstrap386 surfaces without filtering
+     the page, so photos, video and embedded content retain their own colors. */
+  html[data-display]:not([data-display="dos"]),
+  html[data-display]:not([data-display="dos"]) body {
+    background-color: var(--display-bg);
+    color: var(--display-fg);
+  }
+
+  html[data-display="mac"] body {
+    background-image: conic-gradient(
+      #0001 25%, transparent 0 50%, #0001 0 75%, transparent 0
+    );
+    background-size: 4px 4px;
+  }
+
+  html[data-display="mac"] .content {
+    background-color: var(--display-bg);
+  }
+
+  html[data-display]:not([data-display="dos"]) {
+    & a,
+    & a.inline-ref {
+      color: var(--display-accent);
+    }
+
+    & a[href]:is(:hover, :focus, :active) {
+      background-color: var(--display-accent);
+      color: var(--display-bg);
+    }
+
+    .mypage a:not(.btn),
+    .listing-item a,
+    .widget a:not(.btn) {
+      text-decoration: underline;
+      text-underline-offset: 0.12em;
+    }
+
+    :is(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+      outline: 2px solid var(--display-accent);
+      outline-offset: 2px;
+    }
+
+    :is(h1, h2, h3, h4, h5, h6),
+    .page-header,
+    .slogan,
+    .date,
+    .fa-heart::before {
+      color: inherit;
+    }
+
+    .page h3.title div.date,
+    .date_class,
+    .text-muted,
+    & p.search-result {
+      color: var(--display-muted);
+    }
+
+    :is(.page-header, .mypage, .widget, #sidebar > #site_search, hr, th),
+    & a.inline-ref,
+    & em.search-keyword {
+      border-color: var(--display-border);
+    }
+
+    :is(blockquote, .alert, .well, .thumbnail, .fancybox-skin, .fancybox-title,
+        .mypage table:not(.highlight table) > tbody > tr:nth-child(odd) > *) {
+      background-color: var(--display-surface);
+      border-color: var(--display-border);
+      color: var(--display-fg);
+    }
+
+    .table :is(th, td),
+    .table-bordered {
+      border-color: var(--display-border);
+    }
+
+    :is(.toc, #local-search-result, .dos-sidebar-panel, .retro-welcome-window, .retro-home-holiday-tooltip, #gotop) {
+      background-color: var(--display-recess);
+      border-color: var(--display-border);
+      color: var(--display-fg);
+    }
+
+    #gotop span {
+      color: inherit;
+    }
+
+    #gotop:is(:hover, :focus) {
+      background-color: var(--display-accent);
+      color: var(--display-bg);
+    }
+
+    .retro-welcome-window {
+      box-shadow: inset 2px 2px var(--display-bevel-dark),
+        inset -2px -2px var(--display-bevel-light);
+    }
+
+    .retro-home-holiday-tooltip {
+      box-shadow: 2px 2px var(--display-bevel-dark);
+    }
+
+    :is(.label, .badge, mark, .retro-new-badge:not([hidden]), a.label-anchor span) {
+      background-color: var(--display-accent);
+      color: var(--display-bg);
+      text-shadow: none;
+    }
+
+    :is(.btn, .tag_box a, .dos-sidebar-panel h2) {
+      background-color: var(--display-panel);
+      border-color: var(--display-bevel-light) var(--display-bevel-dark)
+        var(--display-bevel-dark) var(--display-bevel-light);
+      color: var(--display-panel-text);
+      text-shadow: none;
+    }
+
+    :is(.btn, .tag_box a):is(:hover, :focus, :active, .active) {
+      background-color: var(--display-accent);
+      color: var(--display-bg);
+    }
+
+    /* Match the existing Bootstrap386 override on the pressed button. */
+    .btn:active {
+      background-color: var(--display-accent) !important;
+    }
+
+    :is(.form-control, #local-search-input, select, textarea) {
+      background-color: var(--display-recess);
+      border-color: var(--display-border);
+      color: var(--display-fg);
+      caret-color: var(--display-accent);
+      -webkit-text-fill-color: currentColor;
+    }
+
+    :is(.form-control, #local-search-input, textarea)::placeholder {
+      color: var(--display-muted);
+      opacity: 1;
+    }
+
+    :is(input[type="checkbox"], input[type="radio"], progress) {
+      accent-color: var(--display-accent);
+    }
+
+    :is(pre, .highlight, .gist) {
+      /* style.css applies an important black background to these containers. */
+      background-color: var(--display-recess) !important;
+      color: var(--display-fg);
+      outline: 1px solid var(--display-border);
+      outline-offset: -1px;
+    }
+
+    .highlight pre,
+    .container .gist .highlight {
+      outline: none;
+    }
+
+    & code {
+      background-color: var(--display-surface);
+      border-color: var(--display-border);
+      color: var(--display-fg);
+      text-shadow: none;
+    }
+
+    & pre code {
+      background-color: transparent;
+    }
+
+    .highlight .gutter pre,
+    .highlight figcaption,
+    .container .gist .gist-file .gist-data .line-numbers,
+    & pre :is(.comment, .title) {
+      color: var(--display-muted);
+    }
+
+    & pre :is(.variable, .attribute, .tag, .regexp, .class, .function, .decorator, .id, .pseudo, .sub, .function .title) {
+      color: var(--display-code-name);
+    }
+
+    & pre :is(.number, .built_in, .literal, .params, .constant, .string, .value, .hexcolor, .cdata, .symbol) {
+      color: var(--display-code-literal);
+    }
+
+    & pre :is(.keyword, .preprocessor, .meta, .operator, .pi, .doctype) {
+      color: var(--display-accent);
+      font-weight: bold;
+    }
+
+    .container .gist .gist-file .gist-meta {
+      background-color: var(--display-surface);
+      color: var(--display-muted);
+    }
+
+    .container .gist .gist-file .gist-meta a {
+      color: var(--display-accent);
+    }
+
+    .container .gist .gist-file .gist-meta a:is(:hover, :focus) {
+      color: var(--display-bg);
+    }
+
+    .footer-badge {
+      background-color: var(--display-recess);
+      border-color: var(--display-border);
+      box-shadow: inset 1px 1px var(--display-bevel-light),
+        inset -1px -1px var(--display-bevel-dark);
+      color: var(--display-fg);
+    }
+
+    .footer-badge__glyph,
+    .footer-badge__label span {
+      border-color: var(--display-border);
+      color: var(--display-accent);
+    }
+
+    #main-nav {
+      background-color: var(--display-recess);
+      border-color: var(--display-border);
+    }
+
+    #main-nav :is(.navbar-brand, .navbar-nav > li > a, .retro-display-settings button) {
+      color: var(--display-fg);
+      text-shadow: none;
+    }
+
+    #main-nav .retro-display-settings button::before {
+      color: var(--display-muted);
+    }
+
+    #main-nav .retro-display-settings button[aria-pressed="true"]::before,
+    #main-nav .retro-display-settings button:hover {
+      color: var(--display-accent);
+    }
+
+    #main-nav .retro-display-settings button:hover {
+      text-decoration: underline;
+    }
+
+    #main-nav :is(.navbar-brand, .navbar-nav > li > a, .navbar-toggle):is(:hover, :focus) {
+      background-color: var(--display-panel);
+      color: var(--display-panel-text);
+    }
+
+    #main-nav :is(.navbar-toggle, .navbar-collapse) {
+      border-color: var(--display-border);
+    }
+
+    #main-nav .navbar-toggle .icon-bar {
+      background-color: var(--display-fg);
+    }
+
+    #main-nav .navbar-toggle:is(:hover, :focus) .icon-bar {
+      background-color: var(--display-panel-text);
+    }
+
+    #main-nav .nav-keycap {
+      background-color: var(--display-panel);
+      border-color: var(--display-bevel-light) var(--display-bevel-dark)
+        var(--display-bevel-dark) var(--display-bevel-light);
+      color: var(--display-panel-text);
+    }
+
+    #main-nav .navbar-nav a:is(:hover, :focus) .nav-keycap {
+      background-color: var(--display-recess);
+      color: var(--display-fg);
+    }
+
+    #main-nav .nav-key-help p {
+      background-color: var(--display-surface);
+      border-color: var(--display-border);
+      color: var(--display-fg);
+    }
+
+    #main-nav :is(.nav-key-help summary, .nav-key-help kbd) {
+      color: var(--display-accent);
+    }
+
+    #main-nav .nav-key-help kbd {
+      background-color: transparent;
+    }
+
+    #main-nav :is(a, button, summary):focus-visible,
+    .retro-home-holiday-button:focus-visible,
+    .retro-home-logo-button:focus-visible,
+    .retro-welcome-toggle:focus-visible {
+      outline-color: var(--display-accent);
+    }
+  }
+
+  html[data-display="c64"] #main-nav {
+    box-shadow: 0 2px var(--display-panel);
+  }
+
+  html[data-display="mac"] #main-nav {
+    background-color: var(--display-surface);
+    box-shadow: 0 1px var(--display-fg);
+  }
+}

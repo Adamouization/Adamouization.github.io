@@ -22,18 +22,40 @@
         </li>
         <% }); %>
       </ul>
-      <div class="retro-display-settings">
-        <button id="retro-crt-toggle" type="button" aria-label="CRT scanlines" title="CRT scanlines" aria-pressed="false" hidden>CRT</button>
-        <button id="retro-sound-toggle" type="button" aria-label="Click sounds" title="Click sounds" aria-pressed="true" hidden>Sound</button>
-      </div>
       <details class="nav-key-help" hidden>
-        <summary>Keys</summary>
+        <summary>Keys?</summary>
         <p>With focus in the menu, press the function key shown beside a link.
           If your browser or keyboard reserves it, use <kbd>Ctrl</kbd> + <kbd>Shift</kbd>
           + the matching number on the top row instead (for example, <kbd>1</kbd> for <kbd>F1</kbd>).</p>
       </details>
+      <div class="nav-theme" hidden>
+        <button id="nav-theme-toggle" type="button" aria-haspopup="menu"
+                aria-controls="nav-theme-menu" aria-expanded="false">
+          Theme <span class="nav-theme-caret" aria-hidden="true"></span>
+        </button>
+        <div id="nav-theme-menu" role="menu" aria-labelledby="nav-theme-toggle" hidden>
+          <% const displayModes = [
+            ['dos', 'IBM DOS'],
+            ['green', 'Green Phosphor'],
+            ['amber', 'Amber Monitor'],
+            ['c64', 'Commodore 64'],
+            ['mac', 'Macintosh Classic']
+          ]; %>
+          <% displayModes.forEach(function ([mode, name]) { %>
+          <button type="button" role="menuitemradio" tabindex="-1" data-mode="<%= mode %>"
+                  aria-checked="<%= mode === 'dos' %>">
+            <span class="nav-theme-mark" aria-hidden="true"></span><%= name %>
+          </button>
+          <% }); %>
+        </div>
+      </div>
+      <div class="retro-display-settings">
+        <button id="retro-crt-toggle" type="button" aria-label="CRT scanlines" title="CRT scanlines" aria-pressed="false" hidden>CRT</button>
+        <button id="retro-sound-toggle" type="button" aria-label="Click sounds" title="Click sounds" aria-pressed="true" hidden>Sound</button>
+      </div>
     </div>
   </div>
 </nav>
 <div class="clearfix"></div>
 <script defer src="<%= config.root %>js/navigation-keys.js"></script>
+<script defer src="<%= config.root %>js/navigation-theme.js"></script>

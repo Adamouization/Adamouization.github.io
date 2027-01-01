@@ -1,0 +1,108 @@
+(function () {
+  'use strict';
+
+  const root = document.documentElement;
+  const control = document.querySelector('#main-nav .nav-theme');
+  const toggle = control.querySelector('#nav-theme-toggle');
+  const menu = control.querySelector('#nav-theme-menu');
+  const options = Array.from(menu.querySelectorAll('[role="menuitemradio"]'));
+
+  function showSelection() {
+    const selected = options.find(option => option.dataset.mode === root.dataset.display) || options[0];
+    options.forEach(option => option.setAttribute('aria-checked', String(option === selected)));
+    return selected;
+  }
+
+  function openMenu(option) {
+    const selected = showSelection();
+    menu.hidden = false;
+    toggle.setAttribute('aria-expanded', 'true');
+    const next = option || selected;
+    const navbar = control.closest('.navbar-collapse');
+    if (getComputedStyle(navbar).overflowY === 'auto' && navbar.clientHeight >= control.offsetHeight) {
+      // Keep the Theme label visible alongside the options in the scrolling mobile navbar.
+      next.focus({ preventScroll: true });
+      control.scrollIntoView({ block: 'nearest' });
+    } else {
+      next.focus();
+    }
+  }
+
+  function closeMenu(restoreFocus) {
+    if (menu.hidden) return;
+    toggle.setAttribute('aria-expanded', 'false');
+    menu.hidden = true;
+    if (restoreFocus) toggle.focus();
+  }
+
+  toggle.addEventListener('click', function () {
+    if (menu.hidden) openMenu();
+    else closeMenu(true);
+  });
+
+  menu.addEventListener('click', function (event) {
+    const option = event.target.closest('[role="menuitemradio"]');
+    if (!option) return;
+    const mode = option.dataset.mode;
+    root.dataset.display = mode;
+    try {
+      localStorage.setItem('retro-display', mode);
+    } catch (_) {
+      // Keep the current page usable when storage is unavailable.
+    }
+    showSelection();
+    closeMenu(true);
+  });
+
+  control.addEventListener('keydown', function (event) {
+    if (event.key === 'Tab' && !menu.hidden) {
+      // Let the browser move focus before hiding the currently focused item.
+      requestAnimationFrame(() => closeMenu(false));
+      return;
+    }
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.isComposing) return;
+    if (event.key === 'Escape' && !menu.hidden) {
+      event.preventDefault();
+      event.stopPropagation();
+      closeMenu(true);
+      return;
+    }
+
+    if (event.target === toggle) {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        openMenu(event.key === 'ArrowDown' ? options[0] : options[options.length - 1]);
+      }
+      return;
+    }
+
+    const index = options.indexOf(event.target);
+    let next;
+    switch (event.key) {
+      case 'ArrowDown': next = options[(index + 1) % options.length]; break;
+      case 'ArrowUp': next = options[(index + options.length - 1) % options.length]; break;
+      case 'Home': next = options[0]; break;
+      case 'End': next = options[options.length - 1]; break;
+      default: return;
+    }
+    event.preventDefault();
+    next.focus();
+  });
+
+  control.addEventListener('focusout', function (event) {
+    if (event.relatedTarget && !menu.contains(event.relatedTarget) && event.relatedTarget !== toggle) {
+      closeMenu(false);
+    }
+  });
+
+  document.addEventListener('click', function (event) {
+    if (!control.contains(event.target)) closeMenu(menu.contains(document.activeElement));
+  });
+
+  window.jQuery('#main-nav-menu').on('hide.bs.collapse', function () {
+    closeMenu(false);
+  });
+
+  showSelection();
+  control.hidden = false;
+})();

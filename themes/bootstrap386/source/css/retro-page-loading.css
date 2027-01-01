@@ -1,0 +1,65 @@
+.retro-page-loading {
+  position: fixed;
+  z-index: 1100;
+  inset: 0 0 auto;
+  height: 7px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--display-panel, silver);
+  background: var(--display-bg, #0000a8);
+  pointer-events: none;
+}
+
+.retro-page-loading[hidden] {
+  display: none;
+}
+
+.retro-page-loading::before {
+  content: "";
+  display: block;
+  width: 25%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    to right,
+    var(--display-accent, #fefe54) 0 8px,
+    transparent 8px 12px
+  );
+  animation: retro-page-loading-sweep 1.4s steps(20, end) infinite;
+}
+
+@keyframes retro-page-loading-sweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(400%); }
+}
+
+.retro-page-loading-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retro-page-loading::before {
+    animation: none;
+    transform: translateX(150%);
+  }
+}
+
+@media (forced-colors: active) {
+  .retro-page-loading {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+    background: Canvas;
+  }
+
+  .retro-page-loading::before {
+    background: repeating-linear-gradient(to right, CanvasText 0 8px, transparent 8px 12px);
+  }
+}
+
+@media print {
+  .retro-page-loading {
+    display: none;
+  }
+}
